@@ -5,8 +5,10 @@ Workstream D. Input is one row per player with the posterior probability of each
 them differently:
 
 * Labels are judged by macro F1, where a rare type counts as much as a common one.
-  Plain argmax almost never names a rare type, so we choose per-type weights that
-  maximise *expected* macro F1 under the posteriors.
+  We label each player with their most likely type (argmax). Macro F1 can sometimes be
+  raised by naming rare types at lower probabilities; `choose_labels` checks this by
+  searching per-type weights, and on our posteriors it changes few labels and almost
+  nothing in expected F1, so argmax stands.
 * Actions are judged by mean cost. For each player we take the action with the lowest
   expected cost, sum over types of P(type) * cost(type, action). This is the Bayes
   decision rule; it can differ from the zero-cost action for the player's label.
@@ -183,6 +185,20 @@ def expected_macro_f1(P: np.ndarray, labels: np.ndarray) -> float:
     return float(np.mean(f1s))
 
 
+def macro_f1(true: np.ndarray, pred: np.ndarray, n_types: int = len(TYPES)) -> float:
+    """Macro F1 as the spec defines it: F1 of each type against the other three, averaged equally.
+
+    We have no true types, so we use it to compare two labelings (e.g. our labels vs a
+    neighbouring model's): a measure of agreement, not of accuracy.
+    """
+    f1s = []
+    for t in range(n_types):
+        tp = np.sum((pred == t) & (true == t))
+        denom = np.sum(pred == t) + np.sum(true == t)
+        f1s.append(0.0 if denom == 0 else 2 * tp / denom)
+    return float(np.mean(f1s))
+
+
 def choose_labels(P: np.ndarray, grid: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray, float]:
     """Labels = argmax of w_t * P(t), with weights chosen to maximise expected macro F1.
 
@@ -233,21 +249,36 @@ def label_zero_cost_actions(labels: np.ndarray, costs: np.ndarray = COSTS) -> np
     return costs[labels].argmin(axis=1)
 
 
-def evaluate_policy(P: np.ndarray, actions: np.ndarray, costs: np.ndarray = COSTS) -> dict[str, float]:
-    """Expected mean cost and expected counts of the mistakes we fear most.
+def outcome_matrix(P: np.ndarray, actions: np.ndarray) -> np.ndarray:
+    """Expected number of players of each true type receiving each action (4 x 4).
 
-    Expectations use the posteriors as if they were the truth, so these are the model's
-    own estimates, not measured outcomes (we have no true types).
+    Entry [t, a] = sum of P(t) over players given action a. Multiplying by the cost table
+    and dividing by n shows where every point of expected cost comes from.
     """
-    rows = np.arange(len(P))
-    pro, griefer = TYPES.index("pro"), TYPES.index("griefer")
-    act = {a: actions == ACTIONS.index(a) for a in ACTIONS}
+    onehot = np.eye(len(ACTIONS))[actions]
+    return P.T @ onehot
+
+
+def evaluate_policy(P: np.ndarray, actions: np.ndarray, costs: np.ndarray = COSTS) -> dict:
+    """Expected mean cost, its breakdown by (true type, action), and the feared mistakes.
+
+    Expectations use the posteriors as if they were the truth, so these are a model's
+    own estimates, not measured outcomes (we have no true types). Scoring a policy under
+    a *different* model's posteriors is the fairer comparison.
+    """
+    counts = outcome_matrix(P, actions)
+    contribution = counts * costs / len(P)
+    pro, cheater, griefer = (TYPES.index(t) for t in ("pro", "cheater", "griefer"))
+    enc, ret, warn, term = range(len(ACTIONS))
     return {
-        "expected_mean_cost": float(expected_costs(P, costs)[rows, actions].mean()),
-        "expected_pros_terminated": float(P[act["terminate"], pro].sum()),
-        "expected_pros_warned": float(P[act["warn"], pro].sum()),
-        "expected_griefers_encouraged_or_retained": float(P[act["encourage"] | act["retain"], griefer].sum()),
-        **{f"n_{a}": int(m.sum()) for a, m in act.items()},
+        "expected_mean_cost": float(contribution.sum()),
+        "expected_pros_terminated": float(counts[pro, term]),
+        "expected_pros_warned": float(counts[pro, warn]),
+        "expected_cheaters_unwarned": float(counts[cheater, enc] + counts[cheater, ret]),
+        "expected_griefers_encouraged_or_retained": float(counts[griefer, enc] + counts[griefer, ret]),
+        "expected_counts": {t: {a: float(counts[i, j]) for j, a in enumerate(ACTIONS)} for i, t in enumerate(TYPES)},
+        "cost_contribution": {t: {a: float(contribution[i, j]) for j, a in enumerate(ACTIONS)} for i, t in enumerate(TYPES)},
+        **{f"n_{a}": int(np.sum(actions == j)) for j, a in enumerate(ACTIONS)},
     }
 
 

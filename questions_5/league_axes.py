@@ -10,7 +10,8 @@ how much:
 * speed_residual - are they faster than their technique explains? (cheating signature)
 * contact, blocked, voluntary_exit - do they spoil the game for others? (griefing signature)
 * commendation - do other riders like playing with them?
-* practice - do they train? (log minutes)
+* practice_share - what share of their playing time goes to training? (log share; a
+  share, not minutes, so a pro with little free time still counts as a trainer)
 * consistency - how variable are their sprint times? (log interquartile range)
 
 Rates use smoothed denominators (see `smoothed_rate`) so a player seen in very few
@@ -40,7 +41,7 @@ AXES = (
     "blocked",
     "voluntary_exit",
     "commendation",
-    "practice",
+    "practice_share",
     "consistency",
 )
 
@@ -81,23 +82,29 @@ def smoothed_rate(count: np.ndarray, exposure: np.ndarray, pseudo_exposure: floa
     return (count + pseudo_exposure * population_rate) / (exposure + pseudo_exposure)
 
 
-def robust_line(x: np.ndarray, y: np.ndarray, cutoff: float = 2.5, rounds: int = 10) -> tuple[float, float, float]:
-    """Fit y = a + b x on the bulk of players, ignoring outliers, and return (a, b, residual SD).
+def robust_curve(x: np.ndarray, y: np.ndarray, degree: int = 2, cutoff: float = 2.5, rounds: int = 10) -> tuple[np.ndarray, float]:
+    """Fit y = polynomial(x) on the bulk of players, ignoring outliers.
 
-    Ordinary least squares would let the cheaters (fast for their technique) pull the
-    line up and hide themselves. We refit after dropping points more than `cutoff`
-    residual SDs away until the kept set stops changing.
+    Returns (polynomial coefficients for np.polyval, residual SD of the kept players).
+
+    Why a curve: speed rises faster than linearly at the top of the technique scale, so
+    a straight line would call the best legitimate riders "faster than expected" and push
+    gifted pros toward the cheater pattern. A quadratic follows the bend.
+
+    Why robust: ordinary least squares would let the cheaters (fast for their technique)
+    pull the curve up and hide themselves. We refit after dropping points more than
+    `cutoff` residual SDs away until the kept set stops changing.
     """
     keep = np.ones(len(x), dtype=bool)
     for _ in range(rounds):
-        b, a = np.polyfit(x[keep], y[keep], 1)
-        resid = y - (a + b * x)
+        coef = np.polyfit(x[keep], y[keep], degree)
+        resid = y - np.polyval(coef, x)
         sd = resid[keep].std()
         new_keep = np.abs(resid) < cutoff * sd
         if np.array_equal(new_keep, keep):
             break
         keep = new_keep
-    return float(a), float(b), float(sd)
+    return coef, float(sd)
 
 
 def build_axes(data: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
@@ -113,8 +120,8 @@ def build_axes(data: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
     )
     # Faster means fewer seconds, hence the minus signs.
     speed = np.mean([zscore(-data["median_sprint_s"]), zscore(-data["best_sprint_s"])], axis=0)
-    a, b, sd = robust_line(technique, speed)
-    speed_residual = (speed - (a + b * technique)) / sd
+    coef, sd = robust_curve(technique, speed)
+    speed_residual = (speed - np.polyval(coef, technique)) / sd
 
     encounters = data["peer_encounters"]
     lobbies = data["shared_lobbies"]
@@ -131,7 +138,8 @@ def build_axes(data: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
         "blocked": np.sqrt(smoothed_rate(data["blocked_deliveries"], lobbies, lob_k)),
         "voluntary_exit": np.sqrt(smoothed_rate(voluntary, encounters, enc_k)),
         "commendation": smoothed_rate(data["commendations"], encounters, enc_k),
-        "practice": np.log(data["practice_minutes"]),
+        # Practice minutes grow with total play (r = 0.74 with hours); the share does not.
+        "practice_share": np.log(data["practice_minutes"] / (60 * data["hours_played"])),
         "consistency": np.log(data["sprint_iqr_s"]),
     }
 

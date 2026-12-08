@@ -41,7 +41,7 @@ CHEATER_MIN_SPEED_RESIDUAL = 2.0  # faster than technique explains by > 2 residu
 GRIEFER_MIN_EXIT_RATIO = 3.0  # riders walk out voluntarily >= 3x as often as on a typical player
 GRIEFER_MIN_HARM_RATIO = 3.0  # and contact or blocking >= 3x the typical rate
 PRO_MIN_TECHNIQUE_QUANTILE = 0.90  # technique in the top 10% of all players
-PRO_MIN_PRACTICE_RATIO = 2.0  # and at least twice the typical practice time
+PRO_MIN_PRACTICE_RATIO = 2.0  # and at least twice the typical share of play time spent practising
 
 
 def fit_mixture(Z: np.ndarray, k: int, seed: int = SEED) -> GaussianMixture:
@@ -76,6 +76,7 @@ def component_profiles(labels: np.ndarray, data: dict[str, np.ndarray], axes: di
         "median_sprint_s": data["median_sprint_s"],
         "sprint_iqr_s": data["sprint_iqr_s"],
         "practice_minutes": data["practice_minutes"],
+        "practice_share": data["practice_minutes"] / (60 * data["hours_played"]),
         "hours_played": data["hours_played"],
         **raw_rates,
     }
@@ -105,9 +106,9 @@ def map_component(p: dict, overall: dict) -> tuple[str, str]:
         return "griefer", f"voluntary exits x{exit_ratio:.1f}, contact/blocking x{harm_ratio:.1f} the typical rate"
     if p["speed_residual"] >= CHEATER_MIN_SPEED_RESIDUAL:
         return "cheater", f"{p['speed_residual']:.1f} SD faster than technique predicts"
-    practice_ratio = p["practice_minutes"] / overall["practice_minutes"]
+    practice_ratio = p["practice_share"] / overall["practice_share"]
     if p["technique"] >= overall["technique_q90"] and practice_ratio >= PRO_MIN_PRACTICE_RATIO:
-        return "pro", f"technique in top 10%, practice x{practice_ratio:.1f} the typical player"
+        return "pro", f"technique in top 10%, practice share x{practice_ratio:.1f} the typical player"
     return "normie", "no misconduct or elite-skill signature"
 
 
@@ -119,9 +120,16 @@ def type_posteriors(component_post: np.ndarray, component_types: list[str]) -> n
     return P
 
 
-def fit_types(Z: np.ndarray, data: dict, axes: dict, k: int, seed: int = SEED) -> tuple[np.ndarray, list[dict]]:
-    """Fit a k-component mixture and return (type posteriors, component profiles with types)."""
-    gm = fit_mixture(Z, k, seed)
+def fit_types(
+    Z: np.ndarray, data: dict, axes: dict, k: int, seed: int = SEED, fit_rows: np.ndarray | None = None
+) -> tuple[np.ndarray, list[dict]]:
+    """Fit a k-component mixture and return (type posteriors, component profiles with types).
+
+    `fit_rows` (e.g. a bootstrap resample) selects the players the mixture is fitted on;
+    posteriors and profiles are always computed for all players, so refits can be
+    compared player by player.
+    """
+    gm = fit_mixture(Z if fit_rows is None else Z[fit_rows], k, seed)
     post = gm.predict_proba(Z)
     profiles, overall = component_profiles(post.argmax(axis=1), data, axes)
     # A component can end up with no hard-assigned players; it then carries ~no probability.
