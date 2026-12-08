@@ -1,0 +1,20 @@
+# Local Python environments
+.venv/
+venv/
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Local configuration and macOS metadata
+.env
+.env.*
+!.env.example
+.DS_Store
