@@ -1,0 +1,141 @@
+"""Question 5: turn the 40 league measures into a few interpretable axes.
+
+Why not cluster the 40 raw measures directly? Most of them count how much someone played
+(hours, km, races, encounters), so the biggest direction in the raw data is volume, not
+behaviour. Cheaters and griefers are a few percent of players and would be absorbed into
+normies. Each axis below answers one question about *how* a player plays, independent of
+how much:
+
+* technique  - can they ride? (slalom, navigation, braking, clean laps)
+* speed_residual - are they faster than their technique explains? (cheating signature)
+* contact, blocked, voluntary_exit - do they spoil the game for others? (griefing signature)
+* commendation - do other riders like playing with them?
+* practice - do they train? (log minutes)
+* consistency - how variable are their sprint times? (log interquartile range)
+
+Rates use smoothed denominators (see `smoothed_rate`) so a player seen in very few
+encounters is not judged as harshly as one seen in hundreds.
+
+Deliberately left out: `reports_received` (pros attract as many allegations as cheaters,
+so reports cannot separate them), `latency_ms` and `peer_disconnects` (network problems,
+not misconduct), and the flavour measures such as `bakery_visits` (no signal; checked in
+`questions_5/decisions_analysis.py`).
+"""
+
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+LEAGUE_CSV = ROOT / "data" / "PTB_VI_League.csv"
+N_MEASURES = 40
+
+AXES = (
+    "technique",
+    "speed_residual",
+    "contact",
+    "blocked",
+    "voluntary_exit",
+    "commendation",
+    "practice",
+    "consistency",
+)
+
+
+def load_league(path: Path = LEAGUE_CSV) -> tuple[np.ndarray, dict[str, np.ndarray]]:
+    """Return (player_ids, {measure: float array}) and check the file is what we expect."""
+    if not path.exists():
+        raise FileNotFoundError(f"{path} not found; run from the repository with data/ checked out.")
+    with path.open(newline="") as f:
+        reader = csv.DictReader(f)
+        rows = list(reader)
+        fields = [c for c in (reader.fieldnames or []) if c != "player_id"]
+    if len(fields) != N_MEASURES:
+        raise ValueError(f"Expected {N_MEASURES} league measures, found {len(fields)}.")
+    ids = np.array([r["player_id"] for r in rows])
+    if len(np.unique(ids)) != len(ids):
+        raise ValueError("Duplicate player_id in the league file.")
+    data = {c: np.array([float(r[c]) for r in rows]) for c in fields}
+    for c, v in data.items():
+        if not np.all(np.isfinite(v)):
+            raise ValueError(f"League measure {c} has missing or non-finite values.")
+    return ids, data
+
+
+def zscore(v: np.ndarray) -> np.ndarray:
+    return (v - v.mean()) / v.std()
+
+
+def smoothed_rate(count: np.ndarray, exposure: np.ndarray, pseudo_exposure: float) -> np.ndarray:
+    """Rate with `pseudo_exposure` extra observations at the population rate.
+
+    A player with 2 contacts in 3 encounters has a raw rate of 0.67, more than four times
+    the typical rate, on almost no evidence. Adding the same small amount of "average"
+    exposure to everyone pulls thin records toward the middle and barely moves players
+    with hundreds of encounters.
+    """
+    population_rate = count.sum() / exposure.sum()
+    return (count + pseudo_exposure * population_rate) / (exposure + pseudo_exposure)
+
+
+def robust_line(x: np.ndarray, y: np.ndarray, cutoff: float = 2.5, rounds: int = 10) -> tuple[float, float, float]:
+    """Fit y = a + b x on the bulk of players, ignoring outliers, and return (a, b, residual SD).
+
+    Ordinary least squares would let the cheaters (fast for their technique) pull the
+    line up and hide themselves. We refit after dropping points more than `cutoff`
+    residual SDs away until the kept set stops changing.
+    """
+    keep = np.ones(len(x), dtype=bool)
+    for _ in range(rounds):
+        b, a = np.polyfit(x[keep], y[keep], 1)
+        resid = y - (a + b * x)
+        sd = resid[keep].std()
+        new_keep = np.abs(resid) < cutoff * sd
+        if np.array_equal(new_keep, keep):
+            break
+        keep = new_keep
+    return float(a), float(b), float(sd)
+
+
+def build_axes(data: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+    """Compute the interpretable axes (unscaled) from the raw league measures."""
+    technique = np.mean(
+        [
+            zscore(data["slalom_score"]),
+            zscore(data["navigation_score"]),
+            zscore(-np.log(data["braking_error_cm"])),
+            zscore(data["clean_laps"]),
+        ],
+        axis=0,
+    )
+    # Faster means fewer seconds, hence the minus signs.
+    speed = np.mean([zscore(-data["median_sprint_s"]), zscore(-data["best_sprint_s"])], axis=0)
+    a, b, sd = robust_line(technique, speed)
+    speed_residual = (speed - (a + b * technique)) / sd
+
+    encounters = data["peer_encounters"]
+    lobbies = data["shared_lobbies"]
+    # Pseudo-exposure ~ the 5th percentile of exposure: enough to tame tiny records.
+    enc_k = float(np.percentile(encounters, 5))
+    lob_k = float(np.percentile(lobbies, 5))
+    # Disconnects are a subset of early exits; removing them leaves exits riders chose.
+    voluntary = data["peer_early_exits"] - data["peer_disconnects"]
+
+    return {
+        "technique": technique,
+        "speed_residual": speed_residual,
+        "contact": np.sqrt(smoothed_rate(data["contact_events"], encounters, enc_k)),
+        "blocked": np.sqrt(smoothed_rate(data["blocked_deliveries"], lobbies, lob_k)),
+        "voluntary_exit": np.sqrt(smoothed_rate(voluntary, encounters, enc_k)),
+        "commendation": smoothed_rate(data["commendations"], encounters, enc_k),
+        "practice": np.log(data["practice_minutes"]),
+        "consistency": np.log(data["sprint_iqr_s"]),
+    }
+
+
+def axes_matrix(axes: dict[str, np.ndarray]) -> np.ndarray:
+    """Stack the axes in AXES order and z-score each column so no unit dominates."""
+    return np.column_stack([zscore(axes[name]) for name in AXES])

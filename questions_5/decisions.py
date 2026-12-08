@@ -191,15 +191,64 @@ def choose_labels(P: np.ndarray, grid: np.ndarray | None = None) -> tuple[np.nda
     (labels, weights, expected macro F1).
     """
     if grid is None:
-        grid = np.array([1, 1.25, 1.5, 2, 3, 4, 6, 8, 12])
+        # Below 1 is allowed too: if a type is over-named, shrinking it can help.
+        grid = np.array([0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 6])
     best = (None, None, -1.0)
     for w_pro, w_cheat, w_grief in product(grid, repeat=3):
         weights = np.array([1.0, w_pro, w_cheat, w_grief])
         labels = np.argmax(P * weights, axis=1)
         score = expected_macro_f1(P, labels)
-        if score > best[2]:
+        if score > best[2] + 1e-12:  # ties keep the earlier, gentler weights
             best = (labels, weights, score)
     return best
+
+
+# ---------------------------------------------------------------- what-if analysis
+
+
+def reweight_priors(P: np.ndarray, factors: dict[str, float]) -> np.ndarray:
+    """Posteriors if a type were `factor` times as common as the model assumes.
+
+    Bayes' rule: P(t | x) is proportional to prior(t) * likelihood(x | t). Scaling a
+    prior by f multiplies that type's numerator by f; we then renormalise each row.
+    """
+    scale = np.array([factors.get(t, 1.0) for t in TYPES])
+    Q = P * scale
+    return Q / Q.sum(axis=1, keepdims=True)
+
+
+def temper(P: np.ndarray, temperature: float) -> np.ndarray:
+    """Flatten (temperature > 1) or sharpen (< 1) posteriors.
+
+    Mixture models are often overconfident: a player near a boundary can get 0.99.
+    Raising probabilities to 1/T and renormalising asks "what if the model is less sure
+    than it says?" without changing which type is most likely.
+    """
+    Q = np.power(np.clip(P, 1e-300, None), 1.0 / temperature)
+    return Q / Q.sum(axis=1, keepdims=True)
+
+
+def label_zero_cost_actions(labels: np.ndarray, costs: np.ndarray = COSTS) -> np.ndarray:
+    """The naive policy: act as if each player's label were certainly true."""
+    return costs[labels].argmin(axis=1)
+
+
+def evaluate_policy(P: np.ndarray, actions: np.ndarray, costs: np.ndarray = COSTS) -> dict[str, float]:
+    """Expected mean cost and expected counts of the mistakes we fear most.
+
+    Expectations use the posteriors as if they were the truth, so these are the model's
+    own estimates, not measured outcomes (we have no true types).
+    """
+    rows = np.arange(len(P))
+    pro, griefer = TYPES.index("pro"), TYPES.index("griefer")
+    act = {a: actions == ACTIONS.index(a) for a in ACTIONS}
+    return {
+        "expected_mean_cost": float(expected_costs(P, costs)[rows, actions].mean()),
+        "expected_pros_terminated": float(P[act["terminate"], pro].sum()),
+        "expected_pros_warned": float(P[act["warn"], pro].sum()),
+        "expected_griefers_encouraged_or_retained": float(P[act["encourage"] | act["retain"], griefer].sum()),
+        **{f"n_{a}": int(m.sum()) for a, m in act.items()},
+    }
 
 
 # ---------------------------------------------------------------------------- demo
