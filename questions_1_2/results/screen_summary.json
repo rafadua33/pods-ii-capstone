@@ -1,0 +1,53 @@
+{
+  "seed": 112,
+  "development_players": 8640,
+  "reserved_test_players": 960,
+  "hidden_players": 2400,
+  "baseline": {
+    "pooled_rmse": 151.14521326069683,
+    "mean_fold_rmse": 151.11593702588914,
+    "sd_fold_rmse": 3.3258586126417566,
+    "folds": [
+      {
+        "fold": 0,
+        "n_train": 6912,
+        "n_valid": 1728,
+        "rmse": 152.09910998958156
+      },
+      {
+        "fold": 1,
+        "n_train": 6912,
+        "n_valid": 1728,
+        "rmse": 148.5146795333971
+      },
+      {
+        "fold": 2,
+        "n_train": 6912,
+        "n_valid": 1728,
+        "rmse": 149.30533236914542
+      },
+      {
+        "fold": 3,
+        "n_train": 6912,
+        "n_valid": 1728,
+        "rmse": 149.13190843320493
+      },
+      {
+        "fold": 4,
+        "n_train": 6912,
+        "n_valid": 1728,
+        "rmse": 156.52865480411674
+      }
+    ]
+  },
+  "status": "Screen results only; approval decisions are recorded separately in transformation_decisions.json",
+  "existing_log_features": [
+    "hours_played",
+    "practice_drills",
+    "usd_spent",
+    "competitive_hours",
+    "challenges_failed",
+    "challenges_attempted",
+    "challenges_succeeded"
+  ]
+}

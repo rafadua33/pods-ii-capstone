@@ -1,0 +1,56 @@
+{
+  "comparisons": [
+    {
+      "model": "XGBoost",
+      "variant": "raw",
+      "feature_set": "B",
+      "n_features": 39,
+      "n_log_features": 0,
+      "best_candidate": 22,
+      "params": {
+        "subsample": 1.0,
+        "reg_lambda": 1,
+        "n_estimators": 500,
+        "min_child_weight": 10,
+        "max_depth": 2,
+        "learning_rate": 0.03,
+        "colsample_bytree": 1.0
+      },
+      "pooled_rmse": 82.67164573478327,
+      "mean_fold_rmse": 82.66253326340815,
+      "sd_fold_rmse": 1.3723169155899562,
+      "mean_training_rmse": 78.87476640852091,
+      "oof_r2": 0.7007592466600137,
+      "development_refit_players": 8640,
+      "configurations_tested": 30
+    },
+    {
+      "model": "XGBoost",
+      "variant": "expanded_logs",
+      "feature_set": "B",
+      "n_features": 39,
+      "n_log_features": 35,
+      "best_candidate": 22,
+      "params": {
+        "subsample": 1.0,
+        "reg_lambda": 1,
+        "n_estimators": 500,
+        "min_child_weight": 10,
+        "max_depth": 2,
+        "learning_rate": 0.03,
+        "colsample_bytree": 1.0
+      },
+      "pooled_rmse": 82.67164573478327,
+      "mean_fold_rmse": 82.66253326340815,
+      "sd_fold_rmse": 1.3723169155899562,
+      "mean_training_rmse": 78.87476640852091,
+      "oof_r2": 0.7007592466600137,
+      "development_refit_players": 8640,
+      "configurations_tested": 30
+    }
+  ],
+  "test_evaluated": false,
+  "final_model_locked": false,
+  "search_type": "30 paired random configurations from 648 combinations; not exhaustive or globally optimal",
+  "caveat": "Tuning and comparison reuse development folds. These are optimistic development estimates. Gain importance is exploratory and affected by correlated predictors."
+}

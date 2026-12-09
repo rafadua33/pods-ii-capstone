@@ -18,3 +18,7 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+
+# Locally fitted pipelines (manifests and coefficient tables remain tracked)
+questions_1_2/results/models/*.joblib
+questions_1_2/results/models/*.ubj

@@ -1,0 +1,3 @@
+model,variant,n_features,n_log_features,pooled_rmse,mean_fold_rmse,sd_fold_rmse,oof_r2
+OLS reduction A,original_7_logs,40,7,81.68803777651424,81.67647460912467,1.536640492368856,0.7078374804545765
+OLS reduction A,approved_37_logs,40,36,81.52932923587767,81.52071734380293,1.324844049277991,0.7089716402262887
