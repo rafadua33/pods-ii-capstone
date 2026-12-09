@@ -10,12 +10,21 @@ how much:
 * speed_residual - are they faster than their technique explains? (cheating signature)
 * contact, blocked, voluntary_exit - do they spoil the game for others? (griefing signature)
 * commendation - do other riders like playing with them?
-* practice_share - what share of their playing time goes to training? (log share; a
-  share, not minutes, so a pro with little free time still counts as a trainer)
 * consistency - how variable are their sprint times? (log interquartile range)
 
 Rates use smoothed denominators (see `smoothed_rate`) so a player seen in very few
 encounters is not judged as harshly as one seen in hundreds.
+
+`practice_share` (log share of playing time spent on training courses) is computed but is
+NOT a mixture axis. Management describes pros as "exceptionally skilled, entirely
+legitimate"; practice is not part of that. When practice was an axis, the mixture split
+equally skilled riders by how much they trained, and the riders it pushed out of the pro
+group were as pro-like as the rest on measures the model never saw (win rate, repeat
+invitations). Among top-decile riders, practice share is unrelated to those measures.
+Kept out of the model, practice becomes an independent check instead: if the riders the
+model calls pros practise far more than everyone else and the fast "cheaters" practise
+no more than normies, that supports "earned skill" versus "unexplained speed".
+`PRACTICE_SPEC_AXES` keeps the old specification for the sensitivity analysis.
 
 Deliberately left out: `reports_received` (pros attract as many allegations as cheaters,
 so reports cannot separate them), `latency_ms` and `peer_disconnects` (network problems,
@@ -41,9 +50,10 @@ AXES = (
     "blocked",
     "voluntary_exit",
     "commendation",
-    "practice_share",
     "consistency",
 )
+# The earlier specification, with practice share as an eighth axis: sensitivity analysis only.
+PRACTICE_SPEC_AXES = AXES + ("practice_share",)
 
 
 def load_league(path: Path = LEAGUE_CSV) -> tuple[np.ndarray, dict[str, np.ndarray]]:
@@ -138,12 +148,16 @@ def build_axes(data: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
         "blocked": np.sqrt(smoothed_rate(data["blocked_deliveries"], lobbies, lob_k)),
         "voluntary_exit": np.sqrt(smoothed_rate(voluntary, encounters, enc_k)),
         "commendation": smoothed_rate(data["commendations"], encounters, enc_k),
-        # Practice minutes grow with total play (r = 0.74 with hours); the share does not.
+        # Not a mixture axis (see module docstring); used for the sensitivity spec and as a check.
+        # A share, not minutes: minutes grow with total play (r = 0.74 with hours); the share does not.
         "practice_share": np.log(data["practice_minutes"] / (60 * data["hours_played"])),
         "consistency": np.log(data["sprint_iqr_s"]),
     }
 
 
-def axes_matrix(axes: dict[str, np.ndarray]) -> np.ndarray:
-    """Stack the axes in AXES order and z-score each column so no unit dominates."""
-    return np.column_stack([zscore(axes[name]) for name in AXES])
+def axes_matrix(axes: dict[str, np.ndarray], names: tuple[str, ...] = AXES) -> np.ndarray:
+    """Stack the named axes (default: the mixture axes) and z-score each so no unit dominates."""
+    missing = set(names) - set(axes)
+    if missing:
+        raise KeyError(f"Unknown axes {sorted(missing)}; build_axes provides {sorted(axes)}.")
+    return np.column_stack([zscore(axes[name]) for name in names])

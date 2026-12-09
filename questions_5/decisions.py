@@ -185,18 +185,41 @@ def expected_macro_f1(P: np.ndarray, labels: np.ndarray) -> float:
     return float(np.mean(f1s))
 
 
+def per_type_f1(true: np.ndarray, pred: np.ndarray, n_types: int = len(TYPES)) -> list[float]:
+    """F1 of each type against the other three (the terms that macro F1 averages)."""
+    f1s = []
+    for t in range(n_types):
+        tp = np.sum((pred == t) & (true == t))
+        denom = np.sum(pred == t) + np.sum(true == t)
+        f1s.append(0.0 if denom == 0 else float(2 * tp / denom))
+    return f1s
+
+
 def macro_f1(true: np.ndarray, pred: np.ndarray, n_types: int = len(TYPES)) -> float:
     """Macro F1 as the spec defines it: F1 of each type against the other three, averaged equally.
 
     We have no true types, so we use it to compare two labelings (e.g. our labels vs a
     neighbouring model's): a measure of agreement, not of accuracy.
     """
-    f1s = []
-    for t in range(n_types):
-        tp = np.sum((pred == t) & (true == t))
-        denom = np.sum(pred == t) + np.sum(true == t)
-        f1s.append(0.0 if denom == 0 else 2 * tp / denom)
-    return float(np.mean(f1s))
+    return float(np.mean(per_type_f1(true, pred, n_types)))
+
+
+def expected_per_type(P: np.ndarray, labels: np.ndarray) -> dict[str, dict[str, float]]:
+    """Model-implied precision, recall and F1 per type, if the posteriors were calibrated.
+
+    Optimistic by construction (the model grades itself), but it shows *where* the model
+    itself expects its labels to be weakest.
+    """
+    out = {}
+    for t, name in enumerate(TYPES):
+        tp = P[labels == t, t].sum()
+        predicted, actual = np.sum(labels == t), P[:, t].sum()
+        out[name] = {
+            "precision": float(tp / predicted) if predicted else 0.0,
+            "recall": float(tp / actual) if actual else 0.0,
+            "f1": float(2 * tp / (predicted + actual)) if predicted + actual else 0.0,
+        }
+    return out
 
 
 def choose_labels(P: np.ndarray, grid: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray, float]:
