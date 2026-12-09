@@ -716,6 +716,148 @@
       "regret": 0.061341135725361706
     }
   ],
+  "cheater_tradeoff": {
+    "rows": [
+      {
+        "policy": "expected-cost rule (ours)",
+        "expected_cheaters_missed": 197.57962799999882,
+        "expected_cheaters_sanctioned": 598.857618,
+        "expected_pros_warned": 4.093976999999997,
+        "expected_pros_terminated": 0.007829,
+        "expected_normies_warned": 112.90165500000008,
+        "expected_normies_terminated": 9.500149000000002,
+        "n_warn": 753,
+        "n_terminate": 513,
+        "expected_mean_cost_spec_table": 0.40191658408333264,
+        "expected_mean_cost_zero_tolerance_table": 1.2022284569166644
+      },
+      {
+        "policy": "also warn if P(cheater) >= 0.3",
+        "expected_cheaters_missed": 146.0562929999992,
+        "expected_cheaters_sanctioned": 650.3809529999997,
+        "expected_pros_warned": 16.666210000000007,
+        "expected_pros_terminated": 0.007829,
+        "expected_normies_warned": 182.4790379999999,
+        "expected_normies_terminated": 9.500149000000002,
+        "n_warn": 887,
+        "n_terminate": 513,
+        "expected_mean_cost_spec_table": 0.419783108666666,
+        "expected_mean_cost_zero_tolerance_table": 1.1853400329999981
+      },
+      {
+        "policy": "also warn if P(cheater) >= 0.1",
+        "expected_cheaters_missed": 75.71214700000007,
+        "expected_cheaters_sanctioned": 720.7250990000001,
+        "expected_pros_warned": 58.511188000000004,
+        "expected_pros_terminated": 0.007829,
+        "expected_normies_warned": 464.9020049999998,
+        "expected_normies_terminated": 9.500149000000002,
+        "n_warn": 1283,
+        "n_terminate": 513,
+        "expected_mean_cost_spec_table": 0.5537057210833332,
+        "expected_mean_cost_zero_tolerance_table": 1.2709040819166666
+      },
+      {
+        "policy": "terminate every labelled cheater",
+        "expected_cheaters_missed": 187.67414499999904,
+        "expected_cheaters_sanctioned": 608.7631010000003,
+        "expected_pros_warned": 0.672084,
+        "expected_pros_terminated": 8.336434,
+        "expected_normies_warned": 54.419604,
+        "expected_normies_terminated": 73.16122299999994,
+        "n_warn": 101,
+        "n_terminate": 1185,
+        "expected_mean_cost_spec_table": 1.590789818333333,
+        "expected_mean_cost_zero_tolerance_table": 0.8880750008333311
+      },
+      {
+        "policy": "zero-tolerance table (Bayes rule)",
+        "expected_cheaters_missed": 146.2621009999993,
+        "expected_cheaters_sanctioned": 650.1751450000006,
+        "expected_pros_warned": 8.574750000000005,
+        "expected_pros_terminated": 0.6396209999999998,
+        "expected_normies_warned": 170.07856800000008,
+        "expected_normies_terminated": 34.37613000000003,
+        "n_warn": 336,
+        "n_terminate": 1069,
+        "expected_mean_cost_spec_table": 1.353988768916667,
+        "expected_mean_cost_zero_tolerance_table": 0.7955382785833319
+      }
+    ],
+    "missed_cheaters_by_probability": [
+      {
+        "p_cheater_from": 0.0,
+        "p_cheater_to": 0.1,
+        "players": 10204,
+        "expected_cheaters": 75.71214700000002
+      },
+      {
+        "p_cheater_from": 0.1,
+        "p_cheater_to": 0.3,
+        "players": 396,
+        "expected_cheaters": 70.34414600000001
+      },
+      {
+        "p_cheater_from": 0.3,
+        "p_cheater_to": 1.0,
+        "players": 134,
+        "expected_cheaters": 51.523335
+      }
+    ],
+    "zero_tolerance_cheater_costs": {
+      "encourage": 24.0,
+      "retain": 30.0,
+      "warn": 10.0,
+      "terminate": 0.0
+    },
+    "zero_tolerance_labelled_cheaters_by_action": {
+      "encourage": 3,
+      "retain": 0,
+      "warn": 113,
+      "terminate": 556
+    },
+    "zero_tolerance_switch_points": {
+      "pro vs cheater": [
+        [
+          0.0,
+          0.4,
+          "retain"
+        ],
+        [
+          0.4,
+          0.5,
+          "encourage"
+        ],
+        [
+          0.5,
+          0.8913043478260869,
+          "warn"
+        ],
+        [
+          0.8913043478260869,
+          1.0,
+          "terminate"
+        ]
+      ],
+      "normie vs cheater": [
+        [
+          0.0,
+          0.2631578947368421,
+          "encourage"
+        ],
+        [
+          0.2631578947368421,
+          0.7142857142857143,
+          "warn"
+        ],
+        [
+          0.7142857142857143,
+          1.0,
+          "terminate"
+        ]
+      ]
+    }
+  },
   "model_alternatives": [
     {
       "model": "k=7",

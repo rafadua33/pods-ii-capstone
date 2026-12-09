@@ -53,6 +53,14 @@ SETTLED_MIN = 0.90  # share of refits that must give the same action for it to b
 LEANING_MIN = 0.60
 SURVEY_CHEATER_SHARE = 0.002  # spec p.5: 99.8% of survey respondents said they never cheated
 
+# What-if, not the spec's table: a studio that treats cheating as harshly as griefing, so a
+# cheater's row copies the griefer's (terminate 0, warn 10, encourage 24, retain 30). Readers
+# who weigh fair races more than MetalMoon's own numbers do can see what that would change.
+ZERO_TOLERANCE_COSTS = dec.COSTS.copy()
+ZERO_TOLERANCE_COSTS[TYPES.index("cheater")] = dec.COSTS[TYPES.index("griefer")]
+# Lower warning bars tried when asking "what would catching more cheaters cost?"
+WARN_CUTOFFS = (0.3, 0.1)
+
 
 # ------------------------------------------------------------------------- helpers
 
@@ -210,6 +218,72 @@ def sensitivity(P: np.ndarray, labels: np.ndarray, actions: np.ndarray) -> list[
             "regret": keep - best,
         })
     return rows
+
+
+def cheater_tradeoff(P: np.ndarray, labels: np.ndarray, actions: np.ndarray) -> dict:
+    """Missed cheaters versus innocent players punished, for stricter alternatives to our rule.
+
+    Two levers are kept apart on purpose. Lowering the warning bar catches more cheaters
+    (fewer false negatives) at the price of warning more pros and normies. Terminating
+    instead of warning changes only how hard the same players are punished, so it should
+    catch almost no extra cheaters. The zero-tolerance row re-solves the Bayes rule under
+    ZERO_TOLERANCE_COSTS. Every row is scored under both tables, so the reader sees what
+    each policy costs by MetalMoon's numbers and by the stricter ones.
+
+    Counts are expectations under our own posteriors (no true types exist), so they
+    illustrate the trade-off rather than measure it.
+    """
+    cheater = TYPES.index("cheater")
+    warn, term = ACTIONS.index("warn"), ACTIONS.index("terminate")
+    sanctioned = np.isin(actions, [warn, term])
+
+    policies = {"expected-cost rule (ours)": actions}
+    for cutoff in WARN_CUTOFFS:
+        stricter = actions.copy()
+        stricter[~sanctioned & (P[:, cheater] >= cutoff)] = warn
+        policies[f"also warn if P(cheater) >= {cutoff:g}"] = stricter
+    terminate_cheaters = actions.copy()
+    terminate_cheaters[labels == cheater] = term
+    policies["terminate every labelled cheater"] = terminate_cheaters
+    policies["zero-tolerance table (Bayes rule)"] = dec.choose_actions(P, ZERO_TOLERANCE_COSTS)
+
+    rows = []
+    for name, a in policies.items():
+        spec = dec.evaluate_policy(P, a)
+        counts = spec["expected_counts"]
+        rows.append({
+            "policy": name,
+            "expected_cheaters_missed": spec["expected_cheaters_unwarned"],
+            "expected_cheaters_sanctioned": counts["cheater"]["warn"] + counts["cheater"]["terminate"],
+            "expected_pros_warned": counts["pro"]["warn"],
+            "expected_pros_terminated": counts["pro"]["terminate"],
+            "expected_normies_warned": counts["normie"]["warn"],
+            "expected_normies_terminated": counts["normie"]["terminate"],
+            "n_warn": spec["n_warn"],
+            "n_terminate": spec["n_terminate"],
+            "expected_mean_cost_spec_table": spec["expected_mean_cost"],
+            "expected_mean_cost_zero_tolerance_table": dec.evaluate_policy(P, a, ZERO_TOLERANCE_COSTS)["expected_mean_cost"],
+        })
+
+    # Where the cheaters our rule leaves alone sit: thinly spread mass cannot be caught
+    # without warning many innocent players.
+    bands = []
+    for low, high in [(0.0, 0.1), (0.1, 0.3), (0.3, 1.0)]:
+        in_band = ~sanctioned & (P[:, cheater] >= low) & (P[:, cheater] < high)
+        bands.append({"p_cheater_from": low, "p_cheater_to": high, "players": int(in_band.sum()),
+                      "expected_cheaters": float(P[in_band, cheater].sum())})
+
+    zero_tol = policies["zero-tolerance table (Bayes rule)"]
+    return {
+        "rows": rows,
+        "missed_cheaters_by_probability": bands,
+        "zero_tolerance_cheater_costs": dict(zip(ACTIONS, map(float, ZERO_TOLERANCE_COSTS[cheater]))),
+        "zero_tolerance_labelled_cheaters_by_action": {
+            act: int(np.sum((labels == cheater) & (zero_tol == j))) for j, act in enumerate(ACTIONS)},
+        "zero_tolerance_switch_points": {
+            f"{x} vs cheater": [(float(s.low), float(s.high), s.action) for s in dec.pairwise_policy(x, "cheater", ZERO_TOLERANCE_COSTS)]
+            for x in ("pro", "normie")},
+    }
 
 
 def reconsider_counts(P: np.ndarray, labels: np.ndarray, raw: dict) -> dict:
@@ -473,6 +547,7 @@ def main() -> None:
             "labels_with_probability_at_least_0.9": int(np.sum(P.max(axis=1) >= 0.9)),
         },
         "sensitivity": sensitivity(P, labels, actions),
+        "cheater_tradeoff": cheater_tradeoff(P, labels, actions),
         "model_alternatives": model_rows,
         "reconsider": reconsider_counts(P, labels, raw),
         "doubt_pairs": {
@@ -526,6 +601,18 @@ def print_summary(r: dict) -> None:
               f"regret {s['regret']:.4f}  {dict(list(s['action_flip_pairs'].items())[:3])}")
     for m in r["model_alternatives"]:
         print(f"  model {m['model']:<20} label flips {m['label_flips']:>4} {dict(list(m['label_flip_pairs'].items())[:3])}")
+    ct = r["cheater_tradeoff"]
+    print("Cheater trade-off (expected players; cost per player under spec / zero-tolerance table):")
+    print(f"  {'policy':<36}{'missed':>8}{'caught':>8}{'pro W':>7}{'pro T':>7}{'nor W':>7}{'nor T':>7}{'warn':>6}{'term':>6}{'spec':>7}{'zero':>7}")
+    for row in ct["rows"]:
+        print(f"  {row['policy']:<36}{row['expected_cheaters_missed']:>8.1f}{row['expected_cheaters_sanctioned']:>8.1f}"
+              f"{row['expected_pros_warned']:>7.1f}{row['expected_pros_terminated']:>7.1f}{row['expected_normies_warned']:>7.1f}"
+              f"{row['expected_normies_terminated']:>7.1f}{row['n_warn']:>6}{row['n_terminate']:>6}"
+              f"{row['expected_mean_cost_spec_table']:>7.3f}{row['expected_mean_cost_zero_tolerance_table']:>7.3f}")
+    print("  missed cheaters by P(cheater): " + "; ".join(
+        f"[{b['p_cheater_from']:g},{b['p_cheater_to']:g}) {b['players']} players hold {b['expected_cheaters']:.1f}" for b in ct["missed_cheaters_by_probability"]))
+    print(f"  zero tolerance, labelled cheaters by action: {ct['zero_tolerance_labelled_cheaters_by_action']}")
+    print(f"  zero tolerance switch points: {ct['zero_tolerance_switch_points']}")
     print("Profile (medians, original measures):")
     prof = r["label_profile_original_measures"]
     for m in PROFILE_MEASURES:

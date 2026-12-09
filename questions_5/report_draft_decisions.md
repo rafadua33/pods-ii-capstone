@@ -33,6 +33,10 @@
 - **Label and action can differ, on purpose.** Player 9 is 52% cheater and 34% pro: labelled cheater, but encouraged.
   - Encouraging a cheater costs 6; warning a pro costs 18.
   - Between P(cheater) = 0.5 and 0.7, encouraging is the cheapest hedge.
+- **Why not be harder on cheaters? There are two levers, and only one catches more of them.**
+  - **Terminating instead of warning catches no extra cheaters.** It punishes the same players harder. Terminating every labelled cheater still misses 188 expected cheaters (ours: 198), but terminates about 8 pros and 73 normies.
+  - **A lower warning bar does catch more**, at a price in innocent players. Warning everyone at P(cheater) ≥ 0.3 catches 52 more cheaters and warns 13 more pros and 70 more normies.
+  - **Some cheaters cannot be caught without mass warnings.** 76 of the 198 we miss are spread over 10,204 players who are each below 10% cheater.
 
 ## F — What we found
 - **Outcome.** 753 warnings, 513 terminations, 1,442 retention perks; everyone else encouraged.
@@ -52,6 +56,16 @@
 | Complaints per encounter | 0.004 | 0.009 | 0.014 | **0.103** |
 | Repeat invites per encounter | 0.083 | 0.122 | 0.077 | **0.025** |
 
+| Stricter alternatives (expected players, our model) | Cheaters missed | Pros warned / terminated | Normies warned / terminated | Cost, studio table | Cost, zero-tolerance table* |
+|---|---:|---:|---:|---:|---:|
+| Ours | 198 | 4 / 0 | 113 / 10 | **0.40** | 1.20 |
+| Also warn if P(cheater) ≥ 0.3 | 146 | 17 / 0 | 183 / 10 | 0.42 | 1.19 |
+| Also warn if P(cheater) ≥ 0.1 | 76 | 59 / 0 | 465 / 10 | 0.55 | 1.27 |
+| Terminate every labelled cheater | 188 | 1 / 8 | 54 / 73 | 1.59 | 0.89 |
+| Best rule under zero tolerance | 146 | 9 / 1 | 170 / 34 | 1.35 | **0.80** |
+
+\*What-if, not the studio's table: cheaters cost what griefers cost (terminate 0, warn 10, encourage 24, retain 30).
+
 - **The types are real, not artefacts of the model.** Cheaters win races and cover ground as fast as pros, which the model never saw. Riders avoid playing again with griefers.
 - **Where the expected cost comes from:** mostly under-reaction, not false accusation.
   - griefers we encourage: 0.12 points per player;
@@ -69,7 +83,12 @@
 - **Never terminate on suspicion of cheating.** A warning costs nothing if the player is a cheater, and doubt between pro and cheater never leads to termination.
 - **A pro is terminated only if P(griefer) exceeds 0.89.** Our rule expects to terminate no pros and to warn about 4.
 - **The mistake we fear most: suspending a gifted pro (100 points).** Player 10 wins 60% of races and draws complaints, yet rides like a pro, so we retain them.
-- **The mistake we make most:** letting borderline griefers and cheaters off with encouragement. Each costs 6–24 points, and griefers also spoil other riders' games.
+- **The mistake we make most:** letting borderline griefers and cheaters off with encouragement. About 198 of an expected 796 cheaters go unwarned. Each miss costs 6–24 points, and griefers also spoil other riders' games.
+- **If MetalMoon values fair races more than its own table does:**
+  - **The cheap adjustment** is a lower warning bar. Warning at P(cheater) ≥ 0.3 adds 0.02 points per player and catches about 52 more cheaters.
+  - **The expensive one** is termination. Even a zero-tolerance studio should terminate only when a player is at least 89% likely to be a cheater rather than a pro, because a banned pro costs 100.
+  - **Erring toward harshness costs more than erring toward leniency.** The zero-tolerance rule costs 0.95 more per player under the studio's real table; our rule costs only 0.41 more under the zero-tolerance table.
+  - **The table itself is soft on cheaters.** MetalMoon calls cheating incompatible with its values, yet its table prices a warned cheater at zero.
 - **The survey does not change the picture.** Even if only 0.2% cheated, as the survey claims (a cheater prior 33× smaller), 448 warnings would still be warranted.
 - **What would change our mind:**
   - a "cheater" whose sprints are as consistent as a pro's (spread ≤3.4 s) and who practises as much (≥20% of play time). Only 2 of 672 qualify today;
