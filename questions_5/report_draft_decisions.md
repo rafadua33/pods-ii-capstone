@@ -2,6 +2,7 @@
 
 > Draft notes, to be removed before the merge:
 >
+> - **The one-page text for the report is `report_page2_decisions.md`.** This file holds the full analysis behind it, for the repo and the video.
 > - Every number comes from files in `questions_5/output/`:
 >   - `q5_decisions.json` and `q5_report_tables.md`, written by `questions_5/decisions_analysis.py` from the shared posteriors (`provisional_posteriors.py`);
 >   - `q5_structure_provisional.json` for the choice of k;
