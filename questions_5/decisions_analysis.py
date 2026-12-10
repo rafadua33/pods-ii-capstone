@@ -39,6 +39,7 @@ matplotlib.use("Agg")  # scripts write files; no window needed
 import matplotlib.pyplot as plt
 from matplotlib import patheffects
 import numpy as np
+from scipy.stats import spearmanr
 from sklearn.metrics import roc_auc_score
 
 import decisions as dec
@@ -507,9 +508,15 @@ def spec_comparison(labels: np.ndarray, actions: np.ndarray, Q: np.ndarray, raw:
 
 
 def spearman(x: np.ndarray, y: np.ndarray) -> float:
-    """Rank correlation (no ties in these continuous measures worth correcting for)."""
-    rank = lambda v: np.argsort(np.argsort(v))
-    return float(np.corrcoef(rank(x), rank(y))[0, 1])
+    """Rank correlation with tied values given their average rank.
+
+    Some measures are heavily tied (win rate takes about 1,500 distinct values over 12,000
+    players), and breaking ties by sort order would make the result depend on the machine.
+    """
+    rho = spearmanr(x, y).statistic
+    if not np.isfinite(rho):
+        raise ValueError("Rank correlation is undefined (a constant input)")
+    return float(rho)
 
 
 def practice_evidence(axes: dict, raw: dict, labels: np.ndarray) -> dict:

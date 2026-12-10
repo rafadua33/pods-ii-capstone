@@ -71,7 +71,7 @@ This is a proposal with evidence, not an order. C owns page 1, so C makes the fi
   - output: `questions_5/output/q5_posteriors_provisional.csv`, with columns `player_id, p_normie, p_pro, p_cheater, p_griefer` in League row order.
   - Run it with `python questions_5/provisional_posteriors.py`.
 - **What it is:**
-  - Seven axes: technique, speed_residual, contact, blocked, voluntary_exit, commendation, consistency.
+  - Seven axes: technique, speed_residual, contact, blocked, voluntary_exit, commendation, consistency (since renamed `inconsistency`).
   - Full-covariance GMM. BIC over k = 4–11 picks **k = 8**, and all four types appear without overriding BIC.
   - Probabilities are averaged over 20 bootstrap refits (16 kept; a refit is dropped if it loses a type).
   - Mapping rules on each component's median profile, in this order:

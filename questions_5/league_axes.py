@@ -11,7 +11,8 @@ how much:
 * contact, blocked, voluntary_exit - do they spoil the game for others? (griefing signature;
   voluntary exits are early exits minus disconnects, so lag is not counted)
 * commendation - do other riders like playing with them?
-* consistency - how variable are their sprint times? (log interquartile range)
+* inconsistency - how variable are their sprint times? (log interquartile range; higher
+  means LESS consistent, hence the name)
 
 Rates use smoothed denominators (see `smoothed_rate`) so a player seen in very few
 encounters is not judged as harshly as one seen in hundreds.
@@ -63,7 +64,7 @@ AXES = (
     "blocked",
     "voluntary_exit",
     "commendation",
-    "consistency",
+    "inconsistency",
 )
 # The earlier specification, with practice share as an eighth axis: sensitivity analysis only.
 PRACTICE_SPEC_AXES = AXES + ("practice_share",)
@@ -191,7 +192,7 @@ def build_axes(
         # Not a mixture axis (see module docstring); used for the sensitivity spec and as a check.
         # A share, not minutes: minutes grow with total play (r = 0.74 with hours); the share does not.
         "practice_share": np.log(data["practice_minutes"] / (60 * data["hours_played"])),
-        "consistency": np.log(data["sprint_iqr_s"]),
+        "inconsistency": np.log(data["sprint_iqr_s"]),
     }
 
 

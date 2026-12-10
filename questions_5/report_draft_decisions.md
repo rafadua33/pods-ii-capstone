@@ -9,7 +9,7 @@
 >
 >   One exception is marked *provisional*: it compares against page 1's cross-check and will be replaced by page 1's own numbers.
 > - If the shared model changes, rerun both scripts and re-copy the numbers. The two tables marked *generated* can be pasted from `q5_report_tables.md` as they are.
-> - Page 1 owns the clustering description. This page states only what the decisions rely on. The last section is a paragraph offered to page 1; it goes once page 1 has its own numbers.
+> - Page 1 owns the clustering description, including overlap, outliers (its DBSCAN file) and low-confidence players. This page states only what the decisions rely on.
 > - **Length.** This holds everything worth saying, about four pages; the page needs one. The reviewer suggested these cuts:
 >   - the decision-rule figure draws the first four rows of the switch-point table (left) and the label-by-action counts (right), so the table and the outcome bullets can both go;
 >   - cut the examples table to about 6 rows and 8 columns (1, 4, 5, 8, 9, 10 carry the story). If rows go, the numbers in both figures must follow: the decision-rule figure marks players 4, 6, 8, 9 and 11.
@@ -24,7 +24,7 @@
   - **Speed residual:** sprint speed beyond what technique predicts.
   - **Contact, blocking and voluntary early exits:** smoothed rates, logged.
   - **Commendations:** smoothed rate, logged.
-  - **Sprint consistency.**
+  - **Sprint inconsistency:** the log of the spread of a player's sprint times; higher means less consistent.
 - **Why log.** The rates have long tails, and a Gaussian mixture spends components chasing tails.
   - Blocking has a skewness of 14.5 raw, 4.7 square-rooted and 0.9 logged.
   - We compared transforms on the original rate scale: BIC plus the log-Jacobian of the transform, so that every transform is scored as a density of the same rates. The lower the score, the better the fit.
@@ -247,7 +247,7 @@ Typical player (medians): slalom 63, clean laps 77, median sprint 88.9 s, practi
   - **Player 12 shows why we count only voluntary exits.** Riders leave their races early 4× as often as typical. But 69% of those exits are disconnects on a 220 ms connection, so the player is a normie (0.98).
 - *Figure (q5_decisions_type_map.png):*
   - *Left: technique against sprint time, coloured by label. Technique is the mean z-score of slalom, navigation, −log braking error and clean laps, so 0 is the league average.*
-  - *Right: collisions per encounter against blocked deliveries per lobby, both on square-root scales.*
+  - *Right: collisions per encounter against blocked deliveries per lobby, both on square-root scales. The model uses logged smoothed rates; the figure uses square roots so that players with no blocked deliveries stay on the chart.*
   - *Numbers are rows of the examples table. On the right panel only the griefing cases (7, 8, 11, 12) are numbered; the others sit in the grey corner.*
   - *What to look for: the purple cloud of cheaters above the diagonal, fast for their technique; and the two brown griefer arms, rammers to the right and blockers upward.*
 - *Figure (q5_decisions_rule.png):*
@@ -306,19 +306,3 @@ Typical player (medians): slalom 63, clean laps 77, median sprint 88.9 s, practi
     - Player 11 is the extreme case. They block 9× typical, while riders leave their races only 1.1× as often. We retain them as a probable pro (0.72).
     - If MetalMoon considers blocking deliveries illegitimate even when no one leaves, these riders deserve a warning instead. That is the studio's call, not the data's.
 - **Limitation.** Every cost and count here is a model estimate, because we have no true types. Near boundaries the probabilities are not reliable to two decimals. That is why we report refit agreement and regret, not a single number.
-
-## Offered to page 1 (structure): overlap, outliers and unassigned players
-
-> Draft note: delete this section once page 1 reports its own numbers on the shared model.
-
-- **Overlap.** 777 players (6%) have no type above 0.6, and 229 have no type above 0.5.
-  - 504 are torn between normie and pro.
-  - 165 are torn between normie and cheater.
-  - 52 are torn between normie and griefer.
-  - 49 are torn between pro and cheater.
-  - 7 are torn between pro and griefer.
-- **Unassigned.** The question requires a label for everyone, so no one is left unassigned. Instead we flag the 777 low-confidence labels and the 210 contested actions.
-- **Outliers.** The 120 players with the lowest mixture density are the least typical of any component (the bottom 1%).
-  - They are mostly normies (47) and griefers (43), with 18 cheaters and 12 pros.
-  - **They are not low-confidence.** 55% have a top probability of at least 0.99, against 38% overall.
-  - 41 of them are terminated (34%, against 4% overall).

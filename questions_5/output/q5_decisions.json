@@ -185,10 +185,10 @@
     "share_griefer_faster": 0.0
   },
   "practice_evidence": {
-    "spearman_practice_vs_technique": 0.5176730566505073,
-    "spearman_practice_vs_speed_residual": 0.0029118590271656874,
-    "spearman_win_rate_vs_sprint_speed": 0.7575869281985202,
-    "spearman_invites_vs_commendations": 0.3494044532458643,
+    "spearman_practice_vs_technique": 0.5176729755084741,
+    "spearman_practice_vs_speed_residual": 0.0029120425100030195,
+    "spearman_win_rate_vs_sprint_speed": 0.7591870777165555,
+    "spearman_invites_vs_commendations": 0.34951075194978815,
     "auc_practice_pro_vs_cheater": 0.837259600892265,
     "auc_practice_beyond_technique_pro_vs_cheater": 0.5612294266594321,
     "auc_practice_pro_vs_normie": 0.8307548977330658,

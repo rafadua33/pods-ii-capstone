@@ -11,9 +11,10 @@ none of them is a pro group; the most skilled one is a broad "better half" of th
 Pros are the top of a skill continuum, not a separate cluster, so a mixture only shows them
 once it has enough components. We therefore start at the BIC choice and take the smallest
 number of components whose fit, and at least three quarters of whose bootstrap refits, name
-all four types. The rule is fixed in advance; it does not look at how many pros result. When the structure work delivers its own posteriors in the same format, the
-decision code reads that file instead; until then, and afterwards as an independent check,
-this file stands in.
+all four types. The rule does not look at how many pros result.
+
+This file is the shared source of posteriors for both Q5 pages, as agreed with the
+structure team. Page 1's own mixture serves as an independent cross-check.
 
 Why a Gaussian mixture: it gives each player a probability for every component, which is
 exactly what an expected-cost decision needs, and its clusters may be elongated and of

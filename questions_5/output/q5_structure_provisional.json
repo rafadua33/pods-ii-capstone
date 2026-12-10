@@ -6,7 +6,7 @@
     "blocked",
     "voluntary_exit",
     "commendation",
-    "consistency"
+    "inconsistency"
   ],
   "rate_transform": "log",
   "bic_by_k": {

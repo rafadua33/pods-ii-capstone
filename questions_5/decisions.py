@@ -45,7 +45,7 @@ COSTS = np.array(
     dtype=float,
 )
 
-# Agreed input format from the structure work (to be confirmed with workstream C).
+# Posterior file format, agreed with the structure team (workstream C).
 POSTERIOR_COLUMNS = ("player_id",) + tuple(f"p_{t}" for t in TYPES)
 
 
