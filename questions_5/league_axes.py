@@ -8,12 +8,25 @@ how much:
 
 * technique  - can they ride? (slalom, navigation, braking, clean laps)
 * speed_residual - are they faster than their technique explains? (cheating signature)
-* contact, blocked, voluntary_exit - do they spoil the game for others? (griefing signature)
+* contact, blocked, voluntary_exit - do they spoil the game for others? (griefing signature;
+  voluntary exits are early exits minus disconnects, so lag is not counted)
 * commendation - do other riders like playing with them?
 * consistency - how variable are their sprint times? (log interquartile range)
 
 Rates use smoothed denominators (see `smoothed_rate`) so a player seen in very few
 encounters is not judged as harshly as one seen in hundreds.
+
+The four rate axes (contact, blocked, voluntary_exit, commendation) are logged. Why log:
+we compared log, square root and no transform by fitting the mixture on each and scoring
+it on the ORIGINAL rate scale (BIC plus the log-Jacobian of the transform, the Box-Cox
+argument), so every variant is judged on the same data. Log fits best by a wide margin;
+square root, which an earlier version used, fits worse and needs more components to
+cover the long tails. That earlier fit happened to carve out a pro component at the BIC
+choice, which is not a reason to prefer a worse fit: under the better-fitting log, pros
+appear only once enough components are allowed (see `provisional_posteriors.choose_k`),
+because they are the top of a skill continuum, not a separate group. Evidence:
+`questions_5/transform_check.py` writes `output/q5_transform_check.json`. Smoothing keeps
+every rate above zero, so the log is always defined.
 
 `practice_share` (log share of playing time spent on training courses) is computed but is
 NOT a mixture axis. Management describes pros as "exceptionally skilled, entirely
@@ -117,8 +130,45 @@ def robust_curve(x: np.ndarray, y: np.ndarray, degree: int = 2, cutoff: float = 
     return coef, float(sd)
 
 
-def build_axes(data: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
-    """Compute the interpretable axes (unscaled) from the raw league measures."""
+def smoothed_rates(
+    data: dict[str, np.ndarray], m_enc: float | None = None, m_lobby: float | None = None
+) -> dict[str, np.ndarray]:
+    """The four smoothed rates behind the rate axes, before any transform.
+
+    `m_enc` and `m_lobby` are the pseudo-exposures used to smooth the per-encounter and
+    per-lobby rates. Leave them as None for the reported model (5th percentile of each
+    exposure, currently 31 encounters and 6 lobbies). They exist so the structure page can
+    rerun its smoothing-strength check on the shared axes (e.g. token or doubled smoothing)
+    without copying this function. Exposed separately so the transform check scores
+    alternatives on exactly these rates.
+    """
+    for name, value in (("m_enc", m_enc), ("m_lobby", m_lobby)):
+        if value is not None and not (np.isfinite(value) and value > 0):
+            # Zero smoothing would put log of raw 0/n rates back in; negative is meaningless.
+            raise ValueError(f"{name} must be a positive number or None, got {value!r}.")
+    encounters = data["peer_encounters"]
+    lobbies = data["shared_lobbies"]
+    # Pseudo-exposure ~ the 5th percentile of exposure: enough to tame tiny records.
+    enc_k = float(np.percentile(encounters, 5)) if m_enc is None else float(m_enc)
+    lob_k = float(np.percentile(lobbies, 5)) if m_lobby is None else float(m_lobby)
+    # Disconnects are a subset of early exits; removing them leaves exits riders chose.
+    voluntary = data["peer_early_exits"] - data["peer_disconnects"]
+    return {
+        "contact": smoothed_rate(data["contact_events"], encounters, enc_k),
+        "blocked": smoothed_rate(data["blocked_deliveries"], lobbies, lob_k),
+        "voluntary_exit": smoothed_rate(voluntary, encounters, enc_k),
+        "commendation": smoothed_rate(data["commendations"], encounters, enc_k),
+    }
+
+
+def build_axes(
+    data: dict[str, np.ndarray], m_enc: float | None = None, m_lobby: float | None = None
+) -> dict[str, np.ndarray]:
+    """Compute the interpretable axes (unscaled) from the raw league measures.
+
+    `m_enc` and `m_lobby` set the rate smoothing; see `smoothed_rates`.
+    """
+    rates = smoothed_rates(data, m_enc, m_lobby)
     technique = np.mean(
         [
             zscore(data["slalom_score"]),
@@ -133,21 +183,11 @@ def build_axes(data: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
     coef, sd = robust_curve(technique, speed)
     speed_residual = (speed - np.polyval(coef, technique)) / sd
 
-    encounters = data["peer_encounters"]
-    lobbies = data["shared_lobbies"]
-    # Pseudo-exposure ~ the 5th percentile of exposure: enough to tame tiny records.
-    enc_k = float(np.percentile(encounters, 5))
-    lob_k = float(np.percentile(lobbies, 5))
-    # Disconnects are a subset of early exits; removing them leaves exits riders chose.
-    voluntary = data["peer_early_exits"] - data["peer_disconnects"]
-
     return {
         "technique": technique,
         "speed_residual": speed_residual,
-        "contact": np.sqrt(smoothed_rate(data["contact_events"], encounters, enc_k)),
-        "blocked": np.sqrt(smoothed_rate(data["blocked_deliveries"], lobbies, lob_k)),
-        "voluntary_exit": np.sqrt(smoothed_rate(voluntary, encounters, enc_k)),
-        "commendation": smoothed_rate(data["commendations"], encounters, enc_k),
+        # Log: the best fit on the original rate scale (module docstring, transform_check.py).
+        **{name: np.log(rate) for name, rate in rates.items()},
         # Not a mixture axis (see module docstring); used for the sensitivity spec and as a check.
         # A share, not minutes: minutes grow with total play (r = 0.74 with hours); the share does not.
         "practice_share": np.log(data["practice_minutes"] / (60 * data["hours_played"])),

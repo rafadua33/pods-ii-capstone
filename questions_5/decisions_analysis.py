@@ -196,10 +196,12 @@ def refit_models(data: dict, axes: dict, k: int, P_reported: np.ndarray) -> dict
         f"k={k - 1}": (Z, k - 1, pp.BAG_SEED, False),
         f"k={k + 1}": (Z, k + 1, pp.BAG_SEED, False),
         "practice share as an axis": (la.axes_matrix(axes, la.PRACTICE_SPEC_AXES), k, pp.BAG_SEED, False),
-        # Our bag drops refits with no pro group; this keeps them, calling their most skilled
-        # component pro, to show what the dropping costs.
-        "all 20 refits (pro forced where missing)": (Z, k, pp.BAG_SEED, True),
     }
+    if bag.failures:
+        # Our bag dropped refits with no pro group; this keeps them, calling their most skilled
+        # component pro, to show what the dropping costs. With no dropped refit it would only
+        # repeat our own model, so it is left out rather than reported as a trivial zero.
+        specs[f"all {pp.N_BAG} refits (pro forced where missing)"] = (Z, k, pp.BAG_SEED, True)
     alts, errors = {}, {}
     for name, (Zs, ks, seed, relax) in specs.items():
         try:
@@ -391,12 +393,20 @@ def value_of_information(P: np.ndarray, actions: np.ndarray) -> dict:
     ec = dec.expected_costs(P)[np.arange(len(P)), actions]
     order = np.argsort(-ec)
     total = float(ec.sum())
-    return {
-        "total_expected_points": total,
-        **{f"top_{n}": {"share_of_expected_cost": float(ec[order[:n]].sum() / total),
-                        "actions": counts(actions[order[:n]], ACTIONS),
-                        "labels": counts(P[order[:n]].argmax(axis=1), TYPES)} for n in REVIEW_SIZES},
-    }
+    not_sanctioned = np.isin(actions, [ACTIONS.index("encourage"), ACTIONS.index("retain")])
+    cheater = TYPES.index("cheater")
+
+    def batch(n: int) -> dict:
+        top = order[:n]
+        lenient = top[not_sanctioned[top]]
+        return {"share_of_expected_cost": float(ec[top].sum() / total),
+                "actions": counts(actions[top], ACTIONS),
+                "labels": counts(P[top].argmax(axis=1), TYPES),
+                # How much of the cheating we let through a review of this batch could catch.
+                "expected_cheaters_among_not_sanctioned": float(P[lenient, cheater].sum()),
+                "expected_cheaters_not_sanctioned_overall": float(P[not_sanctioned, cheater].sum())}
+
+    return {"total_expected_points": total, **{f"top_{n}": batch(n) for n in REVIEW_SIZES}}
 
 
 def skilled_players(ids, axes, raw, P, labels, actions, vote) -> dict:
@@ -616,7 +626,7 @@ def pick_examples(ids, P, labels, actions, vote_action, vote_label, axes, raw, l
     if gifted.size:
         picks.append(("gifted pro with complaints", int(gifted[np.argmax(raw["reports_per_encounter"][gifted])])))
     # A combination no component represents: pro-level skill plus heavy blocking, while other
-    # riders do not walk out. The model is sure about such players; their label is our judgement call.
+    # riders do not walk out. No component is built for them, so their label is our judgement call.
     typical_blocked = np.median(raw["blocked_per_lobby"])
     typical_exit = np.median(raw["voluntary_exit_per_encounter"])
     skilled_blocker = np.flatnonzero((axes["technique"] >= np.quantile(axes["technique"], pp.PRO_MIN_TECHNIQUE_QUANTILE))
@@ -779,15 +789,17 @@ def figure_type_map(labels, axes, raw, examples, path: Path) -> None:
         for m, colour, name in [(~griefer, TYPE_COLORS["normie"], "everyone else"), (griefer, TYPE_COLORS["griefer"], "griefer")]:
             ax[1].scatter(raw["contact_per_encounter"][m], raw["blocked_per_lobby"][m], s=3, alpha=0.5, c=colour, label=name)
 
-        ax[0].set(xlabel="Technique (mean z-score: slalom, navigation,\nbraking, clean laps)",
-                  ylabel="Median sprint time (s, faster up)", title="Cheaters are fast for their technique")
+        # Short labels: the caption gives the technique formula; "0 = league average" is enough to read the axis.
+        ax[0].set(xlabel="Riding technique (0 = league average)",
+                  ylabel="Typical sprint time (s), faster at top", title="Cheaters: fast for their technique")
         ticks = ax[0].get_yticks()
         ax[0].set_yticks(ticks, [f"{-t:.0f}" for t in ticks])
         # Square-root axes keep the crowded corner readable without hiding zeros (log would).
         for setter in (ax[1].set_xscale, ax[1].set_yscale):
             setter("function", functions=(np.sqrt, np.square))
-        ax[1].set(xlabel="Contact events per encounter\n(square-root scale)",
-                  ylabel="Blocked deliveries per lobby\n(square-root scale)", title="Griefers ram or block")
+        # The scale note stays: tick spacing is uneven, and without it distances would be misread.
+        ax[1].set(xlabel="Collisions per encounter (√ scale)",
+                  ylabel="Blocked deliveries per lobby (√ scale)", title="Griefers: rammers and blockers")
         ax[1].set_xticks([0, 0.1, 0.5, 1, 2, 4, 6], ["0", "0.1", "0.5", "1", "2", "4", "6"])
         ax[1].set_yticks([0, 0.2, 1, 2, 5, 10, 20], ["0", "0.2", "1", "2", "5", "10", "20"])
         ax[0].legend(markerscale=4, loc="lower right")
@@ -812,33 +824,89 @@ def figure_type_map(labels, axes, raw, examples, path: Path) -> None:
         plt.close(fig)
 
 
-def figure_cost_lines(path: Path) -> None:
-    """Expected cost of each action as doubt shifts between two types."""
-    with plt.rc_context(FIGURE_STYLE):
-        _draw_cost_lines(path)
+# The doubts that matter most for the decision, as (left type, right type) on each strip.
+STRIP_PAIRS = (("normie", "pro"), ("pro", "cheater"), ("normie", "cheater"), ("normie", "griefer"))
+STRIP_STEP = 1.35  # vertical room per strip: switch points sit below a bar, example markers above it
+# An example is drawn on a strip only if almost all its probability is on that strip's two types;
+# otherwise the third type can move its action and the strip would show the wrong one.
+STRIP_MIN_PAIR_MASS = 0.8
+STRIP_MIN_SIDE = 0.25  # and only if it is genuinely in doubt between the two
+ACTION_TEXT = {"encourage": "white", "retain": "black", "warn": "black", "terminate": "white"}  # readable on each fill
 
 
-def _draw_cost_lines(path: Path) -> None:
-    fig, ax = plt.subplots(1, 2, figsize=(11, 4.2))
-    q = np.linspace(0, 1, 401)
-    for a_ax, (ta, tb) in zip(ax, [("pro", "cheater"), ("normie", "griefer")]):
-        ia, ib = TYPES.index(ta), TYPES.index(tb)
+def _strip_panel(ax, examples) -> None:
+    """One bar per two-type doubt, coloured by the cheapest action as the right-hand type grows likelier.
+
+    This draws the switch-point table directly: a reader sees the action change at each
+    threshold without having to compare crossing cost lines.
+    """
+    for row, (ta, tb) in enumerate(STRIP_PAIRS):
+        y = (len(STRIP_PAIRS) - 1 - row) * STRIP_STEP
+        segments = dec.pairwise_policy(ta, tb)
+        for s in segments:
+            low, high = float(s.low), float(s.high)
+            ax.barh(y, high - low, left=low, height=0.55, color=ACTION_COLORS[s.action], edgecolor="white", lw=1.5)
+            ax.text((low + high) / 2, y, s.action, ha="center", va="center", fontsize=11,
+                    color=ACTION_TEXT[s.action], weight="bold")
+        for s in segments[1:]:
+            ax.text(float(s.low), y - 0.36, f"{float(s.low):.0%}", ha="center", va="top", fontsize=10, color="0.25")
+        ax.text(-0.015, y, ta, ha="right", va="center", fontsize=12)
+        ax.text(1.015, y, tb, ha="left", va="center", fontsize=12)
+        for e in examples:
+            pa, pb = e["p_" + ta], e["p_" + tb]
+            if pa + pb < STRIP_MIN_PAIR_MASS or min(pa, pb) < STRIP_MIN_SIDE:
+                continue
+            q = pb / (pa + pb)
+            on_strip = next(s for s in segments if float(s.low) <= q <= float(s.high))
+            if on_strip.action != e["action"]:
+                continue  # the other two types moved this player's action; leave it off rather than mislead
+            ax.plot(q, y + 0.36, marker="v", color="black", ms=7, clip_on=False)
+            ax.text(q, y + 0.45, str(e["n"]), ha="center", va="bottom", fontsize=LABEL_PT, weight="bold")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(-0.75, (len(STRIP_PAIRS) - 1) * STRIP_STEP + 0.75)
+    ax.set_yticks([])
+    ax.set_xticks([0, 0.25, 0.5, 0.75, 1], ["0%", "25%", "50%", "75%", "100%"])
+    ax.set_xlabel("Chance the player is the right-hand type, when torn between the two")
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.set_title("Cheapest action when we are torn between two types", pad=26)
+    ax.text(0.5, 1.02, "Termination needs likely griefing: even a sure cheater is only warned.", transform=ax.transAxes,
+            ha="center", va="bottom", fontsize=10.5, style="italic", color="0.3")
+
+
+def _count_grid(ax, labels: np.ndarray, actions: np.ndarray) -> None:
+    """Players by most-likely type (rows) and action (columns); off-diagonal cells are the hedges."""
+    grid = np.zeros((len(TYPES), len(ACTIONS)), dtype=int)
+    np.add.at(grid, (labels, actions), 1)
+    for i in range(len(TYPES)):
+        row_total = grid[i].sum()
         for j, act in enumerate(ACTIONS):
-            a_ax.plot(q, (1 - q) * dec.COSTS[ia, j] + q * dec.COSTS[ib, j], color=ACTION_COLORS[act], label=act)
-        for s in dec.pairwise_policy(ta, tb):
-            a_ax.axvspan(float(s.low), float(s.high), color=ACTION_COLORS[s.action], alpha=0.10)
-            a_ax.text((float(s.low) + float(s.high)) / 2, 0.97, s.action, transform=a_ax.get_xaxis_transform(),
-                      ha="center", va="top", fontsize=10, color=ACTION_COLORS[s.action])
-        a_ax.set(xlabel=f"P({tb}) when the player is either {ta} or {tb}", ylabel="Expected cost (points)",
-                 title=f"{ta.capitalize()} or {tb}?", ylim=(0, 32 if tb == "griefer" else 22))
-        a_ax.spines[["top", "right"]].set_visible(False)
-    ax[0].text(0.99, 0.80, "terminate: 100 -> 20,\nmostly off the chart", transform=ax[0].transAxes, ha="right",
-               fontsize=10, color=ACTION_COLORS["terminate"])
-    handles, names = ax[0].get_legend_handles_labels()
-    fig.legend(handles, names, loc="lower center", ncol=4, frameon=False)
-    fig.tight_layout(rect=(0, 0.08, 1, 1))
-    fig.savefig(path, dpi=300)
-    plt.close(fig)
+            n = int(grid[i, j])
+            share = n / row_total if row_total else 0.0
+            if n:  # shade by share of the row, so small rows (griefers) read as clearly as normies
+                ax.add_patch(plt.Rectangle((j, -i - 1), 1, 1, color=ACTION_COLORS[act], alpha=0.12 + 0.75 * share))
+            dark_fill = share > 0.6 and ACTION_TEXT[act] == "white"
+            ax.text(j + 0.5, -i - 0.5, f"{n:,}" if n else "-", ha="center", va="center", fontsize=11,
+                    color="white" if dark_fill else "black")
+    ax.set_xlim(0, len(ACTIONS))
+    ax.set_ylim(-len(TYPES), 0)
+    ax.set_xticks(np.arange(len(ACTIONS)) + 0.5, ACTIONS)
+    ax.xaxis.tick_top()
+    ax.set_yticks(-np.arange(len(TYPES)) - 0.5, [f"{t} ({int(grid[i].sum()):,})" for i, t in enumerate(TYPES)])
+    ax.tick_params(length=0)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    ax.set_title("What each most-likely type receives", pad=26)
+
+
+def figure_decision_rule(labels, actions, examples, path: Path) -> None:
+    """Left: the decision rule along each two-type doubt. Right: what it does to the 12,000 players."""
+    with plt.rc_context(FIGURE_STYLE):
+        fig, ax = plt.subplots(1, 2, figsize=(14, 4.8), gridspec_kw={"width_ratios": [1.9, 1]})
+        _strip_panel(ax[0], examples)
+        _count_grid(ax[1], labels, actions)
+        fig.subplots_adjust(left=0.06, right=0.985, top=0.82, bottom=0.15, wspace=0.62)
+        fig.savefig(path, dpi=300)
+        plt.close(fig)
 
 
 def write_actions(path: Path, ids, P, labels, actions, vote_label, vote_action, tiers) -> None:
@@ -1010,7 +1078,7 @@ def main() -> None:
     write_actions(output_dir / "q5_actions.csv", ids, P, labels, actions, vote_label, vote_action, tiers)
     (output_dir / "q5_report_tables.md").write_text(report_tables(examples, structure))
     figure_type_map(labels, axes, raw, examples, figure_dir / "q5_decisions_type_map.png")
-    figure_cost_lines(figure_dir / "q5_decisions_cost_lines.png")
+    figure_decision_rule(labels, actions, examples, figure_dir / "q5_decisions_rule.png")
     print_summary(results)
 
 

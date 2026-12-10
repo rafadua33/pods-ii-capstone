@@ -1,10 +1,17 @@
 """Question 5: provisional type probabilities, so the decision work can run on real data.
 
-This is workstream D's stand-in for the structure work's posteriors. It fits Gaussian
-mixtures on the interpretable axes from `league_axes.py`, chooses the number of components
-by BIC, and maps each component to one of the four types with explicit rules stated in
+This is the shared model for both Q5 pages. It fits Gaussian mixtures on the
+interpretable axes from `league_axes.py`, chooses the number of components with the rule in
+`choose_k`, and maps each component to one of the four types with explicit rules stated in
 original league measures. A type's probability is the sum of the probabilities of its
-components. When the structure work delivers its own posteriors in the same format, the
+components.
+
+Why not simply the BIC choice: on the log-rate axes BIC prefers very few components, and
+none of them is a pro group; the most skilled one is a broad "better half" of the league.
+Pros are the top of a skill continuum, not a separate cluster, so a mixture only shows them
+once it has enough components. We therefore start at the BIC choice and take the smallest
+number of components whose fit, and at least three quarters of whose bootstrap refits, name
+all four types. The rule is fixed in advance; it does not look at how many pros result. When the structure work delivers its own posteriors in the same format, the
 decision code reads that file instead; until then, and afterwards as an independent check,
 this file stands in.
 
@@ -38,7 +45,7 @@ from sklearn.mixture import GaussianMixture
 import league_axes as la
 
 SEED = 112
-K_RANGE = range(4, 12)
+K_RANGE = range(1, 12)  # BIC scan; the stability rule then starts at max(BIC choice, 4)
 N_INIT = 10  # EM restarts per fit; a mixture can settle in a poor local optimum
 N_BAG = 20  # bootstrap refits averaged into the reported probabilities
 BAG_SEED = SEED + 200
@@ -247,6 +254,29 @@ def bagged_posteriors(Z: np.ndarray, data: dict, axes: dict, k: int, n_bag: int 
     return Bag(P / P.sum(axis=1, keepdims=True), members, member_profiles, np.mean(densities, axis=0), failures, relaxed)
 
 
+def choose_k(Z: np.ndarray, data: dict, axes: dict, k_bic: int) -> tuple[int, list[dict], Bag, dict[int, str]]:
+    """Smallest k from the BIC choice up whose fit and bootstrap refits name all four types.
+
+    BIC alone stops where the cheaper description of the data ends, and on the log-rate
+    axes that description has no pro group (pros shade into skilled normies). Going up one
+    component at a time until the full-data fit names all four types AND the bag passes its
+    stability gate (at most MAX_BAG_FAILURES refits losing a type) gives the most
+    parsimonious model that can describe management's four types reliably. Every k passed
+    over is returned with the reason, so the report can say what BIC alone would have given.
+    """
+    rejected: dict[int, str] = {}
+    for k in range(max(k_bic, len(TYPES)), max(K_RANGE) + 1):
+        try:
+            _, profiles = fit_types(Z, data, axes, k)
+            bag = bagged_posteriors(Z, data, axes, k)
+        except RuntimeError as err:
+            rejected[k] = str(err).splitlines()[0]
+            print(f"  k={k} rejected: {rejected[k]}", file=sys.stderr)
+            continue
+        return k, profiles, bag, rejected
+    raise RuntimeError(f"No k up to {max(K_RANGE)} names all four types stably; rejected: {rejected}")
+
+
 def write_posteriors(path: Path, ids: np.ndarray, P: np.ndarray) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="") as f:
@@ -261,17 +291,21 @@ def main() -> None:
     axes = la.build_axes(data)
     Z = la.axes_matrix(axes)
 
-    k, bic = select_k(Z)
+    k_bic, bic = select_k(Z)
     # The full-data fit describes the components (the mapping table); the bag gives the probabilities.
-    _, profiles = fit_types(Z, data, axes, k)
-    bag = bagged_posteriors(Z, data, axes, k)
+    k, profiles, bag, rejected = choose_k(Z, data, axes, k_bic)
     for msg in bag.failures:
         print(f"  {msg}", file=sys.stderr)
     write_posteriors(POSTERIOR_FILE, ids, bag.P)
 
     summary = {
         "axes": list(la.AXES),
+        "rate_transform": "log",
         "bic_by_k": bic,
+        "bic_best_k": k_bic,
+        "k_rejected": {str(kk): reason for kk, reason in rejected.items()},
+        "k_rule": "smallest k >= max(BIC choice, 4) whose full-data fit names all four types and whose "
+                  f"bag loses a type in at most {MAX_BAG_FAILURES} of {N_BAG} refits",
         "chosen_k": k,
         "components": profiles,
         "mapping_margins_full_fit": mapping_margins(profiles),
@@ -280,7 +314,7 @@ def main() -> None:
     }
     STRUCTURE_FILE.write_text(json.dumps(summary, indent=2))
 
-    print("BIC by k: " + ", ".join(f"{kk}: {v:,.0f}" for kk, v in bic.items()) + f"  -> k = {k}")
+    print("BIC by k: " + ", ".join(f"{kk}: {v:,.0f}" for kk, v in bic.items()) + f"  -> BIC choice {k_bic}, chosen k = {k}")
     for p in sorted(profiles, key=lambda p: TYPES.index(p["type"])):
         print(f"  component {p['component']} ({p['players']:>5} players) -> {p['type']:<8} {p['reason']}")
     print(f"Bag: {len(bag.members)}/{N_BAG} refits kept")
