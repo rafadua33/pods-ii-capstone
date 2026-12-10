@@ -48,6 +48,7 @@ import provisional_posteriors as pp
 
 HERE = Path(__file__).resolve().parent
 OUTPUT = HERE / "output"
+OUTLIER_FILE = OUTPUT / "q5_outliers.csv"  # page 1 (structure) writes it; read-only here
 FIGURES = HERE / "figures"
 
 TYPES, ACTIONS = dec.TYPES, dec.ACTIONS
@@ -603,6 +604,23 @@ def reconsider_counts(P: np.ndarray, labels: np.ndarray, raw: dict) -> dict:
     }
 
 
+def load_outlier_flags(ids: np.ndarray) -> np.ndarray | None:
+    """Page 1's DBSCAN outlier flags (output/q5_outliers.csv), aligned to our player order.
+
+    Returns None, with a note, when page 1 has not produced the file yet; the example that
+    needs it is then left out. A file that exists but does not match the League rows is an
+    error, because a misaligned flag would silently describe the wrong player.
+    """
+    if not OUTLIER_FILE.exists():
+        print(f"  note: {OUTLIER_FILE.name} not found (page 1 writes it); the outlier example is left out", file=sys.stderr)
+        return None
+    with OUTLIER_FILE.open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    if [r["player_id"] for r in rows] != [str(i) for i in ids]:
+        raise ValueError(f"{OUTLIER_FILE} is not in League row order; rerun page 1's structure_workflow.py")
+    return np.array([r["is_outlier"] == "1" for r in rows])
+
+
 def pick_examples(ids, P, labels, actions, vote_action, vote_label, axes, raw, log_density) -> list[dict]:
     """Clear and ambiguous player per type, plus the cases the spec hints at.
 
@@ -646,6 +664,13 @@ def pick_examples(ids, P, labels, actions, vote_action, vote_label, axes, raw, l
                            & (raw["disconnect_share_of_exits"] >= 0.5))
     if laggy.size:
         picks.append(("laggy normie, many exits", int(laggy[np.argmax(raw["early_exit_per_encounter"][laggy])])))
+    # Page 1's DBSCAN outlier who is nonetheless a certain cheater: shows that "outlier" means
+    # "unlike everyone else", not "hard to classify". The flag comes from page 1's file.
+    outlier = load_outlier_flags(ids)
+    if outlier is not None:
+        sure_outlier_cheater = np.flatnonzero(outlier & (labels == CHEATER) & (P[:, CHEATER] >= 0.9) & calm_net)
+        if sure_outlier_cheater.size:  # the most extreme one, so the case is unmistakable
+            picks.append(("outlier, yet certain", int(sure_outlier_cheater[np.argmax(axes["speed_residual"][sure_outlier_cheater])])))
 
     gaps = cost_gap(P)
     density_pct = None if log_density is None else np.argsort(np.argsort(log_density)) / (len(P) - 1) * 100
@@ -1081,7 +1106,7 @@ def main() -> None:
 
     output_dir.mkdir(parents=True, exist_ok=True)
     figure_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "q5_decisions.json").write_text(json.dumps(results, indent=2, default=str))
+    (output_dir / "q5_decisions.json").write_text(json.dumps(pp.rounded(results), indent=2, default=str))
     write_actions(output_dir / "q5_actions.csv", ids, P, labels, actions, vote_label, vote_action, tiers)
     (output_dir / "q5_report_tables.md").write_text(report_tables(examples, structure))
     figure_type_map(labels, axes, raw, examples, figure_dir / "q5_decisions_type_map.png")

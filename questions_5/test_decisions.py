@@ -4,9 +4,13 @@ rule, the shared posterior file, the axes and the data-use rule.
 Run from the repo root:  python -m unittest discover -s questions_5 -p "test_*.py"
 """
 
+import contextlib
+import io
 import re
 import sys
+import tempfile
 import unittest
+from unittest import mock
 from fractions import Fraction as F
 from pathlib import Path
 
@@ -16,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))  # the Q5 modules import each other by bare name
 
 import decisions as dec  # noqa: E402
+import decisions_analysis as da  # noqa: E402
 import league_axes as la  # noqa: E402
 import provisional_posteriors as pp  # noqa: E402
 
@@ -95,6 +100,31 @@ class SharedPosteriorTests(unittest.TestCase):
         for bad in (0, -1, float("nan")):
             with self.subTest(m_enc=bad), self.assertRaises(ValueError):
                 la.smoothed_rates(self.data, m_enc=bad)
+
+
+class OutlierFileTests(unittest.TestCase):
+    """Page 1's outlier flags feed example 13; a misaligned file must fail loudly."""
+
+    IDS = np.array(["PV1", "PV2", "PV3"])
+
+    def _load(self, text: str | None):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "q5_outliers.csv"
+            if text is not None:
+                path.write_text(text)
+            with mock.patch.object(da, "OUTLIER_FILE", path), contextlib.redirect_stderr(io.StringIO()):
+                return da.load_outlier_flags(self.IDS)
+
+    def test_flags_follow_league_row_order(self):
+        flags = self._load("player_id,dbscan_cluster,is_outlier\nPV1,0,0\nPV2,-1,1\nPV3,0,0\n")
+        np.testing.assert_array_equal(flags, [False, True, False])
+
+    def test_misaligned_file_raises(self):
+        with self.assertRaises(ValueError):
+            self._load("player_id,dbscan_cluster,is_outlier\nPV2,-1,1\nPV1,0,0\nPV3,0,0\n")
+
+    def test_missing_file_leaves_the_example_out(self):
+        self.assertIsNone(self._load(None))
 
 
 class DataUseTests(unittest.TestCase):

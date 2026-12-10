@@ -2,6 +2,7 @@
 
 > Notes for the merge (delete before submission):
 >
+> - **Superseded for the report by `report_q5.md`**, which merges this page with page 1 and adds example 13. Edit that file, not this one.
 > - This is the one-page text for the report. The full analysis, with every check, stays in `report_draft_decisions.md`. Every number traces to `questions_5/output/`.
 > - Each heading holds the decisions half of the shared Q5 heading. Where it sits depends on the layout agreed with page 1 (see `REPLY_TO_REVIEW.md`).
 > - Size: about 570 words including headings and captions, plus one figure (`figures/q5_decisions_rule.png`) and one table.

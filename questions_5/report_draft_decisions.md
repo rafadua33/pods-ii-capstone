@@ -7,8 +7,6 @@
 >   - `q5_decisions.json` and `q5_report_tables.md`, written by `questions_5/decisions_analysis.py` from the shared posteriors (`provisional_posteriors.py`);
 >   - `q5_structure_provisional.json` for the choice of k;
 >   - `q5_transform_check.json` for the transform.
->
->   One exception is marked *provisional*: it compares against page 1's cross-check and will be replaced by page 1's own numbers.
 > - If the shared model changes, rerun both scripts and re-copy the numbers. The two tables marked *generated* can be pasted from `q5_report_tables.md` as they are.
 > - Page 1 owns the clustering description, including overlap, outliers (its DBSCAN file) and low-confidence players. This page states only what the decisions rely on.
 > - **Length.** This holds everything worth saying, about four pages; the page needs one. The reviewer suggested these cuts:
@@ -297,11 +295,10 @@ Typical player (medians): slalom 63, clean laps 77, median sprint 88.9 s, practi
   - **A "cheater" who rides like a pro:** sprints as consistent as a pro's (spread ≤ 3.7 s) and pro-level practice (≥ 16% of play time). Only 4 of 760 qualify today.
   - **A "griefer" whose early exits are mostly disconnects.** None of 513 qualify today.
   - **A cheat that raises technique as well as speed** (assumption 5). Its users would look like our pros, and nothing in the league data would expose them. That would take the studio's own cheat detection.
-  - **The structure team's model drawing the pro line much lower.** *Provisional, until page 1 recomputes on the shared axes:*
-    - Its current cross-check calls 1,110 of our normies pros.
-    - Their mean win rate (0.18) sits between that of players both models call pro (0.33) and players both call normie (0.09).
-    - If that line were right, our actions would cost 0.26 points per player more than necessary. If ours is right, its actions would cost 0.20 more.
-    - Almost all of the difference is encourage versus retain for those 1,110.
+  - **An independent model drawing the lines elsewhere.** Page 1 built its own mixture on the shared axes (`q5_crosscheck_summary.json`).
+    - It agrees with ours on 97.6% of labels and 96.6% of actions.
+    - It calls 105 of our normies pros. Their mean win rate (0.23) sits between that of players both models call pro (0.33) and players both call normie (0.10). We already retain 96 of the 105.
+    - If its lines were right, our actions would cost 0.058 points per player more than necessary. If ours are right, its actions would cost 0.049 more.
   - **Skilled riders who block heavily while riders stay (36 riders).**
     - 33 are labelled pro, 2 normie and 1 cheater. We retain 34 and encourage 2, mostly at high confidence (median top probability 0.89).
     - Player 11 is the extreme case. They block 9× typical, while riders leave their races only 1.1× as often. We retain them as a probable pro (0.72).

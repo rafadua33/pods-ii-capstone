@@ -54,6 +54,7 @@ MAX_BAG_FAILURES = N_BAG // 4  # more lost types than this and the structure is 
 OUTPUT = Path(__file__).resolve().parent / "output"
 POSTERIOR_FILE = OUTPUT / "q5_posteriors_provisional.csv"
 STRUCTURE_FILE = OUTPUT / "q5_structure_provisional.json"
+JSON_DIGITS = 6  # decimals kept in JSON outputs; see rounded()
 
 TYPES = ("normie", "pro", "cheater", "griefer")
 
@@ -278,6 +279,22 @@ def choose_k(Z: np.ndarray, data: dict, axes: dict, k_bic: int) -> tuple[int, li
     raise RuntimeError(f"No k up to {max(K_RANGE)} names all four types stably; rejected: {rejected}")
 
 
+def rounded(obj, digits: int = JSON_DIGITS):
+    """Round every float in a JSON-ready structure.
+
+    Linear-algebra libraries differ across machines in the last digits of a float (BIC,
+    medians), which would make a rerun look like a change. Six decimals keep every reported
+    figure while making the JSON outputs byte-identical across machines.
+    """
+    if isinstance(obj, (float, np.floating)):
+        return round(float(obj), digits)
+    if isinstance(obj, dict):
+        return {key: rounded(value, digits) for key, value in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [rounded(value, digits) for value in obj]
+    return obj
+
+
 def write_posteriors(path: Path, ids: np.ndarray, P: np.ndarray) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="") as f:
@@ -313,7 +330,7 @@ def main() -> None:
         "bag": {"refits": N_BAG, "kept": len(bag.members), "failures": bag.failures, "seed": BAG_SEED},
         "expected_type_counts": {t: float(bag.P[:, i].sum()) for i, t in enumerate(TYPES)},
     }
-    STRUCTURE_FILE.write_text(json.dumps(summary, indent=2))
+    STRUCTURE_FILE.write_text(json.dumps(rounded(summary), indent=2))
 
     print("BIC by k: " + ", ".join(f"{kk}: {v:,.0f}" for kk, v in bic.items()) + f"  -> BIC choice {k_bic}, chosen k = {k}")
     for p in sorted(profiles, key=lambda p: TYPES.index(p["type"])):
