@@ -1,0 +1,15 @@
+{
+  "model": "Frozen expanded-log B LASSO evaluated in Q1",
+  "alpha": 0.30702906297578497,
+  "fitted_on_players": 8640,
+  "input_features": 39,
+  "nonzero_refit_coefficients": 22,
+  "development_folds": 5,
+  "model_refitted": false,
+  "test_outcomes_used": false,
+  "frozen_pipeline_sha256": "a0c0224df13874c5fef6f6b37f0f7d8d6bd879020d3bddd3fe801527c333abcc",
+  "lock_sha256": "1978d255181b62094c45022b1c7052009531715fac32d8a5303552b2cb71eac4",
+  "fold_coefficients_sha256": "046a78ea0e117783745c9a91347890879810df3a0bb1ddb7b9f3b326b1fdcd3f",
+  "ranked_by": "Absolute standardized coefficient of the frozen all-development refit",
+  "caution": "Initial conditional-coefficient shortlist, not independent predictive importance or causal effects. Five overlapping CV fits at selected lambda, not nested selection stability."
+}

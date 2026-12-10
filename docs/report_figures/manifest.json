@@ -1,0 +1,35 @@
+{
+  "generator": "questions_1_2/export_report_figures.py",
+  "source_directory": "questions_1_2/results",
+  "source_sha256": {
+    "final_test_summary.json": "2be9a1c762d72a1ebd19d7c1a0662b1f2d26114b6a5d852cdd1ab491199b3309",
+    "final_model_lock.json": "1978d255181b62094c45022b1c7052009531715fac32d8a5303552b2cb71eac4",
+    "final_test_predictions.csv": "88ed5705065625369c04740f86659a5676f8ce3e534a03813900fe1a3d60827f",
+    "screen_summary.json": "e8d19505cc0ef4e3f4b06f94a764de7322b9ac85a402985673e7517728a1be1b",
+    "ols_B_comparison.csv": "080c729be613166b67108dffe9249e49bceb29666bb667e524cd9c9ceabce6dc",
+    "regularized_comparison.csv": "1d711baf81de09ca431cd1dafa1745f99a0e594c6272ce100514c0a300790412",
+    "xgboost_comparison.csv": "c138722a284642ea1fc75e866bfeb233fdba2f1c5eb25a12c1c1c37d5c3f15cf",
+    "q2/all_omission_ranking.csv": "5c725342ed891dda20617c978c025dfc570f37e38d2013b11120c979ab997ce2",
+    "q2/locked_lasso_coefficients.csv": "d50257858a43aef07509eadb0ca12340977f3ea6d746777de91cff49eadbbee5"
+  },
+  "model_refitted": false,
+  "test_predictions_recomputed": false,
+  "source_note": "Q1 final test statistics and Q2 development omission results remain separate.",
+  "output_sha256": {
+    "captions.json": "a1ad2c44831baa627a5962fcbc4826870cc0e719d427f06078b921c90d0f7508",
+    "index.html": "aceb93544ecdd5b42f57d1eb12a74df868221c0a85b6660448ce885cf7525bdf",
+    "q1_development_comparison.csv": "7795a97ebef5c5d20e43b6a346d71f29a99bf2f6c6cef4a627602a7c7a054027",
+    "q1_development_comparison.png": "628349ca86577a162b37b633955a1d5d41bacaac6a4b5ed354f55a589dfac97f",
+    "q1_development_comparison.svg": "9d005dee18fa77721761a50bb9cba29a409c98f820ab924a7d4681d134d4e1f8",
+    "q1_final_test_performance.csv": "f15a5710b952635c22b8d37c725c6aafb10b5485c35c6bd40d0922cc5cd130c6",
+    "q1_final_test_performance.png": "dfdfe472e8a59d617c5e155c1327d796d34b7f558b5a08e2627945818b737625",
+    "q1_final_test_performance.svg": "1a29d65224fa5e8c0bffd9af38c59d47b73c485e11b2a600f68293cec329e12f",
+    "q1_test_predictions.png": "80a5cfca3086d165430750ef220668daa95a9fab2569bec0404b7142421d30af",
+    "q1_test_predictions.svg": "e799edb3ba27eedfee07d1ecf278e7cbe406d2011967f85273895be26d151ce4",
+    "q2_predictor_omissions.png": "aec3d7bff1290bad670045768cd0089d152ce4567393310c58934c40c6526dbc",
+    "q2_predictor_omissions.svg": "e158d4208ad104bda19b0e5dfbc2b8eca6e97d0c2913ff4ed5aa665f06965745",
+    "q2_predictor_shortlist.csv": "bd242fb711352da8561faebc39ff207abbe360bec4ea80beada5de7a25d78b6b",
+    "q2_predictor_shortlist.png": "69cc6baaf468934878a7640177108b9513486981f6838c6a7573c953c2c0869a",
+    "q2_predictor_shortlist.svg": "74fa8194f0f48b40df6893e71f82755a63329dedc5b028eb828078483aa666f3"
+  }
+}

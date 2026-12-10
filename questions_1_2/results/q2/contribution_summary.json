@@ -1,0 +1,35 @@
+{
+  "alpha": 0.30702906297578497,
+  "development_players": 8640,
+  "test_outcomes_used": false,
+  "locked_model_changed": false,
+  "frozen_pipeline_sha256": "a0c0224df13874c5fef6f6b37f0f7d8d6bd879020d3bddd3fe801527c333abcc",
+  "omission_sets": {
+    "reference": [],
+    "omit_tutorial_score": [
+      "tutorial_score"
+    ],
+    "omit_hours_played": [
+      "hours_played"
+    ],
+    "omit_active_days": [
+      "active_days"
+    ],
+    "omit_competitive_hours": [
+      "competitive_hours"
+    ],
+    "omit_practice_drills": [
+      "practice_drills"
+    ],
+    "omit_four_engagement": [
+      "hours_played",
+      "active_days",
+      "competitive_hours",
+      "practice_drills"
+    ]
+  },
+  "refits": 35,
+  "lambda_retuned": false,
+  "definition": "Increase in pooled development out-of-fold RMSE after dropping specified inputs and refitting all remaining coefficients at fixed alpha.",
+  "limitations": "Conditional on remaining predictors, transformations and fixed lambda. Other engagement proxies remain, even in the four-feature group ablation. Differences are not additive or causal; selected development folds are not independent final evaluation."
+}

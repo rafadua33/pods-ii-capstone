@@ -1,0 +1,14 @@
+{
+  "alpha": 0.30702906297578497,
+  "reference_rmse": 81.46362579125648,
+  "omitted_predictors": 39,
+  "omission_refits": 195,
+  "reference_refits": 5,
+  "development_players": 8640,
+  "test_outcomes_used": false,
+  "frozen_pipeline_sha256": "a0c0224df13874c5fef6f6b37f0f7d8d6bd879020d3bddd3fe801527c333abcc",
+  "locked_model_changed": false,
+  "lambda_retuned": false,
+  "definition": "Pooled held-out development RMSE increase after one model input is removed and the remaining 38 are refitted at fixed lambda.",
+  "limitation": "Conditional incremental predictive value, not causal importance or a share of variance. Engineered and correlated proxies remain. Fold spread is descriptive; overlapping training folds are not independent. Small changes may be numerical or sampling variation."
+}
