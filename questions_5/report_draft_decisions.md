@@ -295,7 +295,7 @@ Typical player (medians): slalom 63, clean laps 77, median sprint 88.9 s, practi
   - **A "cheater" who rides like a pro:** sprints as consistent as a pro's (spread ≤ 3.7 s) and pro-level practice (≥ 16% of play time). Only 4 of 760 qualify today.
   - **A "griefer" whose early exits are mostly disconnects.** None of 513 qualify today.
   - **A cheat that raises technique as well as speed** (assumption 5). Its users would look like our pros, and nothing in the league data would expose them. That would take the studio's own cheat detection.
-  - **An independent model drawing the lines elsewhere.** Page 1 built its own mixture on the shared axes (`q5_crosscheck_summary.json`).
+  - **A second model drawing the lines elsewhere.** Page 1 fitted its own mixture on the same axes (`q5_crosscheck_summary.json`), so it tests the fit, not the axes.
     - It agrees with ours on 97.6% of labels and 96.6% of actions.
     - It calls 105 of our normies pros. Their mean win rate (0.23) sits between that of players both models call pro (0.33) and players both call normie (0.10). We already retain 96 of the 105.
     - If its lines were right, our actions would cost 0.058 points per player more than necessary. If ours are right, its actions would cost 0.049 more.

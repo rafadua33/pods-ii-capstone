@@ -21,7 +21,7 @@
   - contact, blocking, voluntary exits (early exits minus disconnects) and commendations, as rates smoothed with 31 encounters or 6 lobbies at the league rate, then logged;
   - inconsistency: log sprint spread.
 - **Model.** A full-covariance Gaussian mixture, averaged over 20 bootstrap refits (lectures 6 and 13). We used the fewest components, from BIC's choice up, whose fit and at least 15 refits name all four types.
-- **How we checked.** PCA vs t-SNE, k-means vs DBSCAN, two smoothing strengths, and an independent mixture.
+- **How we checked.** PCA vs t-SNE, k-means vs DBSCAN, two smoothing strengths, and a second, separately fitted mixture.
 
 **Naming types and deciding actions.**
 
@@ -55,6 +55,7 @@
 
 - **Mistakes are priced unequally.** A wasted perk costs 1 point, a warned pro 18 and a banned pro 100. So a 20% chance of being a pro already earns the perk.
 - **Never terminate on suspicion of cheating.** Warning is cheaper than terminating for normies, pros and cheaters alike. So only griefing evidence can justify termination.
+- **Labels stay the most likely type.** Macro F1 weighs rare types equally, so we tried tilting labels toward them. The best tilt changes 151 labels and raises the model's own macro F1 estimate by only 0.001, to 0.85. That is not worth a less transparent rule.
 - **Hedges are deliberate.** Player 9 (56% cheater, 39% pro) is labelled cheater but encouraged, because a warned pro costs 18 and an encouraged cheater 6.
 - **Complaints and practice are checks, not inputs.**
   - Complaints barely separate cheaters from pros (AUC 0.58), because gifted riders draw allegations too.
@@ -73,9 +74,10 @@
 - **Outliers are not doubtful players.**
   - DBSCAN flags 403 players (eps 1.44): 249 griefers, 82 cheaters, 48 normies and 24 pros.
   - 88% of them have a type above 0.9, against 71% of all players.
-- **Independent checks agree.**
-  - A separately built mixture matches 97.6% of labels and 96.6% of actions.
+- **Checks on the fit agree.**
+  - A second mixture, fitted separately on the same seven axes, matches 97.6% of labels and 96.6% of actions.
   - Doubled or token smoothing matches 95.5% and 93.3% of labels.
+  - Both checks share our axes, so they test the fit, not our definitions of the types.
 
 *Figure 1: the seven axes in two dimensions, coloured by most likely type. What to look for: PCA buries the cheaters inside the normie cloud, while t-SNE pulls them out as a separate tail. Griefers stand apart in both, and the ringed outliers (right) sit at the extremes.*
 
@@ -117,7 +119,7 @@
 - **The survey's 0.2% is no reason to soften.** Those players only asked whether stealing bicycles counts. Even with the survey as a prior, the league data justify 462 warnings.
 - **Review the 500 riskiest players by hand.** They are 4% of players but hold 34% of the expected cost.
 - **What would change our mind:** "cheaters" who ride like pros, with a sprint spread of at most 3.7 s and at least 16% practice (4 of 760 today); "griefers" whose exits are mostly disconnects (none of 513); or a cheat that also raises technique, which only the studio's own detection could reveal.
-- **Limitation.** Every count is a model estimate. The pro cut barely matters for cost: with 8 components the count falls to 1,443, and our actions would cost only 0.021 more.
+- **Limitation.** Every count is a model estimate, and every check we ran tests the fit, not our definitions. Above all, a cheater is someone faster than their technique explains; no league measure can confirm that. The pro cut barely matters for cost: with 8 components the count falls to 1,443, and our actions would cost only 0.021 more.
 
 ## Sources of every number (delete before submission)
 
@@ -130,6 +132,7 @@
 | 3×, 2 SD, top 10% (naming rules) | `provisional_posteriors.py` | `GRIEFER_*`, `CHEATER_MIN_SPEED_RESIDUAL`, `PRO_MIN_TECHNIQUE_QUANTILE` |
 | 20%, 1 / 18 / 100, 6 / 18 | `decisions.py` | `COSTS`; `pairwise_policy("normie", "pro")` |
 | 56%, 39% (player 9) | `q5_report_tables.md` | examples row 9 |
+| 151; 0.001; 0.85 (labels) | `q5_decisions.json` | `label_rule_check.labels_changed_by_reweighting`; `model_implied_macro_f1_argmax` / `_reweighted` (0.8505 / 0.8515) |
 | 0.58, 0.003 | `q5_decisions.json` | `held_out_discrimination_auc["complaints: cheater above pro"]`; `practice_evidence.spearman_practice_vs_speed_residual` |
 | 8,981 / 1,746 / 760 / 513; 766 | `q5_decisions.json` | `label_counts`; `actions_differ_from_label_action` |
 | 0.046; up to 0.09; about 3× | `q5_decisions.json` | `policies_cross_scored` |

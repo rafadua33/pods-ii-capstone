@@ -76,7 +76,11 @@ We kept your delivered versions, so the report figure is yours.
 4. **Figure 1 caption reworded.**
    - In your PCA panel the griefers already stand apart (bottom left), so "griefer islands that PCA piles onto normies" did not match the figure.
    - New caption: *PCA buries the cheaters inside the normie cloud, while t-SNE pulls them out as a separate tail. Griefers stand apart in both, and the ringed outliers (right) sit at the extremes.*
-5. **Small wording changes.**
+5. **F, "Independent checks agree" → "Checks on the fit agree".**
+   - Your mixture is fitted separately, but on the same seven axes as ours. So it confirms the fit, not the definitions built into the axes (above all, cheater = faster than technique explains).
+   - We added one sub-bullet saying so, and a matching clause in our limitation. D's "an independent mixture" now reads "a second, separately fitted mixture".
+   - We think this makes the page more honest, not weaker: the spec asks which mistakes worry us most.
+6. **Small wording changes.**
    - Long bullets are split into sub-bullets.
    - "matches 95.5% and 93.3%" → "matches 95.5% and 93.3% of labels".
    - Your A paragraph is unchanged, word for word.
@@ -86,6 +90,7 @@ What we changed in our own half:
 - We added how we judged confidence and a "What would change our mind" bullet. The spec asks for both.
 - The table gains row 13. Its case names now say "ambiguous" or "clear", because the spec asks for both kinds.
 - Our limitation no longer repeats your "cut on a continuum" line.
+- Y now says why labels stay the most likely type even though macro F1 weighs rare types equally: tilting toward them changes 151 labels for a 0.001 gain.
 
 ## 5. Page budget: a risk for both halves
 
