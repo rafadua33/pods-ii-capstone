@@ -14,7 +14,7 @@ number of components whose fit, and at least three quarters of whose bootstrap r
 all four types. The rule does not look at how many pros result.
 
 This file is the shared source of posteriors for both Q5 pages, as agreed with the
-structure team. Page 1's own mixture serves as an independent cross-check.
+structure team. Page 1's own mixture, fitted separately on the same axes, serves as a cross-check of the fit.
 
 Why a Gaussian mixture: it gives each player a probability for every component, which is
 exactly what an expected-cost decision needs, and its clusters may be elongated and of
