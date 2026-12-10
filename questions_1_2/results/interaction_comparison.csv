@@ -1,0 +1,7 @@
+variant,group,interaction_terms,alpha,pooled_rmse,mean_fold_rmse,sd_fold_rmse,oof_r2,n_input_features,n_model_terms,unpenalized_parents,grid_expansions,penalties_tested,development_refit_players,refit_nonzero_coefficients
+practice_parent_control,practice,0,0.30702906297578497,81.4689150490062,81.45888316151763,1.4293675788651632,0.7094027912624514,39,39,"practice_drills, tutorial_score",0,40,8640,22
+practice_interaction,practice,1,0.30702906297578497,81.48269856368778,81.47257065868739,1.43631276451034,0.709304452166452,39,40,"practice_drills, tutorial_score",0,40,8640,22
+hours_parent_control,hours,0,0.30702906297578497,81.48248747308688,81.47213959539448,1.451824089858535,0.7093059583271331,39,39,"hours_played, tutorial_score",0,40,8640,22
+hours_interaction,hours,1,0.30702906297578497,81.47006139691979,81.45969022886933,1.4533460679283432,0.7093946132267568,39,40,"hours_played, tutorial_score",0,40,8640,24
+both_parent_control,both,0,0.30702906297578497,81.48448853669868,81.47420456355022,1.4473522481373369,0.7092916803042175,39,39,"hours_played, practice_drills, tutorial_score",0,40,8640,23
+both_interaction,both,2,0.30702906297578497,81.48078279611968,81.47033099106177,1.4590807359739177,0.7093181212904685,39,41,"hours_played, practice_drills, tutorial_score",0,40,8640,25

@@ -1,0 +1,14 @@
+{
+  "approved_trials": {
+    "A": [
+      "odometer_miles"
+    ],
+    "B": [
+      "odometer_miles",
+      "riding_hours"
+    ]
+  },
+  "status": "Experimental comparisons only; no final feature set selected",
+  "test_evaluated": false,
+  "composites_constructed": false
+}

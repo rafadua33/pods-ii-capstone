@@ -1,0 +1,129 @@
+{
+  "comparisons": [
+    {
+      "variant": "practice_parent_control",
+      "group": "practice",
+      "interaction_terms": 0,
+      "alpha": 0.30702906297578497,
+      "pooled_rmse": 81.4689150490062,
+      "mean_fold_rmse": 81.45888316151763,
+      "sd_fold_rmse": 1.4293675788651632,
+      "oof_r2": 0.7094027912624514,
+      "n_input_features": 39,
+      "n_model_terms": 39,
+      "unpenalized_parents": "practice_drills, tutorial_score",
+      "grid_expansions": 0,
+      "penalties_tested": 40,
+      "development_refit_players": 8640,
+      "refit_nonzero_coefficients": 22
+    },
+    {
+      "variant": "practice_interaction",
+      "group": "practice",
+      "interaction_terms": 1,
+      "alpha": 0.30702906297578497,
+      "pooled_rmse": 81.48269856368778,
+      "mean_fold_rmse": 81.47257065868739,
+      "sd_fold_rmse": 1.43631276451034,
+      "oof_r2": 0.709304452166452,
+      "n_input_features": 39,
+      "n_model_terms": 40,
+      "unpenalized_parents": "practice_drills, tutorial_score",
+      "grid_expansions": 0,
+      "penalties_tested": 40,
+      "development_refit_players": 8640,
+      "refit_nonzero_coefficients": 22
+    },
+    {
+      "variant": "hours_parent_control",
+      "group": "hours",
+      "interaction_terms": 0,
+      "alpha": 0.30702906297578497,
+      "pooled_rmse": 81.48248747308688,
+      "mean_fold_rmse": 81.47213959539448,
+      "sd_fold_rmse": 1.451824089858535,
+      "oof_r2": 0.7093059583271331,
+      "n_input_features": 39,
+      "n_model_terms": 39,
+      "unpenalized_parents": "hours_played, tutorial_score",
+      "grid_expansions": 0,
+      "penalties_tested": 40,
+      "development_refit_players": 8640,
+      "refit_nonzero_coefficients": 22
+    },
+    {
+      "variant": "hours_interaction",
+      "group": "hours",
+      "interaction_terms": 1,
+      "alpha": 0.30702906297578497,
+      "pooled_rmse": 81.47006139691979,
+      "mean_fold_rmse": 81.45969022886933,
+      "sd_fold_rmse": 1.4533460679283432,
+      "oof_r2": 0.7093946132267568,
+      "n_input_features": 39,
+      "n_model_terms": 40,
+      "unpenalized_parents": "hours_played, tutorial_score",
+      "grid_expansions": 0,
+      "penalties_tested": 40,
+      "development_refit_players": 8640,
+      "refit_nonzero_coefficients": 24
+    },
+    {
+      "variant": "both_parent_control",
+      "group": "both",
+      "interaction_terms": 0,
+      "alpha": 0.30702906297578497,
+      "pooled_rmse": 81.48448853669868,
+      "mean_fold_rmse": 81.47420456355022,
+      "sd_fold_rmse": 1.4473522481373369,
+      "oof_r2": 0.7092916803042175,
+      "n_input_features": 39,
+      "n_model_terms": 39,
+      "unpenalized_parents": "hours_played, practice_drills, tutorial_score",
+      "grid_expansions": 0,
+      "penalties_tested": 40,
+      "development_refit_players": 8640,
+      "refit_nonzero_coefficients": 23
+    },
+    {
+      "variant": "both_interaction",
+      "group": "both",
+      "interaction_terms": 2,
+      "alpha": 0.30702906297578497,
+      "pooled_rmse": 81.48078279611968,
+      "mean_fold_rmse": 81.47033099106177,
+      "sd_fold_rmse": 1.4590807359739177,
+      "oof_r2": 0.7093181212904685,
+      "n_input_features": 39,
+      "n_model_terms": 41,
+      "unpenalized_parents": "hours_played, practice_drills, tutorial_score",
+      "grid_expansions": 0,
+      "penalties_tested": 40,
+      "development_refit_players": 8640,
+      "refit_nonzero_coefficients": 25
+    }
+  ],
+  "paired": [
+    {
+      "group": "practice",
+      "parent_control_rmse": 81.4689150490062,
+      "interaction_rmse": 81.48269856368778,
+      "improvement_vs_parent_control": -0.013783514681577458
+    },
+    {
+      "group": "hours",
+      "parent_control_rmse": 81.48248747308688,
+      "interaction_rmse": 81.47006139691979,
+      "improvement_vs_parent_control": 0.01242607616708824
+    },
+    {
+      "group": "both",
+      "parent_control_rmse": 81.48448853669868,
+      "interaction_rmse": 81.48078279611968,
+      "improvement_vs_parent_control": 0.0037057405789937548
+    }
+  ],
+  "test_evaluated": false,
+  "final_model_locked": false,
+  "caveat": "Same development folds reused for feature design/tuning; scores are optimistic development estimates. Parents are unpenalized, a different penalty policy from ordinary LASSO."
+}

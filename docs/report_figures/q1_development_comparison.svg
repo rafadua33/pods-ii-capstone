@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="534.6pt" height="276.840859pt" viewBox="0 0 534.6 276.840859" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-10T11:50:15.056602</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 276.840859 
+L 534.6 276.840859 
+L 534.6 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="table_1">
+    <g id="patch_2">
+     <path d="M 7.2 62.182658 
+L 111.24 62.182658 
+L 111.24 37.492111 
+L 7.2 37.492111 
+z
+" style="fill: #e9eef4; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_1">
+     <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="17.604" y="52.175627" transform="rotate(-0 17.604 52.175627)">Model</text>
+    </g>
+    <g id="patch_3">
+     <path d="M 111.24 62.182658 
+L 319.32 62.182658 
+L 319.32 37.492111 
+L 111.24 37.492111 
+z
+" style="fill: #e9eef4; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_2">
+     <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="132.048" y="52.175627" transform="rotate(-0 132.048 52.175627)">Input configuration</text>
+    </g>
+    <g id="patch_4">
+     <path d="M 319.32 62.182658 
+L 423.36 62.182658 
+L 423.36 37.492111 
+L 319.32 37.492111 
+z
+" style="fill: #e9eef4; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_3">
+     <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="329.724" y="52.175275" transform="rotate(-0 329.724 52.175275)">CV RMSE</text>
+    </g>
+    <g id="patch_5">
+     <path d="M 423.36 62.182658 
+L 527.4 62.182658 
+L 527.4 37.492111 
+L 423.36 37.492111 
+z
+" style="fill: #e9eef4; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_4">
+     <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="433.764" y="52.175627" transform="rotate(-0 433.764 52.175627)">Fold RMSE SD</text>
+    </g>
+    <g id="patch_6">
+     <path d="M 7.2 86.873204 
+L 111.24 86.873204 
+L 111.24 62.182658 
+L 7.2 62.182658 
+z
+" style="fill: #ffffff; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_5">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="17.604" y="76.866173" transform="rotate(-0 17.604 76.866173)">Training mean</text>
+    </g>
+    <g id="patch_7">
+     <path d="M 111.24 86.873204 
+L 319.32 86.873204 
+L 319.32 62.182658 
+L 111.24 62.182658 
+z
+" style="fill: #ffffff; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="132.048" y="76.866173" transform="rotate(-0 132.048 76.866173)">No predictors</text>
+    </g>
+    <g id="patch_8">
+     <path d="M 319.32 86.873204 
+L 423.36 86.873204 
+L 423.36 62.182658 
+L 319.32 62.182658 
+z
+" style="fill: #ffffff; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="329.724" y="76.865821" transform="rotate(-0 329.724 76.865821)">151.145</text>
+    </g>
+    <g id="patch_9">
+     <path d="M 423.36 86.873204 
+L 527.4 86.873204 
+L 527.4 62.182658 
+L 423.36 62.182658 
+z
+" style="fill: #ffffff; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="433.764" y="76.865821" transform="rotate(-0 433.764 76.865821)">3.326</text>
+    </g>
+    <g id="patch_10">
+     <path d="M 7.2 111.563751 
+L 111.24 111.563751 
+L 111.24 86.873204 
+L 7.2 86.873204 
+z
+" style="fill: #f7f9fb; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="17.604" y="101.556368" transform="rotate(-0 17.604 101.556368)">OLS</text>
+    </g>
+    <g id="patch_11">
+     <path d="M 111.24 111.563751 
+L 319.32 111.563751 
+L 319.32 86.873204 
+L 111.24 86.873204 
+z
+" style="fill: #f7f9fb; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="132.048" y="101.55672" transform="rotate(-0 132.048 101.55672)">Original logs</text>
+    </g>
+    <g id="patch_12">
+     <path d="M 319.32 111.563751 
+L 423.36 111.563751 
+L 423.36 86.873204 
+L 319.32 86.873204 
+z
+" style="fill: #f7f9fb; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="329.724" y="101.556368" transform="rotate(-0 329.724 101.556368)">81.681</text>
+    </g>
+    <g id="patch_13">
+     <path d="M 423.36 111.563751 
+L 527.4 111.563751 
+L 527.4 86.873204 
+L 423.36 86.873204 
+z
+" style="fill: #f7f9fb; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_12">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="433.764" y="101.556368" transform="rotate(-0 433.764 101.556368)">1.542</text>
+    </g>
+    <g id="patch_14">
+     <path d="M 7.2 136.254297 
+L 111.24 136.254297 
+L 111.24 111.563751 
+L 7.2 111.563751 
+z
+" style="fill: #ffffff; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="17.604" y="126.246914" transform="rotate(-0 17.604 126.246914)">OLS</text>
+    </g>
+    <g id="patch_15">
+     <path d="M 111.24 136.254297 
+L 319.32 136.254297 
+L 319.32 111.563751 
+L 111.24 111.563751 
+z
+" style="fill: #ffffff; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="132.048" y="126.247266" transform="rotate(-0 132.048 126.247266)">Expanded logs</text>
+    </g>
+    <g id="patch_16">
+     <path d="M 319.32 136.254297 
+L 423.36 136.254297 
+L 423.36 111.563751 
+L 319.32 111.563751 
+z
+" style="fill: #ffffff; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="329.724" y="126.246914" transform="rotate(-0 329.724 126.246914)">81.527</text>
+    </g>
+    <g id="patch_17">
+     <path d="M 423.36 136.254297 
+L 527.4 136.254297 
+L 527.4 111.563751 
+L 423.36 111.563751 
+z
+" style="fill: #ffffff; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_16">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="433.764" y="126.246914" transform="rotate(-0 433.764 126.246914)">1.329</text>
+    </g>
+    <g id="patch_18">
+     <path d="M 7.2 160.944844 
+L 111.24 160.944844 
+L 111.24 136.254297 
+L 7.2 136.254297 
+z
+" style="fill: #f7f9fb; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_17">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="17.604" y="150.937461" transform="rotate(-0 17.604 150.937461)">LASSO</text>
+    </g>
+    <g id="patch_19">
+     <path d="M 111.24 160.944844 
+L 319.32 160.944844 
+L 319.32 136.254297 
+L 111.24 136.254297 
+z
+" style="fill: #f7f9fb; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="132.048" y="150.937812" transform="rotate(-0 132.048 150.937812)">Original logs</text>
+    </g>
+    <g id="patch_20">
+     <path d="M 319.32 160.944844 
+L 423.36 160.944844 
+L 423.36 136.254297 
+L 319.32 136.254297 
+z
+" style="fill: #f7f9fb; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="329.724" y="150.937461" transform="rotate(-0 329.724 150.937461)">81.657</text>
+    </g>
+    <g id="patch_21">
+     <path d="M 423.36 160.944844 
+L 527.4 160.944844 
+L 527.4 136.254297 
+L 423.36 136.254297 
+z
+" style="fill: #f7f9fb; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="433.764" y="150.937461" transform="rotate(-0 433.764 150.937461)">1.547</text>
+    </g>
+    <g id="patch_22">
+     <path d="M 7.2 185.63539 
+L 111.24 185.63539 
+L 111.24 160.944844 
+L 7.2 160.944844 
+z
+" style="fill: #ffffff; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="17.604" y="175.628359" transform="rotate(-0 17.604 175.628359)">Ridge</text>
+    </g>
+    <g id="patch_23">
+     <path d="M 111.24 185.63539 
+L 319.32 185.63539 
+L 319.32 160.944844 
+L 111.24 160.944844 
+z
+" style="fill: #ffffff; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_22">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="132.048" y="175.628359" transform="rotate(-0 132.048 175.628359)">Original logs</text>
+    </g>
+    <g id="patch_24">
+     <path d="M 319.32 185.63539 
+L 423.36 185.63539 
+L 423.36 160.944844 
+L 319.32 160.944844 
+z
+" style="fill: #ffffff; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_23">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="329.724" y="175.628007" transform="rotate(-0 329.724 175.628007)">81.673</text>
+    </g>
+    <g id="patch_25">
+     <path d="M 423.36 185.63539 
+L 527.4 185.63539 
+L 527.4 160.944844 
+L 423.36 160.944844 
+z
+" style="fill: #ffffff; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_24">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="433.764" y="175.628007" transform="rotate(-0 433.764 175.628007)">1.568</text>
+    </g>
+    <g id="patch_26">
+     <path d="M 7.2 210.325937 
+L 111.24 210.325937 
+L 111.24 185.63539 
+L 7.2 185.63539 
+z
+" style="fill: #e5f2f0; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_25">
+     <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="17.604" y="200.318554" transform="rotate(-0 17.604 200.318554)">LASSO</text>
+    </g>
+    <g id="patch_27">
+     <path d="M 111.24 210.325937 
+L 319.32 210.325937 
+L 319.32 185.63539 
+L 111.24 185.63539 
+z
+" style="fill: #e5f2f0; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_26">
+     <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="132.048" y="200.318905" transform="rotate(-0 132.048 200.318905)">Expanded logs</text>
+    </g>
+    <g id="patch_28">
+     <path d="M 319.32 210.325937 
+L 423.36 210.325937 
+L 423.36 185.63539 
+L 319.32 185.63539 
+z
+" style="fill: #e5f2f0; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_27">
+     <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="329.724" y="200.318554" transform="rotate(-0 329.724 200.318554)">81.464</text>
+    </g>
+    <g id="patch_29">
+     <path d="M 423.36 210.325937 
+L 527.4 210.325937 
+L 527.4 185.63539 
+L 423.36 185.63539 
+z
+" style="fill: #e5f2f0; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_28">
+     <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="433.764" y="200.318554" transform="rotate(-0 433.764 200.318554)">1.425</text>
+    </g>
+    <g id="patch_30">
+     <path d="M 7.2 235.016483 
+L 111.24 235.016483 
+L 111.24 210.325937 
+L 7.2 210.325937 
+z
+" style="fill: #ffffff; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_29">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="17.604" y="225.009452" transform="rotate(-0 17.604 225.009452)">Ridge</text>
+    </g>
+    <g id="patch_31">
+     <path d="M 111.24 235.016483 
+L 319.32 235.016483 
+L 319.32 210.325937 
+L 111.24 210.325937 
+z
+" style="fill: #ffffff; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_30">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="132.048" y="225.009452" transform="rotate(-0 132.048 225.009452)">Expanded logs</text>
+    </g>
+    <g id="patch_32">
+     <path d="M 319.32 235.016483 
+L 423.36 235.016483 
+L 423.36 210.325937 
+L 319.32 210.325937 
+z
+" style="fill: #ffffff; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_31">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="329.724" y="225.0091" transform="rotate(-0 329.724 225.0091)">81.504</text>
+    </g>
+    <g id="patch_33">
+     <path d="M 423.36 235.016483 
+L 527.4 235.016483 
+L 527.4 210.325937 
+L 423.36 210.325937 
+z
+" style="fill: #ffffff; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_32">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="433.764" y="225.0091" transform="rotate(-0 433.764 225.0091)">1.358</text>
+    </g>
+    <g id="patch_34">
+     <path d="M 7.2 259.70703 
+L 111.24 259.70703 
+L 111.24 235.016483 
+L 7.2 235.016483 
+z
+" style="fill: #f7f9fb; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_33">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="17.604" y="249.699647" transform="rotate(-0 17.604 249.699647)">XGBoost</text>
+    </g>
+    <g id="patch_35">
+     <path d="M 111.24 259.70703 
+L 319.32 259.70703 
+L 319.32 235.016483 
+L 111.24 235.016483 
+z
+" style="fill: #f7f9fb; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_34">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="132.048" y="249.699998" transform="rotate(-0 132.048 249.699998)">Raw / expanded logs</text>
+    </g>
+    <g id="patch_36">
+     <path d="M 319.32 259.70703 
+L 423.36 259.70703 
+L 423.36 235.016483 
+L 319.32 235.016483 
+z
+" style="fill: #f7f9fb; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_35">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="329.724" y="249.699647" transform="rotate(-0 329.724 249.699647)">82.672</text>
+    </g>
+    <g id="patch_37">
+     <path d="M 423.36 259.70703 
+L 527.4 259.70703 
+L 527.4 235.016483 
+L 423.36 235.016483 
+z
+" style="fill: #f7f9fb; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_36">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="433.764" y="249.699647" transform="rotate(-0 433.764 249.699647)">1.372</text>
+    </g>
+   </g>
+   <g id="text_37">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start" x="7.2" y="15.558281" transform="rotate(-0 7.2 15.558281)">Q1 · Development model comparison</text>
+   </g>
+  </g>
+ </g>
+</svg>

@@ -1,0 +1,90 @@
+{
+  "status": "approved",
+  "decision_date": "2026-12-08",
+  "basis": "User approved log1p for predictors with lower pooled single-predictor CV RMSE; retain other predictors raw.",
+  "log1p_features": [
+    "active_days",
+    "activities_completed",
+    "bell_rings",
+    "bikes_owned",
+    "challenges_attempted",
+    "challenges_failed",
+    "challenges_succeeded",
+    "competitive_hours",
+    "coop_hours",
+    "cosmetics_bought",
+    "crashes",
+    "days_since_signup",
+    "distance_km",
+    "group_rides",
+    "hours_played",
+    "interactions",
+    "longest_session_min",
+    "longest_streak",
+    "mean_gap_days",
+    "mean_session_min",
+    "night_hours",
+    "odometer_miles",
+    "outfit_changes",
+    "photos_taken",
+    "pigeons_startled",
+    "practice_drills",
+    "races_entered",
+    "riding_hours",
+    "route_replays",
+    "sd_session_min",
+    "sessions",
+    "spokes_earned",
+    "spokes_spent",
+    "unique_contacts",
+    "upgrades_bought",
+    "usd_spent",
+    "weekend_hours"
+  ],
+  "raw_features": [
+    "activity_types",
+    "districts_visited",
+    "radio_minutes",
+    "tutorial_score"
+  ],
+  "target_transform": "none",
+  "feature_removal_approved": true,
+  "composites_approved": false,
+  "caveat": "Univariate screening does not guarantee multivariable benefit. Compare this list against the original section 5 list using development CV; reserved test remains untouched.",
+  "approved_reduced_feature_set": "B",
+  "removed_features": [
+    "odometer_miles",
+    "riding_hours"
+  ],
+  "approved_regularized_models": [
+    "LASSO",
+    "Ridge"
+  ],
+  "automatic_lasso_selection_approved": true,
+  "approved_xgboost_inputs": [
+    "raw_B",
+    "expanded_log_B"
+  ],
+  "approved_xgboost_search": "30 paired randomized configurations from the agreed parameter space",
+  "approved_interaction_trials": {
+    "date": "2026-12-09",
+    "pairs": [
+      [
+        "tutorial_score",
+        "practice_drills"
+      ],
+      [
+        "tutorial_score",
+        "hours_played"
+      ]
+    ],
+    "configurations": [
+      "practice",
+      "hours",
+      "both"
+    ],
+    "parent_policy": "Retain parent main effects unpenalized; compare matched no-interaction controls",
+    "input_configuration": "expanded_log_B",
+    "target_transform": "none"
+  }
+}

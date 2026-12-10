@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="534.6pt" height="121.320859pt" viewBox="0 0 534.6 121.320859" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-10T11:50:15.140992</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 121.320859 
+L 534.6 121.320859 
+L 534.6 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="table_1">
+    <g id="patch_2">
+     <path d="M 7.2 60.681233 
+L 230.886 60.681233 
+L 230.886 40.364558 
+L 7.2 40.364558 
+z
+" style="fill: #e9eef4; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_1">
+     <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="29.5686" y="52.861138" transform="rotate(-0 29.5686 52.861138)">Model</text>
+    </g>
+    <g id="patch_3">
+     <path d="M 230.886 60.681233 
+L 334.926 60.681233 
+L 334.926 40.364558 
+L 230.886 40.364558 
+z
+" style="fill: #e9eef4; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_2">
+     <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="241.29" y="52.860786" transform="rotate(-0 241.29 52.860786)">Test RMSE</text>
+    </g>
+    <g id="patch_4">
+     <path d="M 334.926 60.681233 
+L 428.562 60.681233 
+L 428.562 40.364558 
+L 334.926 40.364558 
+z
+" style="fill: #e9eef4; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_3">
+     <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="344.2896" y="52.860786" transform="rotate(-0 344.2896 52.860786)">Test R²</text>
+    </g>
+    <g id="patch_5">
+     <path d="M 428.562 60.681233 
+L 527.4 60.681233 
+L 527.4 40.364558 
+L 428.562 40.364558 
+z
+" style="fill: #e9eef4; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_4">
+     <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="438.4458" y="52.860786" transform="rotate(-0 438.4458 52.860786)">Test MAE</text>
+    </g>
+    <g id="patch_6">
+     <path d="M 7.2 80.997908 
+L 230.886 80.997908 
+L 230.886 60.681233 
+L 7.2 60.681233 
+z
+" style="fill: #e5f2f0; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_5">
+     <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="29.5686" y="73.177812" transform="rotate(-0 29.5686 73.177812)">Locked LASSO</text>
+    </g>
+    <g id="patch_7">
+     <path d="M 230.886 80.997908 
+L 334.926 80.997908 
+L 334.926 60.681233 
+L 230.886 60.681233 
+z
+" style="fill: #e5f2f0; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_6">
+     <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="241.29" y="73.177461" transform="rotate(-0 241.29 73.177461)">78.45</text>
+    </g>
+    <g id="patch_8">
+     <path d="M 334.926 80.997908 
+L 428.562 80.997908 
+L 428.562 60.681233 
+L 334.926 60.681233 
+z
+" style="fill: #e5f2f0; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_7">
+     <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="344.2896" y="73.177461" transform="rotate(-0 344.2896 73.177461)">0.703</text>
+    </g>
+    <g id="patch_9">
+     <path d="M 428.562 80.997908 
+L 527.4 80.997908 
+L 527.4 60.681233 
+L 428.562 60.681233 
+z
+" style="fill: #e5f2f0; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_8">
+     <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="438.4458" y="73.177461" transform="rotate(-0 438.4458 73.177461)">63.01</text>
+    </g>
+    <g id="patch_10">
+     <path d="M 7.2 101.314582 
+L 230.886 101.314582 
+L 230.886 80.997908 
+L 7.2 80.997908 
+z
+" style="fill: #f7f9fb; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="29.5686" y="93.494487" transform="rotate(-0 29.5686 93.494487)">Development-mean baseline</text>
+    </g>
+    <g id="patch_11">
+     <path d="M 230.886 101.314582 
+L 334.926 101.314582 
+L 334.926 80.997908 
+L 230.886 80.997908 
+z
+" style="fill: #f7f9fb; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="241.29" y="93.494136" transform="rotate(-0 241.29 93.494136)">143.98</text>
+    </g>
+    <g id="patch_12">
+     <path d="M 334.926 101.314582 
+L 428.562 101.314582 
+L 428.562 80.997908 
+L 334.926 80.997908 
+z
+" style="fill: #f7f9fb; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="344.2896" y="93.494136" transform="rotate(-0 344.2896 93.494136)">≈ 0</text>
+    </g>
+    <g id="patch_13">
+     <path d="M 428.562 101.314582 
+L 527.4 101.314582 
+L 527.4 80.997908 
+L 428.562 80.997908 
+z
+" style="fill: #f7f9fb; stroke: #d5dce3; stroke-width: 0.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_12">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="438.4458" y="93.494136" transform="rotate(-0 438.4458 93.494136)">114.42</text>
+    </g>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start" x="7.2" y="15.558281" transform="rotate(-0 7.2 15.558281)">Q1 · Final reserved test performance</text>
+   </g>
+  </g>
+ </g>
+</svg>

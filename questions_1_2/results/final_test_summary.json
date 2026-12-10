@@ -1,0 +1,25 @@
+{
+  "evaluated_at_utc": "2026-12-09T22:58:51.227357+00:00",
+  "test_players": 960,
+  "model": "Locked expanded-log B LASSO",
+  "alpha": 0.30702906297578497,
+  "lasso": {
+    "rmse": 78.45358581112157,
+    "r2": 0.7031073408670103,
+    "mae": 63.011513358405175
+  },
+  "mean_baseline": {
+    "rmse": 143.9839318297066,
+    "r2": -4.422369840328955e-06,
+    "mae": 114.42207713638118
+  },
+  "cv_rmse": 81.4636284805018,
+  "cv_r2": 0.7094405041055831,
+  "rmse_reduction_vs_baseline": 65.53034601858502,
+  "relative_rmse_reduction_vs_baseline": 0.4551226319898626,
+  "lock_sha256": "1978d255181b62094c45022b1c7052009531715fac32d8a5303552b2cb71eac4",
+  "predictions_sha256": "88ed5705065625369c04740f86659a5676f8ce3e534a03813900fe1a3d60827f",
+  "frozen_pipeline_sha256": "a0c0224df13874c5fef6f6b37f0f7d8d6bd879020d3bddd3fe801527c333abcc",
+  "refitted_on_all_labeled": false,
+  "policy": "Final held-out evaluation. Do not tune, select features, or change preprocessing using these outcomes. Reopening the notebook loads saved evaluation results."
+}

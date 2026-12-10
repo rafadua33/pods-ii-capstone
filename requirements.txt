@@ -3,5 +3,12 @@ numpy>=2.3,<3
 matplotlib>=3.10,<4
 ipython>=9,<10
 ipykernel>=7,<8
-# Question 5 mixture models (GaussianMixture); clustering and t-SNE also live here
-scikit-learn>=1.6,<2
+
+# Regression, transformation screening, and notebook execution
+scikit-learn>=1.7,<2
+xgboost>=3,<4
+nbformat>=5.10,<6
+nbclient>=0.10,<1
+
+# Question 5: rank correlations and skewness checks (also a scikit-learn dependency, imported directly)
+scipy>=1.14,<2
