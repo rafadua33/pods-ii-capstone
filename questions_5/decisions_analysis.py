@@ -815,7 +815,9 @@ def figure_type_map(labels, axes, raw, examples, path: Path) -> None:
     Numbers are the rows of the examples table; the report caption names the cases.
     """
     with plt.rc_context(FIGURE_STYLE):
-        fig, ax = plt.subplots(1, 2, figsize=(11, 5))
+        # Wide and short (10 x 3.8 in): the report prints it at about 6 in, where this keeps the
+        # 11-12 pt labels at about 7 pt on paper while taking less page height than 11 x 5 did.
+        fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
         griefer = labels == GRIEFER
         for t in ("normie", "pro", "cheater", "griefer"):  # rare types drawn last, on top
             m = labels == TYPES.index(t)
@@ -875,7 +877,8 @@ def _strip_panel(ax, examples) -> None:
         for s in segments:
             low, high = float(s.low), float(s.high)
             ax.barh(y, high - low, left=low, height=0.55, color=ACTION_COLORS[s.action], edgecolor="white", lw=1.5)
-            ax.text((low + high) / 2, y, s.action, ha="center", va="center", fontsize=11,
+            # 10 pt: "encourage" must fit inside a 20%-wide bar at the 11 in figure width.
+            ax.text((low + high) / 2, y, s.action, ha="center", va="center", fontsize=10,
                     color=ACTION_TEXT[s.action], weight="bold")
         for s in segments[1:]:
             ax.text(float(s.low), y - 0.36, f"{float(s.low):.0%}", ha="center", va="top", fontsize=10, color="0.25")
@@ -916,7 +919,7 @@ def _count_grid(ax, labels: np.ndarray, actions: np.ndarray) -> None:
                     color="white" if dark_fill else "black")
     ax.set_xlim(0, len(ACTIONS))
     ax.set_ylim(-len(TYPES), 0)
-    ax.set_xticks(np.arange(len(ACTIONS)) + 0.5, ACTIONS)
+    ax.set_xticks(np.arange(len(ACTIONS)) + 0.5, ACTIONS, fontsize=10)
     ax.xaxis.tick_top()
     ax.set_yticks(-np.arange(len(TYPES)) - 0.5, [f"{t} ({int(grid[i].sum()):,})" for i, t in enumerate(TYPES)])
     ax.tick_params(length=0)
@@ -928,10 +931,12 @@ def _count_grid(ax, labels: np.ndarray, actions: np.ndarray) -> None:
 def figure_decision_rule(labels, actions, examples, path: Path) -> None:
     """Left: the decision rule along each two-type doubt. Right: what it does to the 12,000 players."""
     with plt.rc_context(FIGURE_STYLE):
-        fig, ax = plt.subplots(1, 2, figsize=(14, 4.8), gridspec_kw={"width_ratios": [1.9, 1]})
+        # 11 in wide, not 14: the report prints it at the 6.5 in text width, and at 14 in the
+        # 10-12 pt labels shrank to about 5 pt on paper; at 11 in they print at about 6-7 pt.
+        fig, ax = plt.subplots(1, 2, figsize=(11, 4.0), gridspec_kw={"width_ratios": [1.7, 1.15]})
         _strip_panel(ax[0], examples)
         _count_grid(ax[1], labels, actions)
-        fig.subplots_adjust(left=0.06, right=0.985, top=0.82, bottom=0.15, wspace=0.62)
+        fig.subplots_adjust(left=0.075, right=0.99, top=0.80, bottom=0.15, wspace=0.55)
         fig.savefig(path, dpi=300)
         plt.close(fig)
 
