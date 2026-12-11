@@ -88,7 +88,7 @@
 - **Expected cost: 0.58 points per player.** Under-reaction makes up 63% of it, misplaced perks 21% and false accusations 16%.
 - **Pros are the least stable label, but cheap to get wrong.** The pro count runs from 1,283 to 1,931 across refits. Yet 82% of players get the same action in every refit.
 
-*Figure 2: left, the cheapest action for each two-type doubt, with the exact switch points; triangles mark the five doubtful players in Table 1. Right, players by most likely type and action. Red appears only in the griefer row.*
+*Figure 2: left, the cheapest action for each two-type doubt, with the exact switch points; triangles mark doubtful players 8 and 9 from Table 1. Right, players by most likely type and action. Red appears only in the griefer row.*
 
 **Table 1: clear and ambiguous cases.** "Same action" is the share of refits that agree. "Cost gap" is the expected points saved over the next-best action.
 

@@ -762,6 +762,9 @@ LABEL_PT = 11  # example numbers
 # Cases whose evidence is griefing; only these are numbered on the contact/blocking panel,
 # because every other example sits inside the same crowded grey corner there.
 GRIEFING_CASES = ("griefer", "block", "exits")
+# The examples the report's table shows. The figures mark only these, so the text, the table
+# and the figures always name the same players; the generated tables still list all of them.
+REPORT_EXAMPLES = (5, 8, 9, 10, 13)
 
 
 def _inside(ax, pixel: np.ndarray, margin: float) -> bool:
@@ -822,32 +825,26 @@ def figure_type_map(labels, axes, raw, examples, path: Path) -> None:
             ax[1].scatter(raw["contact_per_encounter"][m], raw["blocked_per_lobby"][m], s=3, alpha=0.5, c=colour, label=name)
 
         # Short labels: the caption gives the technique formula; "0 = league average" is enough to read the axis.
-        ax[0].set(xlabel="Riding technique (0 = league average)",
-                  ylabel="Typical sprint time (s), faster at top", title="Cheaters: fast for their technique")
+        ax[0].set(xlabel="Technique (0 = league average)", ylabel="Sprint time (s)", title="Cheaters")
         ticks = ax[0].get_yticks()
         ax[0].set_yticks(ticks, [f"{-t:.0f}" for t in ticks])
         # Square-root axes keep the crowded corner readable without hiding zeros (log would).
         for setter in (ax[1].set_xscale, ax[1].set_yscale):
             setter("function", functions=(np.sqrt, np.square))
-        # The scale note stays: tick spacing is uneven, and without it distances would be misread.
-        ax[1].set(xlabel="Collisions per encounter (√ scale)",
-                  ylabel="Blocked deliveries per lobby (√ scale)", title="Griefers: rammers and blockers")
+        # The "√" stays: tick spacing is uneven, and without it distances would be misread.
+        ax[1].set(xlabel="Collisions per encounter (√)", ylabel="Blocks per lobby (√)", title="Griefers")
         ax[1].set_xticks([0, 0.1, 0.5, 1, 2, 4, 6], ["0", "0.1", "0.5", "1", "2", "4", "6"])
         ax[1].set_yticks([0, 0.2, 1, 2, 5, 10, 20], ["0", "0.2", "1", "2", "5", "10", "20"])
         ax[0].legend(markerscale=4, loc="lower right")
         ax[1].legend(markerscale=4, loc="upper right")
+        # Only griefing cases are numbered on the right; the others sit in the crowded corner,
+        # and a note listing them made the panel harder to read than leaving them unnumbered.
         shown = [e for e in examples if any(w in e["case"] for w in GRIEFING_CASES)]
-        hidden = [e["n"] for e in examples if e not in shown]
-        notes = []
-        if hidden:
-            notes.append(ax[1].text(0.98, 0.78, f"Players {', '.join(map(str, hidden))}:\ninside the grey corner",
-                                    transform=ax[1].transAxes, ha="right", va="top", fontsize=10))
         for a in ax:
             a.spines[["top", "right"]].set_visible(False)
         fig.tight_layout()  # fix the layout first: label placement works in screen space
         fig.canvas.draw()
         keep_clear = [[a.get_legend().get_window_extent().expanded(1.05, 1.15)] for a in ax]
-        keep_clear[1] += [n.get_window_extent().expanded(1.05, 1.15) for n in notes]
         rows = [e["row"] for e in examples]
         _annotate_without_overlap(ax[0], axes["technique"][rows], -raw["median_sprint_s"][rows], examples, keep_clear[0])
         rows = [e["row"] for e in shown]
@@ -898,11 +895,9 @@ def _strip_panel(ax, examples) -> None:
     ax.set_ylim(-0.75, (len(STRIP_PAIRS) - 1) * STRIP_STEP + 0.75)
     ax.set_yticks([])
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1], ["0%", "25%", "50%", "75%", "100%"])
-    ax.set_xlabel("Chance the player is the right-hand type, when torn between the two")
+    ax.set_xlabel("P(right-hand type)")
     ax.spines[["top", "right", "left"]].set_visible(False)
-    ax.set_title("Cheapest action when we are torn between two types", pad=26)
-    ax.text(0.5, 1.02, "Termination needs likely griefing: even a sure cheater is only warned.", transform=ax.transAxes,
-            ha="center", va="bottom", fontsize=10.5, style="italic", color="0.3")
+    ax.set_title("Cheapest action, two-type doubt", pad=26)  # same pad as the grid, so the titles align
 
 
 def _count_grid(ax, labels: np.ndarray, actions: np.ndarray) -> None:
@@ -927,7 +922,7 @@ def _count_grid(ax, labels: np.ndarray, actions: np.ndarray) -> None:
     ax.tick_params(length=0)
     for spine in ax.spines.values():
         spine.set_visible(False)
-    ax.set_title("What each most-likely type receives", pad=26)
+    ax.set_title("Action by most likely type", pad=26)
 
 
 def figure_decision_rule(labels, actions, examples, path: Path) -> None:
@@ -1109,8 +1104,11 @@ def main() -> None:
     (output_dir / "q5_decisions.json").write_text(json.dumps(pp.rounded(results), indent=2, default=str))
     write_actions(output_dir / "q5_actions.csv", ids, P, labels, actions, vote_label, vote_action, tiers)
     (output_dir / "q5_report_tables.md").write_text(report_tables(examples, structure))
-    figure_type_map(labels, axes, raw, examples, figure_dir / "q5_decisions_type_map.png")
-    figure_decision_rule(labels, actions, examples, figure_dir / "q5_decisions_rule.png")
+    shown = [e for e in examples if e["n"] in REPORT_EXAMPLES]
+    if len(shown) != len(REPORT_EXAMPLES):  # a renumbered example list would silently mislabel the figures
+        raise ValueError(f"report examples {REPORT_EXAMPLES} not all found; got {[e['n'] for e in shown]}")
+    figure_type_map(labels, axes, raw, shown, figure_dir / "q5_decisions_type_map.png")
+    figure_decision_rule(labels, actions, shown, figure_dir / "q5_decisions_rule.png")
     print_summary(results)
 
 

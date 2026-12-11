@@ -1,6 +1,6 @@
 # Q5: merged report, ready for your sign-off (D → C)
 
-Thank you for the delivery. Everything is now on branch `q5-decisions`. The merged Q5 text is **`questions_5/report_q5.md`**. This is the last round: please read section 4, answer section 6, and we open one PR to `main`.
+Thank you for the delivery. Everything is now on branch `q5-decisions`. The merged Q5 text is **`questions_5/report_q5.md`**. This is the last round: please read sections 4 and 5, answer section 7, and we open one PR to `main`.
 
 ## 1. Where your work lives now
 
@@ -92,13 +92,35 @@ What we changed in our own half:
 - Our limitation no longer repeats your "cut on a continuum" line.
 - Y now says why labels stay the most likely type even though macro F1 weighs rare types equally: tilting toward them changes 151 labels for a 0.001 gain.
 
-## 5. Page budget: a risk for both halves
+## 5. Figure labels: one request for your figure
+
+Feedback on the draft was that figure labels were too long. We shortened the labels on our two figures,
+and the figures now number only the five example players the prose report keeps (5, 8, 9, 10, 13;
+`REPORT_EXAMPLES` in `decisions_analysis.py`). The generated tables still list all 13.
+
+| Our figure | Before | After |
+|---|---|---|
+| `q5_decisions_type_map.png` | "Cheaters: fast for their technique", "Typical sprint time (s), faster at top", "Riding technique (0 = league average)", "Griefers: rammers and blockers", a note on hidden players | "Cheaters", "Sprint time (s)", "Technique (0 = league average)", "Griefers", no note |
+| `q5_decisions_rule.png` | "Cheapest action when we are torn between two types" plus an italic subtitle; x axis "Chance the player is the right-hand type, when torn between the two"; "What each most-likely type receives" | "Cheapest action, two-type doubt", no subtitle; x axis "P(right-hand type)"; "Action by most likely type" |
+
+**Request for `q5_structure_projections.png` (your `structure_figures.py`):** we did not touch it.
+Would you shorten its labels the same way? Our suggestion:
+
+| Where | Now | Suggested |
+|---|---|---|
+| left title | "PCA (PC1 x%, PC2 y% of variance)" | "PCA" |
+| right title | "t-SNE (perplexity 30), outliers ringed" | "t-SNE" (the caption says the rings are DBSCAN outliers) |
+| both x labels | "cheaters' same-type neighbours: N%" | "cheater neighbours: N%" |
+
+If you would rather we make this edit, say so in `SIGNOFF_FROM_C.md`.
+
+## 6. Page budget: a risk for both halves
 
 - **The size.** The merged Q5 is about 1,600 words including the table, plus two figures. At usual report type sizes (10–11 pt), that is more than two pages.
 - **When we fix it.** The exact overflow depends on the final report format, which is not fixed yet, so we will cut when the report is assembled.
-- **What would help.** To cut in a way you agree with, please rank your blocks in the order you would cut them (section 6, question 3).
+- **What would help.** To cut in a way you agree with, please rank your blocks in the order you would cut them (section 7, question 3).
 
-## 6. Please reply in `SIGNOFF_FROM_C.md`
+## 7. Please reply in `SIGNOFF_FROM_C.md`
 
 1. **Meaning.** Do the changes in section 4 keep your meaning? Answer yes, or list the lines to restore.
 2. **Numbers.** Do you agree with the 3.2 SD correction and with row 13?
