@@ -9,3 +9,6 @@ scikit-learn>=1.7,<2
 xgboost>=3,<4
 nbformat>=5.10,<6
 nbclient>=0.10,<1
+
+# Question 5: rank correlations and skewness checks (also a scikit-learn dependency, imported directly)
+scipy>=1.14,<2

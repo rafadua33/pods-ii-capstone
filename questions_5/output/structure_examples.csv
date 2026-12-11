@@ -1,0 +1,10 @@
+example,n_matching_rule,player_id,p_normie,p_pro,p_cheater,p_griefer,is_outlier,technique_axis,speed_residual_axis,hours_played,median_sprint_s,best_sprint_s,sprint_iqr_s,slalom_score,navigation_score,braking_error_cm,clean_laps,practice_minutes,races_finished,wins,peer_encounters,peer_early_exits,peer_disconnects,contact_events,shared_lobbies,blocked_deliveries,reports_received,commendations,repeat_invites,latency_ms,bakery_visits
+clear normie,3812,PV776427,0.999,0.000,0.000,0.001,0,-0.90,0.15,25.33,97.71,82.91,8.06,35.4,46.7,58.2,77,78,17,0,201,18,1,27,28,7,1,16,12,48.7,1
+clear pro,122,PV600194,0.006,0.992,0.002,0.000,0,1.82,-0.55,25.639,70.17,67.25,2.72,93.7,96,9.5,91,580,14,6,202,21,4,7,29,5,0,30,39,28.7,2
+clear cheater,311,PV300568,0.000,0.000,1.000,0.000,0,-0.73,4.80,25.242,70.05,57.9,9.12,45.1,62.2,36.9,55,166,25,15,62,3,1,5,17,3,0,2,0,36.5,11
+clear griefer (rammer),119,PV617596,0.000,0.000,0.000,1.000,1,-1.10,0.77,25.267,100.46,76.26,12.78,51.8,54.8,70.3,52,112,38,4,300,128,1,389,34,21,32,4,1,22,9
+clear griefer (blocker),57,PV978000,0.000,0.000,0.000,1.000,1,-0.99,0.17,25.518,95.49,85.7,5.58,46.1,50.5,77.5,68,155,31,1,346,134,3,52,50,158,27,7,8,23.5,1
+ambiguous pro vs cheater,15,PV753572,0.202,0.425,0.373,0.000,0,0.58,1.90,27.582,72.43,65.86,3.83,73.6,67,16.5,78,141,40,16,59,3,1,8,13,0,1,12,8,33.8,6
+ambiguous normie vs cheater,141,PV242184,0.602,0.000,0.383,0.016,0,-0.37,2.59,25.157,77.62,69.09,8.58,53.4,62.2,48.6,74,49,26,4,201,26,2,42,37,25,2,14,19,28.5,12
+laggy normie (looks like a griefer on raw exits),29,PV516223,0.988,0.009,0.002,0.001,0,0.18,-0.87,26.955,92.21,83.35,5.84,56.3,71.6,36.2,86,84,17,1,39,13,10,3,9,1,1,4,4,258.3,3
+outlier that is not a griefer (DBSCAN noise),154,PV305527,0.171,0.000,0.829,0.000,1,-1.18,4.43,25.432,84.42,53.76,21,51.7,33.2,46.4,55,103,11,3,55,3,1,3,12,3,0,10,4,29.2,5
