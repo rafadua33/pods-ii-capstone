@@ -1,0 +1,94 @@
+{
+  "original": {
+    "CV AP": 0.6574183544499739,
+    "Validation AP": 0.6716609805385082,
+    "Validation AUC": 0.9170874031694805,
+    "Training AP": 0.8095073383589636
+  },
+  "expanded": {
+    "CV AP": 0.6599072348381105,
+    "Validation AP": 0.6769476756300448,
+    "Validation AUC": 0.9120956141530463,
+    "Training AP": 0.7363059581698608
+  },
+  "best_parameters": {
+    "model__min_samples_leaf": 200,
+    "model__max_leaf_nodes": 3,
+    "model__max_iter": 200,
+    "model__learning_rate": 0.07,
+    "model__l2_regularization": 0
+  },
+  "candidate_count": 40,
+  "fold_count": 5,
+  "seed": 42,
+  "features": 97,
+  "development_players": 6095,
+  "validation_players": 1524,
+  "private_players": 1889,
+  "validation_ap_change": 0.005286695091536564,
+  "paired_validation_ap_change_interval": [
+    -0.013789288134950258,
+    0.02256806367267245
+  ],
+  "expanded_preferred_by_cv": true,
+  "contact_comparison": {
+    "Original": {
+      "fraction": 0.1,
+      "contacted": 153,
+      "tp": 105,
+      "fp": 48,
+      "fn": 78,
+      "tn": 1293,
+      "precision": 0.6862745098039216,
+      "recall": 0.5737704918032787,
+      "score_boundary": 0.40744478335556406
+    },
+    "Expanded": {
+      "fraction": 0.1,
+      "contacted": 153,
+      "tp": 102,
+      "fp": 51,
+      "fn": 81,
+      "tn": 1290,
+      "precision": 0.6666666666666666,
+      "recall": 0.5573770491803278,
+      "score_boundary": 0.37652121865778354
+    }
+  },
+  "validation_status": "Follow-up on previously examined validation players; not a new independent test",
+  "parameter_ranges": {
+    "model__learning_rate": [
+      0.01,
+      0.03,
+      0.05,
+      0.07,
+      0.1
+    ],
+    "model__max_iter": [
+      50,
+      100,
+      200,
+      400,
+      800
+    ],
+    "model__max_leaf_nodes": [
+      3,
+      7,
+      15,
+      31
+    ],
+    "model__min_samples_leaf": [
+      20,
+      50,
+      100,
+      200
+    ],
+    "model__l2_regularization": [
+      0,
+      0.1,
+      1,
+      10,
+      100
+    ]
+  }
+}

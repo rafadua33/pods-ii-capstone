@@ -1,0 +1,9 @@
+question,feature,bin,players,positives,rate,median
+q3,w_active_days_recent2,"(0.999, 3.0]",3710,1652,0.44528301886792454,2.0
+q3,w_active_days_recent2,"(3.0, 5.0]",1628,301,0.18488943488943488,4.0
+q3,w_active_days_recent2,"(5.0, 7.0]",1189,133,0.1118587047939445,6.0
+q3,w_active_days_recent2,"(7.0, 14.0]",1153,37,0.032090199479618386,9.0
+q4,w_limited_views_total8,"(-0.001, 2.0]",2573,80,0.03109211037699184,0.0
+q4,w_limited_views_total8,"(2.0, 6.0]",1273,96,0.07541241162608013,4.0
+q4,w_limited_views_total8,"(6.0, 15.0]",1077,148,0.1374187558031569,10.0
+q4,w_limited_views_total8,"(15.0, 2280.0]",1172,410,0.34982935153583616,29.0

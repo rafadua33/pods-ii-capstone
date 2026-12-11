@@ -1,0 +1,8 @@
+{
+  "eligible_development": 6095,
+  "buyers": 734,
+  "buyers_who_churn": 0,
+  "purchase_rate": 0.12042657916324856,
+  "purchase_rate_among_nonchurners": 0.1710955710955711,
+  "note": "Future churn is used here only to explain the target relationship, never as a model input."
+}

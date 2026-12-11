@@ -1,0 +1,317 @@
+{
+  "question": "q3",
+  "primary_metric": "roc_auc",
+  "selected_model": "logistic",
+  "selection_basis": "Highest mean development five-fold CV primary metric; no validation selection",
+  "seed": 42,
+  "train_players": 7680,
+  "validation_players": 1920,
+  "test_players": 2400,
+  "training_prevalence": 0.27643229166666666,
+  "validation_prevalence": 0.2765625,
+  "labeled_prevalence": 0.2764583333333333,
+  "feature_count": 103,
+  "n_candidates_per_family": 12,
+  "n_folds": 5,
+  "recommended_contact_fraction": 0.25,
+  "models": {
+    "logistic": {
+      "best_params": {
+        "model__alpha": 10.0,
+        "model__l1_ratio": 1.0,
+        "model__solver": "newton-cd-gram"
+      },
+      "best_cv_primary": 0.8349918542695063,
+      "best_index": 7,
+      "final_labeled_players": 9600
+    },
+    "svm": {
+      "best_params": {
+        "model__C": 0.01,
+        "model__kernel": "linear"
+      },
+      "best_cv_primary": 0.8271752663372078,
+      "best_index": 0,
+      "final_labeled_players": 9600
+    },
+    "random_forest": {
+      "best_params": {
+        "model__max_depth": null,
+        "model__max_features": 0.5,
+        "model__min_samples_leaf": 15
+      },
+      "best_cv_primary": 0.8206657238632461,
+      "best_index": 3,
+      "final_labeled_players": 9600
+    },
+    "boosting": {
+      "best_params": {
+        "model__l2_regularization": 10.0,
+        "model__learning_rate": 0.12,
+        "model__max_iter": 100,
+        "model__max_leaf_nodes": 7,
+        "model__min_samples_leaf": 20
+      },
+      "best_cv_primary": 0.8259414805884846,
+      "best_index": 9,
+      "final_labeled_players": 9600
+    }
+  },
+  "validation_metrics": [
+    {
+      "model": "logistic",
+      "cv_primary": 0.8349918542695063,
+      "validation_auc": 0.8431555983995855,
+      "validation_ap": 0.6809704467191569,
+      "train_auc": 0.8416593974779935,
+      "train_ap": 0.6810390132883236,
+      "selected_by_cv": true
+    },
+    {
+      "model": "svm",
+      "cv_primary": 0.8271752663372078,
+      "validation_auc": 0.8365568042692177,
+      "validation_ap": 0.6631868041226584,
+      "train_auc": 0.8366537653577946,
+      "train_ap": 0.6709179600196716,
+      "selected_by_cv": false
+    },
+    {
+      "model": "random_forest",
+      "cv_primary": 0.8206657238632461,
+      "validation_auc": 0.8334112931982391,
+      "validation_ap": 0.6663617110867653,
+      "train_auc": 0.945175130584748,
+      "train_ap": 0.8835806167791858,
+      "selected_by_cv": false
+    },
+    {
+      "model": "boosting",
+      "cv_primary": 0.8259414805884846,
+      "validation_auc": 0.8412127029837613,
+      "validation_ap": 0.6680198839347872,
+      "train_auc": 0.8810094773380589,
+      "train_ap": 0.7546461579249226,
+      "selected_by_cv": false
+    }
+  ],
+  "feature_names": [
+    "p_tutorial_score",
+    "p_days_since_signup",
+    "p_active_days",
+    "p_sessions",
+    "p_hours_played",
+    "p_mean_session_min",
+    "p_longest_session_min",
+    "p_sd_session_min",
+    "p_mean_gap_days",
+    "p_longest_streak",
+    "p_weekend_hours",
+    "p_night_hours",
+    "p_riding_hours",
+    "p_distance_km",
+    "p_odometer_miles",
+    "p_competitive_hours",
+    "p_coop_hours",
+    "p_challenges_attempted",
+    "p_challenges_failed",
+    "p_activities_completed",
+    "p_races_entered",
+    "p_activity_types",
+    "p_districts_visited",
+    "p_practice_drills",
+    "p_route_replays",
+    "p_crashes",
+    "p_interactions",
+    "p_unique_contacts",
+    "p_group_rides",
+    "p_spokes_earned",
+    "p_spokes_spent",
+    "p_usd_spent",
+    "p_bikes_owned",
+    "p_upgrades_bought",
+    "p_cosmetics_bought",
+    "p_bell_rings",
+    "p_photos_taken",
+    "p_radio_minutes",
+    "p_outfit_changes",
+    "p_pigeons_startled",
+    "w_active_days_total8",
+    "w_minutes_played_total8",
+    "w_sessions_total8",
+    "w_challenges_attempted_total8",
+    "w_challenges_failed_total8",
+    "w_activity_types_total8",
+    "w_new_routes_total8",
+    "w_interactions_total8",
+    "w_crew_minutes_total8",
+    "w_premium_peers_total8",
+    "w_shop_visits_total8",
+    "w_limited_views_total8",
+    "w_outfit_changes_total8",
+    "w_photos_taken_total8",
+    "w_wait_minutes_total8",
+    "w_usd_spent_total8",
+    "w_active_days_recent2",
+    "w_minutes_played_recent2",
+    "w_sessions_recent2",
+    "w_challenges_attempted_recent2",
+    "w_challenges_failed_recent2",
+    "w_activity_types_recent2",
+    "w_new_routes_recent2",
+    "w_interactions_recent2",
+    "w_crew_minutes_recent2",
+    "w_premium_peers_recent2",
+    "w_shop_visits_recent2",
+    "w_limited_views_recent2",
+    "w_outfit_changes_recent2",
+    "w_photos_taken_recent2",
+    "w_wait_minutes_recent2",
+    "w_usd_spent_recent2",
+    "w_active_days_week8",
+    "w_minutes_played_week8",
+    "w_sessions_week8",
+    "w_challenges_attempted_week8",
+    "w_challenges_failed_week8",
+    "w_activity_types_week8",
+    "w_new_routes_week8",
+    "w_interactions_week8",
+    "w_crew_minutes_week8",
+    "w_premium_peers_week8",
+    "w_shop_visits_week8",
+    "w_limited_views_week8",
+    "w_outfit_changes_week8",
+    "w_photos_taken_week8",
+    "w_wait_minutes_week8",
+    "w_usd_spent_week8",
+    "w_final_spokes_balance",
+    "w_final_bikes_owned",
+    "w_final_lifetime_usd",
+    "w_active_days_slope",
+    "w_active_days_log_recent_vs_early",
+    "w_minutes_played_slope",
+    "w_minutes_played_log_recent_vs_early",
+    "w_sessions_slope",
+    "w_sessions_log_recent_vs_early",
+    "w_shop_visits_slope",
+    "w_shop_visits_log_recent_vs_early",
+    "w_limited_views_slope",
+    "w_limited_views_log_recent_vs_early",
+    "w_minutes_played_delta8_1",
+    "eligible"
+  ],
+  "recommended_validation_contact": {
+    "fraction": 0.25,
+    "contacted": 480.0,
+    "tp": 317.0,
+    "fp": 163.0,
+    "fn": 214.0,
+    "tn": 1226.0,
+    "precision": 0.6604166666666667,
+    "recall": 0.5969868173258004,
+    "score_boundary": 0.438292418634568
+  },
+  "private_contact_projection": {
+    "private_test_players": 2400,
+    "contacts": 600,
+    "expected_total_positives": 663.75,
+    "expected_positives_contacted": 396.25,
+    "expected_negatives_contacted": 203.75,
+    "expected_positives_missed": 267.5,
+    "assumption": "Transport validation base rate and precision at the same ranked contact fraction; actual private outcomes are unknown. These are potential contacts, not prevented churns or caused purchases."
+  },
+  "validation_single_feature_baseline": {
+    "roc_auc": 0.7794644225072164,
+    "average_precision": 0.5061732636431614,
+    "definition": "negative active days in weeks 7+8"
+  },
+  "bootstrap": {
+    "replicates": 1000,
+    "seed": 42,
+    "interval_type": "95% percentile, paired resampled validation players; conditional on fitted models",
+    "model_intervals": {
+      "logistic": {
+        "roc_auc": [
+          0.8233952224756973,
+          0.8616298051156909
+        ],
+        "average_precision": [
+          0.6390399998792267,
+          0.7228693636097809
+        ]
+      },
+      "svm": {
+        "roc_auc": [
+          0.8175611388529697,
+          0.8550658989757373
+        ],
+        "average_precision": [
+          0.6239601523824528,
+          0.7062704461375434
+        ]
+      },
+      "random_forest": {
+        "roc_auc": [
+          0.812469999587495,
+          0.8529463006342558
+        ],
+        "average_precision": [
+          0.6247949210415965,
+          0.7079246293036324
+        ]
+      },
+      "boosting": {
+        "roc_auc": [
+          0.8217728784808864,
+          0.8594641174839277
+        ],
+        "average_precision": [
+          0.6246905719150629,
+          0.7127764648927555
+        ]
+      }
+    },
+    "selected_minus_other_intervals": {
+      "svm": {
+        "roc_auc": [
+          0.0026829267594285695,
+          0.010566555425235288
+        ],
+        "average_precision": [
+          0.0075160326020403965,
+          0.02882631893596527
+        ]
+      },
+      "random_forest": {
+        "roc_auc": [
+          0.0013187438444434208,
+          0.01800592179246194
+        ],
+        "average_precision": [
+          -0.008621592810501696,
+          0.038249665945840595
+        ]
+      },
+      "boosting": {
+        "roc_auc": [
+          -0.005787722293803652,
+          0.008727044123387961
+        ],
+        "average_precision": [
+          -0.008119638885117854,
+          0.0325330083655604
+        ]
+      }
+    },
+    "recommended_contact_intervals": {
+      "precision": [
+        0.6145833333333334,
+        0.7
+      ],
+      "recall": [
+        0.5597805807916938,
+        0.6299246734331618
+      ]
+    }
+  }
+}

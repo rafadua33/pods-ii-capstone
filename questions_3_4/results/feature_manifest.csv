@@ -1,0 +1,104 @@
+feature,source,linear_svm_transform,used_q4
+p_tutorial_score,Players days 1-75,z-score,True
+p_days_since_signup,Players days 1-75,z-score,True
+p_active_days,Players days 1-75,z-score,True
+p_sessions,Players days 1-75,log1p then z-score,True
+p_hours_played,Players days 1-75,log1p then z-score,True
+p_mean_session_min,Players days 1-75,log1p then z-score,True
+p_longest_session_min,Players days 1-75,log1p then z-score,True
+p_sd_session_min,Players days 1-75,log1p then z-score,True
+p_mean_gap_days,Players days 1-75,log1p then z-score,True
+p_longest_streak,Players days 1-75,log1p then z-score,True
+p_weekend_hours,Players days 1-75,log1p then z-score,True
+p_night_hours,Players days 1-75,log1p then z-score,True
+p_riding_hours,Players days 1-75,log1p then z-score,True
+p_distance_km,Players days 1-75,log1p then z-score,True
+p_odometer_miles,Players days 1-75,log1p then z-score,True
+p_competitive_hours,Players days 1-75,log1p then z-score,True
+p_coop_hours,Players days 1-75,log1p then z-score,True
+p_challenges_attempted,Players days 1-75,log1p then z-score,True
+p_challenges_failed,Players days 1-75,log1p then z-score,True
+p_activities_completed,Players days 1-75,log1p then z-score,True
+p_races_entered,Players days 1-75,log1p then z-score,True
+p_activity_types,Players days 1-75,z-score,True
+p_districts_visited,Players days 1-75,z-score,True
+p_practice_drills,Players days 1-75,log1p then z-score,True
+p_route_replays,Players days 1-75,log1p then z-score,True
+p_crashes,Players days 1-75,log1p then z-score,True
+p_interactions,Players days 1-75,log1p then z-score,True
+p_unique_contacts,Players days 1-75,log1p then z-score,True
+p_group_rides,Players days 1-75,log1p then z-score,True
+p_spokes_earned,Players days 1-75,log1p then z-score,True
+p_spokes_spent,Players days 1-75,log1p then z-score,True
+p_usd_spent,Players days 1-75,log1p then z-score,False
+p_bikes_owned,Players days 1-75,log1p then z-score,True
+p_upgrades_bought,Players days 1-75,log1p then z-score,True
+p_cosmetics_bought,Players days 1-75,log1p then z-score,True
+p_bell_rings,Players days 1-75,log1p then z-score,True
+p_photos_taken,Players days 1-75,log1p then z-score,True
+p_radio_minutes,Players days 1-75,log1p then z-score,True
+p_outfit_changes,Players days 1-75,log1p then z-score,True
+p_pigeons_startled,Players days 1-75,log1p then z-score,True
+w_active_days_total8,Weekly days 91-146,z-score,True
+w_minutes_played_total8,Weekly days 91-146,log1p then z-score,True
+w_sessions_total8,Weekly days 91-146,log1p then z-score,True
+w_challenges_attempted_total8,Weekly days 91-146,log1p then z-score,True
+w_challenges_failed_total8,Weekly days 91-146,log1p then z-score,True
+w_activity_types_total8,Weekly days 91-146,z-score,True
+w_new_routes_total8,Weekly days 91-146,log1p then z-score,True
+w_interactions_total8,Weekly days 91-146,log1p then z-score,True
+w_crew_minutes_total8,Weekly days 91-146,log1p then z-score,True
+w_premium_peers_total8,Weekly days 91-146,log1p then z-score,True
+w_shop_visits_total8,Weekly days 91-146,log1p then z-score,True
+w_limited_views_total8,Weekly days 91-146,log1p then z-score,True
+w_outfit_changes_total8,Weekly days 91-146,log1p then z-score,True
+w_photos_taken_total8,Weekly days 91-146,log1p then z-score,True
+w_wait_minutes_total8,Weekly days 91-146,log1p then z-score,True
+w_usd_spent_total8,Weekly days 91-146,log1p then z-score,False
+w_active_days_recent2,Weekly days 91-146,z-score,True
+w_minutes_played_recent2,Weekly days 91-146,log1p then z-score,True
+w_sessions_recent2,Weekly days 91-146,log1p then z-score,True
+w_challenges_attempted_recent2,Weekly days 91-146,log1p then z-score,True
+w_challenges_failed_recent2,Weekly days 91-146,log1p then z-score,True
+w_activity_types_recent2,Weekly days 91-146,z-score,True
+w_new_routes_recent2,Weekly days 91-146,log1p then z-score,True
+w_interactions_recent2,Weekly days 91-146,log1p then z-score,True
+w_crew_minutes_recent2,Weekly days 91-146,log1p then z-score,True
+w_premium_peers_recent2,Weekly days 91-146,log1p then z-score,True
+w_shop_visits_recent2,Weekly days 91-146,log1p then z-score,True
+w_limited_views_recent2,Weekly days 91-146,log1p then z-score,True
+w_outfit_changes_recent2,Weekly days 91-146,log1p then z-score,True
+w_photos_taken_recent2,Weekly days 91-146,log1p then z-score,True
+w_wait_minutes_recent2,Weekly days 91-146,log1p then z-score,True
+w_usd_spent_recent2,Weekly days 91-146,log1p then z-score,False
+w_active_days_week8,Weekly days 91-146,z-score,True
+w_minutes_played_week8,Weekly days 91-146,log1p then z-score,True
+w_sessions_week8,Weekly days 91-146,log1p then z-score,True
+w_challenges_attempted_week8,Weekly days 91-146,log1p then z-score,True
+w_challenges_failed_week8,Weekly days 91-146,log1p then z-score,True
+w_activity_types_week8,Weekly days 91-146,z-score,True
+w_new_routes_week8,Weekly days 91-146,log1p then z-score,True
+w_interactions_week8,Weekly days 91-146,log1p then z-score,True
+w_crew_minutes_week8,Weekly days 91-146,log1p then z-score,True
+w_premium_peers_week8,Weekly days 91-146,log1p then z-score,True
+w_shop_visits_week8,Weekly days 91-146,log1p then z-score,True
+w_limited_views_week8,Weekly days 91-146,log1p then z-score,True
+w_outfit_changes_week8,Weekly days 91-146,log1p then z-score,True
+w_photos_taken_week8,Weekly days 91-146,log1p then z-score,True
+w_wait_minutes_week8,Weekly days 91-146,log1p then z-score,True
+w_usd_spent_week8,Weekly days 91-146,log1p then z-score,False
+w_final_spokes_balance,Weekly days 91-146,log1p then z-score,True
+w_final_bikes_owned,Weekly days 91-146,log1p then z-score,True
+w_final_lifetime_usd,Weekly days 91-146,log1p then z-score,False
+w_active_days_slope,Weekly days 91-146,z-score,True
+w_active_days_log_recent_vs_early,Weekly days 91-146,z-score,True
+w_minutes_played_slope,Weekly days 91-146,z-score,True
+w_minutes_played_log_recent_vs_early,Weekly days 91-146,z-score,True
+w_sessions_slope,Weekly days 91-146,z-score,True
+w_sessions_log_recent_vs_early,Weekly days 91-146,z-score,True
+w_shop_visits_slope,Weekly days 91-146,z-score,True
+w_shop_visits_log_recent_vs_early,Weekly days 91-146,z-score,True
+w_limited_views_slope,Weekly days 91-146,z-score,True
+w_limited_views_log_recent_vs_early,Weekly days 91-146,z-score,True
+w_minutes_played_delta8_1,Weekly days 91-146,z-score,True
+eligible,Outcomes eligibility at day 146,z-score,False

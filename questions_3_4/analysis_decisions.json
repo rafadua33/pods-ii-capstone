@@ -1,0 +1,137 @@
+{
+  "status": "preserve_existing_analysis",
+  "layout_authorized_date": "2026-12-10",
+  "seed": 42,
+  "prediction_cutoff_day": 146,
+  "forecast_days": [
+    147,
+    176
+  ],
+  "sources": {
+    "Outcomes": "2693d10619d9e72c4559488ab2538ef6c684abb30a93ad273400b48deb2f6851",
+    "Players": "51bd48864550192ee3b6764ff327de08a835a5595dfa5246577d0b2bda382d63",
+    "Weekly": "847042d71cda90733489873db94ce5754dfffe6c772dfd7a1aac3cde630e4f70"
+  },
+  "predictor_counts": {
+    "q3": 103,
+    "q4": 97
+  },
+  "validation_fraction": 0.2,
+  "inner_folds": 5,
+  "original_search": {
+    "settings_per_family": 12,
+    "families": [
+      "logistic",
+      "svm",
+      "random_forest",
+      "boosting"
+    ],
+    "selection_metrics": {
+      "q3": "roc_auc",
+      "q4": "average_precision"
+    }
+  },
+  "contact_fractions": {
+    "q3": 0.25,
+    "q4": 0.1
+  },
+  "q4_followup": {
+    "best_parameters": {
+      "model__l2_regularization": 0,
+      "model__learning_rate": 0.07,
+      "model__max_iter": 200,
+      "model__max_leaf_nodes": 3,
+      "model__min_samples_leaf": 200
+    },
+    "candidate_count": 40,
+    "contact_comparison": {
+      "Expanded": {
+        "contacted": 153,
+        "fn": 81,
+        "fp": 51,
+        "fraction": 0.1,
+        "precision": 0.6666666666666666,
+        "recall": 0.5573770491803278,
+        "score_boundary": 0.37652121865778354,
+        "tn": 1290,
+        "tp": 102
+      },
+      "Original": {
+        "contacted": 153,
+        "fn": 78,
+        "fp": 48,
+        "fraction": 0.1,
+        "precision": 0.6862745098039216,
+        "recall": 0.5737704918032787,
+        "score_boundary": 0.40744478335556406,
+        "tn": 1293,
+        "tp": 105
+      }
+    },
+    "development_players": 6095,
+    "elapsed_seconds": 89.875,
+    "expanded": {
+      "CV AP": 0.6599072348381105,
+      "Training AP": 0.7363059581698608,
+      "Validation AP": 0.6769476756300448,
+      "Validation AUC": 0.9120956141530463
+    },
+    "expanded_preferred_by_cv": true,
+    "features": 97,
+    "fold_count": 5,
+    "original": {
+      "CV AP": 0.6574183544499739,
+      "Training AP": 0.8095073383589636,
+      "Validation AP": 0.6716609805385082,
+      "Validation AUC": 0.9170874031694805
+    },
+    "paired_validation_ap_change_interval": [
+      -0.013789288134950258,
+      0.02256806367267245
+    ],
+    "private_players": 1889,
+    "seed": 42,
+    "started_utc": "2026-12-11T00:51:18.478970+00:00",
+    "validation_ap_change": 0.005286695091536564,
+    "validation_players": 1524,
+    "validation_status": "Follow-up on previously examined validation players; not a new independent test"
+  },
+  "validation_status": "Previously examined validation players; Q4 follow-up is exploratory, not a new independent test",
+  "private_outcomes_available": false,
+  "layout": [
+    "01_eda.ipynb",
+    "02_classification.ipynb",
+    "03_q4_tuning.ipynb",
+    "04_final_evaluation.ipynb"
+  ],
+  "original_execution_provenance": {
+    "consolidation_checks": [
+      "All features exactly match the original pipeline",
+      "Both holdouts and every inner fold exactly match the saved assignments",
+      "Candidate settings, preprocessing, and numerical helpers exactly preserved",
+      "Fresh development feature-group CV reproduces the original results",
+      "q3: all four fixed-setting validation refits reproduce saved scores and metrics",
+      "q4: all four fixed-setting validation refits reproduce saved scores and metrics",
+      "Both questions reproduce the saved bootstrap intervals",
+      "All eight final refits reproduce the saved private scores and both complete rankings"
+    ],
+    "executed_cells": 16,
+    "note": "Consolidated from the completed analysis. Search outputs are preserved from the original run; definitions and fixed-setting refits were checked during consolidation.",
+    "original_versions": {
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0"
+    },
+    "preserved_original_search_cells": 2,
+    "seed": 42,
+    "source_sha256": {
+      "Outcomes": "2693d10619d9e72c4559488ab2538ef6c684abb30a93ad273400b48deb2f6851",
+      "Players": "51bd48864550192ee3b6764ff327de08a835a5595dfa5246577d0b2bda382d63",
+      "Weekly": "847042d71cda90733489873db94ce5754dfffe6c772dfd7a1aac3cde630e4f70"
+    }
+  }
+}

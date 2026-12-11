@@ -1,0 +1,19 @@
+{
+  "players": 12000,
+  "weekly_rows": 96000,
+  "weeks_per_player": 8,
+  "original_player_measures": 40,
+  "eligible": 9508,
+  "churn_labeled": 9600,
+  "monetization_labeled": 7619,
+  "private_test": 2400,
+  "eligible_private_test": 1889,
+  "missing_permitted_predictor_cells": 0,
+  "event_payers_without_launch_spend": 153,
+  "event_only_payers_through_day146": 105,
+  "event_payers": 286,
+  "eligible_launch_spend_max": 0.0,
+  "eligible_final_lifetime_spend_max": 0.0,
+  "feature_count_q3": 103,
+  "feature_count_q4": 97
+}

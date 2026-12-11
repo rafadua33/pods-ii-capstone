@@ -1,0 +1,32 @@
+{
+  "q3": {
+    "fixed_logistic_parameters": {
+      "model__alpha": 10.0,
+      "model__l1_ratio": 1.0,
+      "model__solver": "newton-cd-gram"
+    },
+    "iterations": [
+      5
+    ],
+    "iteration_limit": 3000,
+    "warnings": [],
+    "max_private_score_difference_from_original_refit": 0.0,
+    "nonzero_coefficients": 59,
+    "note": "Diagnostic refit only; no family, parameter, feature, or contact-budget changes."
+  },
+  "q4": {
+    "fixed_logistic_parameters": {
+      "model__alpha": 10.0,
+      "model__l1_ratio": 1.0,
+      "model__solver": "newton-cd-gram"
+    },
+    "iterations": [
+      5
+    ],
+    "iteration_limit": 3000,
+    "warnings": [],
+    "max_private_score_difference_from_original_refit": 0.0,
+    "nonzero_coefficients": 43,
+    "note": "Diagnostic refit only; no family, parameter, feature, or contact-budget changes."
+  }
+}

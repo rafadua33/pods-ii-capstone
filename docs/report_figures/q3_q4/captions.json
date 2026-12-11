@@ -1,0 +1,9 @@
+{
+  "q3_model_comparison": "What to look for: * selected by development CV; AUC baseline 0.5, AP baseline 0.2766.",
+  "q3_validation_curves": "What to look for: gains above random ROC and prevalence PR baselines on identical validation players.",
+  "q3_contact_tradeoffs": "What to look for: additional positives reached versus additional nonpositives contacted as capacity increases.",
+  "q4_model_comparison": "What to look for: * selected by development CV; AUC baseline 0.5, AP baseline 0.1201.",
+  "q4_validation_curves": "What to look for: gains above random ROC and prevalence PR baselines on identical validation players.",
+  "q4_contact_tradeoffs": "What to look for: additional positives reached versus additional nonpositives contacted as capacity increases.",
+  "q4_tuning_comparison": "What to look for: small CV/AP gains, lower AUC, and a paired AP-change interval that includes zero."
+}

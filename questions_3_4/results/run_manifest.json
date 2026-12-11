@@ -1,0 +1,33 @@
+{
+  "run_started_utc": "2026-12-10T17:00:24.813665+00:00",
+  "seed": 42,
+  "python": "3.12.13",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "matplotlib": "3.11.2",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "input_sha256": {
+    "Players": "51bd48864550192ee3b6764ff327de08a835a5595dfa5246577d0b2bda382d63",
+    "Weekly": "847042d71cda90733489873db94ce5754dfffe6c772dfd7a1aac3cde630e4f70",
+    "Outcomes": "2693d10619d9e72c4559488ab2538ef6c684abb30a93ad273400b48deb2f6851"
+  },
+  "code_sha256": "cb1000eed603dc9c5f9d57bc278b701697d3b365b9a1176f3d15a6134a70438a",
+  "stage": "all",
+  "layout_migration": {
+    "source_notebook_sha256": "d6ffcc1d064aa2eca414de8c7dc41fefc7cc40fad1c289e682c7835b2ca76178",
+    "verification_file": "layout_verification.json",
+    "scientific_choices_changed": false,
+    "original_analysis_code_hash_is_historical": true
+  },
+  "input_lf_sha256": {
+    "Players": "f3d2c5319d43350acae0ca18d49a6c1ddb0eeb7e1f908e812eea182a46a094ac",
+    "Weekly": "be6636add75f4fef05acd5351f23a4d80a4955619d1d58deb9f0fb10ca9cf70f",
+    "Outcomes": "f06972cd5f7697616362a3400c98c9ca9eff54e0965e33fe893c99369cb6eb69"
+  },
+  "source_hash_policy": "Preserve original raw hashes; accept CRLF/LF-only checkout differences using recorded LF hashes; reject other content changes."
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "question": "q3",
+    "model": "logistic",
+    "labeled_players": 9600,
+    "private_players": 2400,
+    "max_difference_from_preserved_scores": 0.0
+  },
+  {
+    "question": "q3",
+    "model": "svm",
+    "labeled_players": 9600,
+    "private_players": 2400,
+    "max_difference_from_preserved_scores": 0.0
+  },
+  {
+    "question": "q3",
+    "model": "random_forest",
+    "labeled_players": 9600,
+    "private_players": 2400,
+    "max_difference_from_preserved_scores": 0.0
+  },
+  {
+    "question": "q3",
+    "model": "boosting",
+    "labeled_players": 9600,
+    "private_players": 2400,
+    "max_difference_from_preserved_scores": 0.0
+  },
+  {
+    "question": "q4",
+    "model": "logistic",
+    "labeled_players": 7619,
+    "private_players": 1889,
+    "max_difference_from_preserved_scores": 0.0
+  },
+  {
+    "question": "q4",
+    "model": "svm",
+    "labeled_players": 7619,
+    "private_players": 1889,
+    "max_difference_from_preserved_scores": 0.0
+  },
+  {
+    "question": "q4",
+    "model": "random_forest",
+    "labeled_players": 7619,
+    "private_players": 1889,
+    "max_difference_from_preserved_scores": 0.0
+  },
+  {
+    "question": "q4",
+    "model": "boosting",
+    "labeled_players": 7619,
+    "private_players": 1889,
+    "max_difference_from_preserved_scores": 0.0
+  }
+]

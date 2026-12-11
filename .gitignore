@@ -22,3 +22,4 @@ dist/
 # Locally fitted pipelines (manifests and coefficient tables remain tracked)
 questions_1_2/results/models/*.joblib
 questions_1_2/results/models/*.ubj
+questions_3_4/results/models/*.joblib
