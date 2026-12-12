@@ -764,7 +764,7 @@ LABEL_PT = 11  # example numbers
 GRIEFING_CASES = ("griefer", "block", "exits")
 # The examples the report's table shows. The figures mark only these, so the text, the table
 # and the figures always name the same players; the generated tables still list all of them.
-REPORT_EXAMPLES = (5, 8, 9, 10, 13)
+REPORT_EXAMPLES = (4, 5, 8)
 
 
 def _inside(ax, pixel: np.ndarray, margin: float) -> bool:

@@ -95,7 +95,7 @@ What we changed in our own half:
 ## 5. Figure labels: one request for your figure
 
 Feedback on the draft was that figure labels were too long. We shortened the labels on our two figures,
-and the figures now number only the five example players the prose report keeps (5, 8, 9, 10, 13;
+and the figures now number only the three example players the prose report keeps (4, 5 and 8;
 `REPORT_EXAMPLES` in `decisions_analysis.py`). The generated tables still list all 13.
 
 | Our figure | Before | After |
