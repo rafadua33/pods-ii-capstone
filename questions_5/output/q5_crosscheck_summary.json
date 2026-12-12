@@ -1,0 +1,87 @@
+{
+  "label_agreement": 0.9756666666666667,
+  "action_agreement": 0.9655833333333333,
+  "label_crosstab": {
+    "normie": {
+      "normie": 8800,
+      "pro": 105,
+      "cheater": 73,
+      "griefer": 3
+    },
+    "pro": {
+      "normie": 30,
+      "pro": 1713,
+      "cheater": 3,
+      "griefer": 0
+    },
+    "cheater": {
+      "normie": 19,
+      "pro": 7,
+      "cheater": 734,
+      "griefer": 0
+    },
+    "griefer": {
+      "normie": 50,
+      "pro": 2,
+      "cheater": 0,
+      "griefer": 461
+    }
+  },
+  "regret_shared_if_crosscheck_true": 0.05786870633333335,
+  "regret_crosscheck_if_shared_true": 0.048948299333333334,
+  "groups": {
+    "pro in both": {
+      "players": 1713,
+      "win_rate": 0.3263261614545449,
+      "repeat_invites_per_encounter": 0.13052833733634508,
+      "practice_share": 0.16332701665730862,
+      "technique": 1.3640669407913069,
+      "shared_actions": {
+        "encourage": 4,
+        "retain": 1709,
+        "warn": 0,
+        "terminate": 0
+      }
+    },
+    "crosscheck pro, shared normie": {
+      "players": 105,
+      "win_rate": 0.2277620559428446,
+      "repeat_invites_per_encounter": 0.1179785488284578,
+      "practice_share": 0.12337125632049786,
+      "technique": 0.8387707577606183,
+      "shared_actions": {
+        "encourage": 9,
+        "retain": 96,
+        "warn": 0,
+        "terminate": 0
+      }
+    },
+    "shared pro, crosscheck normie": {
+      "players": 30,
+      "win_rate": 0.24629651045924766,
+      "repeat_invites_per_encounter": 0.09901126889872429,
+      "practice_share": 0.10614504773447445,
+      "technique": 1.198589223742895,
+      "shared_actions": {
+        "encourage": 1,
+        "retain": 29,
+        "warn": 0,
+        "terminate": 0
+      }
+    },
+    "normie in both": {
+      "players": 8800,
+      "win_rate": 0.0984025169676814,
+      "repeat_invites_per_encounter": 0.08861350936613521,
+      "practice_share": 0.07442755009779789,
+      "technique": -0.1858816201295504,
+      "shared_actions": {
+        "encourage": 8248,
+        "retain": 497,
+        "warn": 55,
+        "terminate": 0
+      }
+    }
+  },
+  "note": "Shared = D's bagged k = 7 model; crosscheck = C's independent mixture. Labels = argmax; actions = decisions.choose_actions. Regret = extra expected cost per player if the other model is true."
+}

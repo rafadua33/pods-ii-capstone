@@ -1,0 +1,11 @@
+{
+  "name": "capstone-report-tools",
+  "private": true,
+  "description": "Builds a report section's Word file from its markdown source.",
+  "scripts": {
+    "build": "node build_report.js"
+  },
+  "dependencies": {
+    "docx": "9.16.2"
+  }
+}

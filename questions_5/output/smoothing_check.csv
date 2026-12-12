@@ -1,0 +1,4 @@
+setting,m_enc,m_lobby,all_types_found,agreement_with_default_single_fit,agreement_with_shared_bagged,n_normie,n_pro,n_cheater,n_griefer,finding
+default,,,1,1.0,0.986,8835,1864,774,527,
+doubled,62,12,1,0.942,0.955,9427,1390,777,406,
+token,2,0.3,1,0.929,0.933,8985,1612,692,711,

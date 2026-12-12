@@ -1,0 +1,388 @@
+{
+  "n_players": {
+    "value": 12000,
+    "note": "rows in PTB_VI_League.csv"
+  },
+  "logic_checks_passed": {
+    "value": "6/6",
+    "note": "wins<=podiums<=races_finished; disconnects<=early_exits<=encounters; reports,commendations,invites<=encounters; best_sprint<=median_sprint; moving_hours<=hours_played; peer_encounters>0 and shared_lobbies>0"
+  },
+  "shared_axes": {
+    "value": [
+      "technique",
+      "speed_residual",
+      "contact",
+      "blocked",
+      "voluntary_exit",
+      "commendation",
+      "inconsistency"
+    ],
+    "note": "axes of the shared model (league_axes.AXES)"
+  },
+  "shared_smoothing_pseudo_exposure": {
+    "value": {
+      "encounters": 31.0,
+      "lobbies": 6.0
+    },
+    "note": "league_axes default: 5th percentile of each exposure, added at the league's average rate"
+  },
+  "shared_label_counts": {
+    "value": {
+      "normie": 8981,
+      "pro": 1746,
+      "cheater": 760,
+      "griefer": 513
+    },
+    "note": "most-likely labels from the shared posteriors (same as page 2)"
+  },
+  "raw_pc1_var": {
+    "value": 0.444,
+    "note": "share of variance on PC1 of the 40 z-scored log1p League measures"
+  },
+  "raw_pc1_top_loadings": {
+    "value": [
+      "riding_km",
+      "hours_played",
+      "moving_hours",
+      "league_points",
+      "shared_lobbies",
+      "spokes_earned",
+      "races_finished",
+      "peer_encounters"
+    ],
+    "note": "largest PC1 loadings: volume counts"
+  },
+  "raw_kmeans_cluster_median_hours": {
+    "value": [
+      12.4,
+      25.4,
+      30.6,
+      58.0
+    ],
+    "note": "k-means(4) on the raw measures: clusters differ by hours played"
+  },
+  "raw_kmeans_ari_vs_shared": {
+    "value": 0.076,
+    "note": "agreement of raw k-means(4) with the shared most-likely labels (0 = chance)"
+  },
+  "kmeans4_ari_vs_shared": {
+    "value": 0.278,
+    "note": "adjusted Rand index, k-means(k=4) on the shared Z vs the shared labels"
+  },
+  "kmeans4_cheater_cluster": {
+    "value": {
+      "cheaters_in_it": 730,
+      "cheaters_total": 760,
+      "others_in_it": {
+        "normie": 676,
+        "pro": 8,
+        "cheater": 0,
+        "griefer": 0
+      },
+      "cheater_share_of_cluster": 0.516
+    },
+    "note": "the k-means(k=4) cluster holding most shared cheaters, and who else is in it"
+  },
+  "kmeans7_ari_vs_shared": {
+    "value": 0.208,
+    "note": "adjusted Rand index, k-means(k=7) on the shared Z vs the shared labels"
+  },
+  "kmeans7_cheater_cluster": {
+    "value": {
+      "cheaters_in_it": 708,
+      "cheaters_total": 760,
+      "others_in_it": {
+        "normie": 268,
+        "pro": 3,
+        "cheater": 0,
+        "griefer": 0
+      },
+      "cheater_share_of_cluster": 0.723
+    },
+    "note": "the k-means(k=7) cluster holding most shared cheaters, and who else is in it"
+  },
+  "dbscan": {
+    "value": {
+      "min_samples": 14,
+      "eps": 1.44,
+      "eps_rule": "knee of the sorted distances to the 14th nearest neighbour (the point farthest below the chord)",
+      "n_clusters": 2,
+      "n_noise": 403,
+      "noise_by_shared_label": {
+        "normie": 48,
+        "pro": 24,
+        "cheater": 82,
+        "griefer": 249
+      },
+      "noise_share_by_shared_label": {
+        "normie": 0.005,
+        "pro": 0.014,
+        "cheater": 0.108,
+        "griefer": 0.485
+      },
+      "main_cluster_size": 11536,
+      "smaller_clusters": {
+        "1": {
+          "players": 61,
+          "by_shared_label": {
+            "normie": 0,
+            "pro": 0,
+            "cheater": 0,
+            "griefer": 61
+          },
+          "mean_z": {
+            "technique": -0.481,
+            "speed_residual": -0.228,
+            "contact": 4.61,
+            "blocked": 1.446,
+            "voluntary_exit": 3.19,
+            "commendation": -2.18,
+            "inconsistency": 0.172
+          }
+        }
+      },
+      "noise_range_over_grid": [
+        16,
+        1174
+      ],
+      "eps_range_over_grid": [
+        1.2,
+        2.0
+      ],
+      "outliers_top_p_at_least_0_9": 0.878,
+      "all_players_top_p_at_least_0_9": 0.709
+    },
+    "note": "DBSCAN on the shared Z; noise points are the outlier flag page 2 reads"
+  },
+  "shared_pca_var_pc1_pc2": {
+    "value": [
+      0.337,
+      0.223
+    ],
+    "note": "PCA on the 7 shared axes"
+  },
+  "shared_pca_loadings_pc1_pc3": {
+    "value": {
+      "technique": [
+        0.411,
+        -0.495,
+        0.213
+      ],
+      "speed_residual": [
+        -0.027,
+        0.277,
+        0.933
+      ],
+      "contact": [
+        -0.415,
+        -0.108,
+        -0.1
+      ],
+      "blocked": [
+        -0.343,
+        -0.41,
+        0.205
+      ],
+      "voluntary_exit": [
+        -0.408,
+        -0.428,
+        0.17
+      ],
+      "commendation": [
+        0.484,
+        0.115,
+        0.054
+      ],
+      "inconsistency": [
+        -0.373,
+        0.549,
+        -0.024
+      ]
+    },
+    "note": "loadings of each shared axis on PC1, PC2, PC3"
+  },
+  "speed_residual_main_pc": {
+    "value": 3,
+    "note": "the principal component on which speed_residual loads most (1 = PC1)"
+  },
+  "neighbour_purity_pca": {
+    "value": {
+      "normie": 0.878,
+      "pro": 0.748,
+      "cheater": 0.137,
+      "griefer": 0.929
+    },
+    "note": "pca: share of each player's 15 nearest 2-D neighbours with the same shared label"
+  },
+  "neighbour_purity_tsne30": {
+    "value": {
+      "normie": 0.955,
+      "pro": 0.824,
+      "cheater": 0.83,
+      "griefer": 0.906
+    },
+    "note": "tsne30: share of each player's 15 nearest 2-D neighbours with the same shared label"
+  },
+  "neighbour_purity_tsne50": {
+    "value": {
+      "normie": 0.957,
+      "pro": 0.839,
+      "cheater": 0.844,
+      "griefer": 0.909
+    },
+    "note": "tsne50: share of each player's 15 nearest 2-D neighbours with the same shared label"
+  },
+  "smoothing_check": {
+    "value": {
+      "default": {
+        "all_types_found": true,
+        "agree_default_single_fit": 1.0,
+        "agree_shared_bagged": 0.986,
+        "counts": {
+          "normie": 8835,
+          "pro": 1864,
+          "cheater": 774,
+          "griefer": 527
+        },
+        "finding": ""
+      },
+      "doubled": {
+        "all_types_found": true,
+        "agree_default_single_fit": 0.942,
+        "agree_shared_bagged": 0.955,
+        "counts": {
+          "normie": 9427,
+          "pro": 1390,
+          "cheater": 777,
+          "griefer": 406
+        },
+        "finding": ""
+      },
+      "token": {
+        "all_types_found": true,
+        "agree_default_single_fit": 0.929,
+        "agree_shared_bagged": 0.933,
+        "counts": {
+          "normie": 8985,
+          "pro": 1612,
+          "cheater": 692,
+          "griefer": 711
+        },
+        "finding": ""
+      }
+    },
+    "note": "shared axes rebuilt with doubled (62/12) and token (2/0.3) smoothing; one k = 7 fit each"
+  },
+  "crosscheck": {
+    "value": {
+      "axes": [
+        "technique",
+        "speed_excess",
+        "inconsistency",
+        "voluntary_exits",
+        "contact",
+        "blocking",
+        "commendations"
+      ],
+      "axis_formulas": {
+        "technique": "mean of z(slalom_score), z(navigation_score), z(-log braking_error_cm), z(clean_laps)",
+        "speed_excess": "z(-median_sprint_s) minus the speed predicted from technique by a robust quadratic (a + b*technique + c*technique^2, refitted without points more than 2.5 SD away)",
+        "inconsistency": "log(sprint_iqr_s)",
+        "voluntary_exits": "log((peer_early_exits - peer_disconnects + 20*p0) / (peer_encounters + 20))",
+        "contact": "log((contact_events + 20*p0) / (peer_encounters + 20))",
+        "blocking": "log((blocked_deliveries + 3*p0) / (shared_lobbies + 3))",
+        "commendations": "log((commendations + 20*p0) / (peer_encounters + 20))"
+      },
+      "smoothing": {
+        "m_enc": 20,
+        "m_lobby": 3
+      },
+      "speed": "median sprint only, robust quadratic on technique",
+      "bic_best_k": 4,
+      "k": 6,
+      "k_rule": "smallest k >= BIC choice whose fits under seeds 112, 113, 114 (10 restarts each) all name every type",
+      "k_rule_trace": {
+        "4": {
+          "all_types_by_seed": [
+            false,
+            false,
+            false
+          ],
+          "most_skilled_component_technique_by_seed": [
+            0.777,
+            0.776,
+            0.781
+          ],
+          "its_weight_by_seed": [
+            0.36,
+            0.36,
+            0.358
+          ]
+        },
+        "5": {
+          "all_types_by_seed": [
+            true,
+            true,
+            false
+          ],
+          "most_skilled_component_technique_by_seed": [
+            1.008,
+            1.282,
+            0.9
+          ],
+          "its_weight_by_seed": [
+            0.263,
+            0.191,
+            0.296
+          ]
+        },
+        "6": {
+          "all_types_by_seed": [
+            true,
+            true,
+            true
+          ],
+          "most_skilled_component_technique_by_seed": [
+            1.364,
+            1.008,
+            1.36
+          ],
+          "its_weight_by_seed": [
+            0.163,
+            0.263,
+            0.163
+          ]
+        }
+      },
+      "mapping": "component mean (z): griefer if mean of voluntary_exits, contact, blocking > 1; else cheater if speed_excess > 1; else pro if technique > 1; else normie",
+      "component_types": [
+        "cheater",
+        "pro",
+        "normie",
+        "normie",
+        "normie",
+        "griefer"
+      ],
+      "component_weights": [
+        0.081,
+        0.163,
+        0.236,
+        0.221,
+        0.26,
+        0.039
+      ],
+      "n_left_out_of_speed_fit": 788
+    },
+    "note": "C's cross-check mixture (league_features.py): built independently of the shared model"
+  },
+  "crosscheck_agreement": {
+    "value": {
+      "labels": 0.976,
+      "actions": 0.966,
+      "crosscheck_pro_shared_normie": 105,
+      "regret_shared_if_crosscheck_true": 0.058,
+      "regret_crosscheck_if_shared_true": 0.049
+    },
+    "note": "headline of q5_crosscheck_summary.json"
+  }
+}

@@ -1,0 +1,2425 @@
+{
+  "posterior_file": "questions_5/output/q5_posteriors_provisional.csv",
+  "n_players": 12000,
+  "expected_type_counts": {
+    "normie": 8672.563524,
+    "pro": 1823.980291,
+    "cheater": 930.043388,
+    "griefer": 573.412665
+  },
+  "label_counts": {
+    "normie": 8981,
+    "pro": 1746,
+    "cheater": 760,
+    "griefer": 513
+  },
+  "label_rule_check": {
+    "rule_used": "argmax",
+    "best_reweighting": {
+      "normie": 1.0,
+      "pro": 1.25,
+      "cheater": 1.25,
+      "griefer": 1.25
+    },
+    "labels_changed_by_reweighting": 151,
+    "model_implied_macro_f1_argmax": 0.850549,
+    "model_implied_macro_f1_reweighted": 0.851485,
+    "model_implied_per_type": {
+      "normie": {
+        "precision": 0.924903,
+        "recall": 0.957797,
+        "f1": 0.941063
+      },
+      "pro": {
+        "precision": 0.809401,
+        "recall": 0.774796,
+        "f1": 0.791721
+      },
+      "cheater": {
+        "precision": 0.87142,
+        "recall": 0.712095,
+        "f1": 0.783742
+      },
+      "griefer": {
+        "precision": 0.93782,
+        "recall": 0.839015,
+        "f1": 0.885671
+      }
+    },
+    "note": "Model-implied scores assume the posteriors are exactly right: an optimistic upper bound."
+  },
+  "label_confidence": {
+    "top_p_at_least_0.99": 4610,
+    "top_p_at_least_0.9": 8512,
+    "top_p_below_0.6": 777,
+    "top_p_below_0.5": 229,
+    "label_same_in_every_refit": 10546
+  },
+  "label_profile_original_measures": {
+    "all players": {
+      "slalom_score": 63.0,
+      "navigation_score": 62.2,
+      "clean_laps": 77.0,
+      "braking_error_cm": 31.4,
+      "median_sprint_s": 88.9,
+      "best_sprint_s": 78.31,
+      "sprint_iqr_s": 6.56,
+      "hours_played": 25.332,
+      "contact_per_encounter": 0.142857,
+      "blocked_per_lobby": 0.191489,
+      "voluntary_exit_per_encounter": 0.088235,
+      "commendations_per_encounter": 0.114583
+    },
+    "normie": {
+      "slalom_score": 59.2,
+      "navigation_score": 58.9,
+      "clean_laps": 75.0,
+      "braking_error_cm": 34.7,
+      "median_sprint_s": 91.61,
+      "best_sprint_s": 80.66,
+      "sprint_iqr_s": 7.07,
+      "hours_played": 23.231,
+      "contact_per_encounter": 0.146497,
+      "blocked_per_lobby": 0.1875,
+      "voluntary_exit_per_encounter": 0.086629,
+      "commendations_per_encounter": 0.110497
+    },
+    "pro": {
+      "slalom_score": 87.05,
+      "navigation_score": 84.3,
+      "clean_laps": 91.0,
+      "braking_error_cm": 13.5,
+      "median_sprint_s": 72.49,
+      "best_sprint_s": 66.915,
+      "sprint_iqr_s": 3.66,
+      "hours_played": 35.7815,
+      "contact_per_encounter": 0.109725,
+      "blocked_per_lobby": 0.166667,
+      "voluntary_exit_per_encounter": 0.08,
+      "commendations_per_encounter": 0.173077
+    },
+    "cheater": {
+      "slalom_score": 62.85,
+      "navigation_score": 60.4,
+      "clean_laps": 77.0,
+      "braking_error_cm": 31.8,
+      "median_sprint_s": 70.205,
+      "best_sprint_s": 58.185,
+      "sprint_iqr_s": 7.62,
+      "hours_played": 31.4205,
+      "contact_per_encounter": 0.145381,
+      "blocked_per_lobby": 0.166667,
+      "voluntary_exit_per_encounter": 0.086212,
+      "commendations_per_encounter": 0.1115
+    },
+    "griefer": {
+      "slalom_score": 59.2,
+      "navigation_score": 58.1,
+      "clean_laps": 74.0,
+      "braking_error_cm": 34.1,
+      "median_sprint_s": 92.3,
+      "best_sprint_s": 81.21,
+      "sprint_iqr_s": 6.72,
+      "hours_played": 23.588,
+      "contact_per_encounter": 0.357143,
+      "blocked_per_lobby": 1.136364,
+      "voluntary_exit_per_encounter": 0.426859,
+      "commendations_per_encounter": 0.021127
+    }
+  },
+  "held_out_measures_by_label": {
+    "all players": {
+      "win_rate": 0.111111,
+      "podium_rate": 0.384615,
+      "km_per_moving_hour": 18.762521,
+      "reports_per_encounter": 0.005833,
+      "repeat_invites_per_encounter": 0.083333,
+      "practice_share": 0.082379
+    },
+    "normie": {
+      "win_rate": 0.083333,
+      "podium_rate": 0.318182,
+      "km_per_moving_hour": 18.051214,
+      "reports_per_encounter": 0.003509,
+      "repeat_invites_per_encounter": 0.080617,
+      "practice_share": 0.075002
+    },
+    "pro": {
+      "win_rate": 0.322581,
+      "podium_rate": 0.734737,
+      "km_per_moving_hour": 21.936956,
+      "reports_per_encounter": 0.00907,
+      "repeat_invites_per_encounter": 0.120829,
+      "practice_share": 0.162507
+    },
+    "cheater": {
+      "win_rate": 0.35,
+      "podium_rate": 0.764706,
+      "km_per_moving_hour": 22.370533,
+      "reports_per_encounter": 0.01318,
+      "repeat_invites_per_encounter": 0.080415,
+      "practice_share": 0.073461
+    },
+    "griefer": {
+      "win_rate": 0.078431,
+      "podium_rate": 0.3125,
+      "km_per_moving_hour": 18.004795,
+      "reports_per_encounter": 0.108696,
+      "repeat_invites_per_encounter": 0.023256,
+      "practice_share": 0.071925
+    }
+  },
+  "held_out_discrimination_auc": {
+    "complaints: cheater above pro": 0.579514,
+    "complaints: griefer above normie": 0.957333,
+    "repeat invites: pro above cheater": 0.694655,
+    "practice share: pro above cheater": 0.83726,
+    "practice share: pro above normie": 0.830755,
+    "win rate: cheater above pro": 0.547033
+  },
+  "sprint_extremes": {
+    "pro_best_sprint_1st_percentile_s": 54.4145,
+    "share_normie_faster": 0.0,
+    "share_pro_faster": 0.010309,
+    "share_cheater_faster": 0.296053,
+    "share_griefer_faster": 0.0
+  },
+  "practice_evidence": {
+    "spearman_practice_vs_technique": 0.517673,
+    "spearman_practice_vs_speed_residual": 0.002912,
+    "spearman_win_rate_vs_sprint_speed": 0.759187,
+    "spearman_invites_vs_commendations": 0.349511,
+    "auc_practice_pro_vs_cheater": 0.83726,
+    "auc_practice_beyond_technique_pro_vs_cheater": 0.561229,
+    "auc_practice_pro_vs_normie": 0.830755,
+    "auc_practice_beyond_technique_pro_vs_normie": 0.51815,
+    "auc_commendations_pro_vs_cheater": 0.727292
+  },
+  "our_policy": {
+    "expected_mean_cost": 0.578679,
+    "expected_pros_terminated": 0.227288,
+    "expected_pros_warned": 11.414002,
+    "expected_cheaters_unwarned": 285.886947,
+    "expected_griefers_encouraged_or_retained": 72.829876,
+    "expected_counts": {
+      "normie": {
+        "encourage": 7912.456744,
+        "retain": 631.48731,
+        "warn": 118.670811,
+        "terminate": 9.948659
+      },
+      "pro": {
+        "encourage": 205.882754,
+        "retain": 1606.456247,
+        "warn": 11.414002,
+        "terminate": 0.227288
+      },
+      "cheater": {
+        "encourage": 197.665128,
+        "retain": 88.221819,
+        "warn": 643.942733,
+        "terminate": 0.213708
+      },
+      "griefer": {
+        "encourage": 67.995228,
+        "retain": 4.834648,
+        "warn": 51.97245,
+        "terminate": 448.610339
+      }
+    },
+    "cost_contribution": {
+      "normie": {
+        "encourage": 0.0,
+        "retain": 0.052624,
+        "warn": 0.049446,
+        "terminate": 0.024872
+      },
+      "pro": {
+        "encourage": 0.068628,
+        "retain": 0.0,
+        "warn": 0.017121,
+        "terminate": 0.001894
+      },
+      "cheater": {
+        "encourage": 0.098833,
+        "retain": 0.073518,
+        "warn": 0.0,
+        "terminate": 0.000356
+      },
+      "griefer": {
+        "encourage": 0.13599,
+        "retain": 0.012087,
+        "warn": 0.04331,
+        "terminate": 0.0
+      }
+    },
+    "n_encourage": 8384,
+    "n_retain": 2331,
+    "n_warn": 826,
+    "n_terminate": 459
+  },
+  "cost_breakdown": {
+    "under-reaction": {
+      "points_per_player": 0.363738,
+      "share": 0.628567
+    },
+    "misplaced perks": {
+      "points_per_player": 0.121252,
+      "share": 0.209532
+    },
+    "false accusation": {
+      "points_per_player": 0.093333,
+      "share": 0.161286
+    },
+    "total": 0.578679
+  },
+  "gifted_and_accused": {
+    "players": 118,
+    "by_action": {
+      "encourage": 5,
+      "retain": 54,
+      "warn": 52,
+      "terminate": 7
+    },
+    "by_label": {
+      "normie": 2,
+      "pro": 54,
+      "cheater": 54,
+      "griefer": 8
+    },
+    "warned_by_label": {
+      "normie": 0,
+      "pro": 0,
+      "cheater": 51,
+      "griefer": 1
+    },
+    "expected_pros_among_warned": 0.826812,
+    "max_p_pro_among_warned": 0.208512,
+    "terminated_by_label": {
+      "normie": 0,
+      "pro": 0,
+      "cheater": 0,
+      "griefer": 7
+    }
+  },
+  "action_drivers": {
+    "warnings_driven_by_cheating": 722,
+    "warnings_driven_by_griefing": 104,
+    "warned_by_label": {
+      "normie": 62,
+      "pro": 0,
+      "cheater": 711,
+      "griefer": 53
+    },
+    "retained_by_label": {
+      "normie": 593,
+      "pro": 1738,
+      "cheater": 0,
+      "griefer": 0
+    },
+    "min_p_pro_among_retained": 0.20404,
+    "terminated_by_label": {
+      "normie": 0,
+      "pro": 0,
+      "cheater": 0,
+      "griefer": 459
+    }
+  },
+  "policies_under_own_model": {
+    "expected-cost rule (ours)": {
+      "expected_mean_cost": 0.578679,
+      "expected_pros_terminated": 0.227288,
+      "expected_pros_warned": 11.414002,
+      "expected_cheaters_unwarned": 285.886947,
+      "expected_griefers_encouraged_or_retained": 72.829876,
+      "expected_counts": {
+        "normie": {
+          "encourage": 7912.456744,
+          "retain": 631.48731,
+          "warn": 118.670811,
+          "terminate": 9.948659
+        },
+        "pro": {
+          "encourage": 205.882754,
+          "retain": 1606.456247,
+          "warn": 11.414002,
+          "terminate": 0.227288
+        },
+        "cheater": {
+          "encourage": 197.665128,
+          "retain": 88.221819,
+          "warn": 643.942733,
+          "terminate": 0.213708
+        },
+        "griefer": {
+          "encourage": 67.995228,
+          "retain": 4.834648,
+          "warn": 51.97245,
+          "terminate": 448.610339
+        }
+      },
+      "cost_contribution": {
+        "normie": {
+          "encourage": 0.0,
+          "retain": 0.052624,
+          "warn": 0.049446,
+          "terminate": 0.024872
+        },
+        "pro": {
+          "encourage": 0.068628,
+          "retain": 0.0,
+          "warn": 0.017121,
+          "terminate": 0.001894
+        },
+        "cheater": {
+          "encourage": 0.098833,
+          "retain": 0.073518,
+          "warn": 0.0,
+          "terminate": 0.000356
+        },
+        "griefer": {
+          "encourage": 0.13599,
+          "retain": 0.012087,
+          "warn": 0.04331,
+          "terminate": 0.0
+        }
+      },
+      "n_encourage": 8384,
+      "n_retain": 2331,
+      "n_warn": 826,
+      "n_terminate": 459
+    },
+    "act on label": {
+      "expected_mean_cost": 0.648762,
+      "expected_pros_terminated": 2.478811,
+      "expected_pros_warned": 21.131778,
+      "expected_cheaters_unwarned": 267.050853,
+      "expected_griefers_encouraged_or_retained": 91.223584,
+      "expected_counts": {
+        "normie": {
+          "encourage": 8306.553829,
+          "retain": 261.801915,
+          "warn": 75.501772,
+          "terminate": 28.706008
+        },
+        "pro": {
+          "encourage": 387.15624,
+          "retain": 1413.213462,
+          "warn": 21.131778,
+          "terminate": 2.478811
+        },
+        "cheater": {
+          "encourage": 199.579927,
+          "retain": 67.470926,
+          "warn": 662.279243,
+          "terminate": 0.713292
+        },
+        "griefer": {
+          "encourage": 87.709874,
+          "retain": 3.51371,
+          "warn": 1.087202,
+          "terminate": 481.101879
+        }
+      },
+      "cost_contribution": {
+        "normie": {
+          "encourage": 0.0,
+          "retain": 0.021817,
+          "warn": 0.031459,
+          "terminate": 0.071765
+        },
+        "pro": {
+          "encourage": 0.129052,
+          "retain": 0.0,
+          "warn": 0.031698,
+          "terminate": 0.020657
+        },
+        "cheater": {
+          "encourage": 0.09979,
+          "retain": 0.056226,
+          "warn": 0.0,
+          "terminate": 0.001189
+        },
+        "griefer": {
+          "encourage": 0.17542,
+          "retain": 0.008784,
+          "warn": 0.000906,
+          "terminate": 0.0
+        }
+      },
+      "n_encourage": 8981,
+      "n_retain": 1746,
+      "n_warn": 760,
+      "n_terminate": 513
+    },
+    "complaints only (illustrative)": {
+      "expected_mean_cost": 1.761702,
+      "expected_pros_terminated": 0.048701,
+      "expected_pros_warned": 54.072622,
+      "expected_cheaters_unwarned": 877.95822,
+      "expected_griefers_encouraged_or_retained": 189.652126,
+      "expected_counts": {
+        "normie": {
+          "encourage": 8558.530555,
+          "retain": 0.0,
+          "warn": 112.633333,
+          "terminate": 1.399636
+        },
+        "pro": {
+          "encourage": 1769.858968,
+          "retain": 0.0,
+          "warn": 54.072622,
+          "terminate": 0.048701
+        },
+        "cheater": {
+          "encourage": 877.95822,
+          "retain": 0.0,
+          "warn": 51.879799,
+          "terminate": 0.205369
+        },
+        "griefer": {
+          "encourage": 189.652126,
+          "retain": 0.0,
+          "warn": 265.414249,
+          "terminate": 118.34629
+        }
+      },
+      "cost_contribution": {
+        "normie": {
+          "encourage": 0.0,
+          "retain": 0.0,
+          "warn": 0.046931,
+          "terminate": 0.003499
+        },
+        "pro": {
+          "encourage": 0.589953,
+          "retain": 0.0,
+          "warn": 0.081109,
+          "terminate": 0.000406
+        },
+        "cheater": {
+          "encourage": 0.438979,
+          "retain": 0.0,
+          "warn": 0.0,
+          "terminate": 0.000342
+        },
+        "griefer": {
+          "encourage": 0.379304,
+          "retain": 0.0,
+          "warn": 0.221179,
+          "terminate": 0.0
+        }
+      },
+      "n_encourage": 11396,
+      "n_retain": 0,
+      "n_warn": 484,
+      "n_terminate": 120
+    },
+    "encourage everyone": {
+      "expected_mean_cost": 2.21984,
+      "expected_pros_terminated": 0.0,
+      "expected_pros_warned": 0.0,
+      "expected_cheaters_unwarned": 930.043388,
+      "expected_griefers_encouraged_or_retained": 573.412665,
+      "expected_counts": {
+        "normie": {
+          "encourage": 8672.563524,
+          "retain": 0.0,
+          "warn": 0.0,
+          "terminate": 0.0
+        },
+        "pro": {
+          "encourage": 1823.980291,
+          "retain": 0.0,
+          "warn": 0.0,
+          "terminate": 0.0
+        },
+        "cheater": {
+          "encourage": 930.043388,
+          "retain": 0.0,
+          "warn": 0.0,
+          "terminate": 0.0
+        },
+        "griefer": {
+          "encourage": 573.412665,
+          "retain": 0.0,
+          "warn": 0.0,
+          "terminate": 0.0
+        }
+      },
+      "cost_contribution": {
+        "normie": {
+          "encourage": 0.0,
+          "retain": 0.0,
+          "warn": 0.0,
+          "terminate": 0.0
+        },
+        "pro": {
+          "encourage": 0.607993,
+          "retain": 0.0,
+          "warn": 0.0,
+          "terminate": 0.0
+        },
+        "cheater": {
+          "encourage": 0.465022,
+          "retain": 0.0,
+          "warn": 0.0,
+          "terminate": 0.0
+        },
+        "griefer": {
+          "encourage": 1.146825,
+          "retain": 0.0,
+          "warn": 0.0,
+          "terminate": 0.0
+        }
+      },
+      "n_encourage": 12000,
+      "n_retain": 0,
+      "n_warn": 0,
+      "n_terminate": 0
+    }
+  },
+  "policies_cross_scored": {
+    "our model": {
+      "best possible": 0.578679,
+      "expected-cost rule (ours)": 0.578679,
+      "act on label": 0.648762,
+      "complaints only (illustrative)": 1.761702,
+      "encourage everyone": 2.21984,
+      "regret of ours": 0.0
+    },
+    "independent replicate": {
+      "best possible": 0.569158,
+      "expected-cost rule (ours)": 0.570541,
+      "act on label": 0.637405,
+      "complaints only (illustrative)": 1.726466,
+      "encourage everyone": 2.182855,
+      "regret of ours": 0.001383
+    },
+    "k=8": {
+      "best possible": 0.51579,
+      "expected-cost rule (ours)": 0.536423,
+      "act on label": 0.555209,
+      "complaints only (illustrative)": 1.626765,
+      "encourage everyone": 2.093171,
+      "regret of ours": 0.020633
+    },
+    "practice share as an axis": {
+      "best possible": 0.490942,
+      "expected-cost rule (ours)": 0.536788,
+      "act on label": 0.611391,
+      "complaints only (illustrative)": 1.603044,
+      "encourage everyone": 2.055022,
+      "regret of ours": 0.045846
+    },
+    "model less sure (temperature 2)": {
+      "best possible": 1.888223,
+      "expected-cost rule (ours)": 1.914123,
+      "act on label": 2.005072,
+      "complaints only (illustrative)": 2.7685,
+      "encourage everyone": 3.224219,
+      "regret of ours": 0.0259
+    }
+  },
+  "label_by_action": {
+    "normie": {
+      "encourage": 8326,
+      "retain": 593,
+      "warn": 62,
+      "terminate": 0
+    },
+    "pro": {
+      "encourage": 8,
+      "retain": 1738,
+      "warn": 0,
+      "terminate": 0
+    },
+    "cheater": {
+      "encourage": 49,
+      "retain": 0,
+      "warn": 711,
+      "terminate": 0
+    },
+    "griefer": {
+      "encourage": 1,
+      "retain": 0,
+      "warn": 53,
+      "terminate": 459
+    }
+  },
+  "actions_differ_from_label_action": 766,
+  "stability": {
+    "refits_kept": 20,
+    "refits_failed": [],
+    "label_count_range_over_refits": {
+      "normie": [
+        8760,
+        9507
+      ],
+      "pro": [
+        1283,
+        1931
+      ],
+      "cheater": [
+        726,
+        810
+      ],
+      "griefer": [
+        428,
+        554
+      ]
+    },
+    "per_type_f1_vs_refits_min": {
+      "normie": 0.968498,
+      "pro": 0.840541,
+      "cheater": 0.948129,
+      "griefer": 0.907545
+    },
+    "mapping_margins_over_refits": {
+      "cheater_speed_residual_inside_min": 3.274597,
+      "cheater_speed_residual_outside_max": 0.339895,
+      "griefer_exit_ratio_inside_min": 3.609794,
+      "griefer_exit_ratio_outside_max": 1.488701,
+      "griefer_harm_ratio_inside_min": 6.408786,
+      "griefer_harm_ratio_outside_max": 2.457516,
+      "non_griefer_components_passing_harm_only": 0.0,
+      "pro_technique_inside_min": 1.251254,
+      "pro_technique_outside_max": 0.664145,
+      "pro_technique_cutoff": 1.211787,
+      "refits_where_a_non_griefer_passed_the_harm_cutoff": 0
+    },
+    "alternatives_not_usable": {
+      "k=6": "8/20 refits lost a type; the structure is not stable enough to report:\nrefit 0: k=6: no component matched ['pro'] (most skilled component: 2797 players, technique 1.10 vs cutoff 1.21, win rate 0.27). Inspect the profiles before changing a mapping threshold; a missing type is a finding, not a bug to hide.\nrefit 2: k=6: no component matched ['pro'] (most skilled component: 3206 players, technique 1.01 vs cutoff 1.21, win rate 0.25). Inspect the profiles before changing a mapping threshold; a missing type is a finding, not a bug to hide.\nrefit 3: k=6: no component matched ['pro'] (most skilled component: 2470 players, technique 1.18 vs cutoff 1.21, win rate 0.28). Inspect the profiles before changing a mapping threshold; a missing type is a finding, not a bug to hide.\nrefit 11: k=6: no component matched ['pro'] (most skilled component: 3045 players, technique 1.03 vs cutoff 1.21, win rate 0.26). Inspect the profiles before changing a mapping threshold; a missing type is a finding, not a bug to hide.\nrefit 13: k=6: no component matched ['pro'] (most skilled component: 3096 players, technique 1.03 vs cutoff 1.21, win rate 0.25). Inspect the profiles before changing a mapping threshold; a missing type is a finding, not a bug to hide.\nrefit 14: k=6: no component matched ['pro'] (most skilled component: 2775 players, technique 1.10 vs cutoff 1.21, win rate 0.27). Inspect the profiles before changing a mapping threshold; a missing type is a finding, not a bug to hide.\nrefit 18: k=6: no component matched ['pro'] (most skilled component: 3030 players, technique 1.04 vs cutoff 1.21, win rate 0.26). Inspect the profiles before changing a mapping threshold; a missing type is a finding, not a bug to hide.\nrefit 19: k=6: no component matched ['pro'] (most skilled component: 2577 players, technique 1.16 vs cutoff 1.21, win rate 0.28). Inspect the profiles before changing a mapping threshold; a missing type is a finding, not a bug to hide."
+    },
+    "practice_spec_comparison": {
+      "label_flips": {
+        "pro -> normie": 290,
+        "normie -> pro": 85,
+        "griefer -> normie": 36,
+        "cheater -> normie": 28,
+        "pro -> cheater": 19,
+        "cheater -> pro": 16,
+        "normie -> cheater": 9
+      },
+      "action_flips": {
+        "retain -> encourage": 417,
+        "encourage -> retain": 129,
+        "warn -> encourage": 59,
+        "encourage -> warn": 25,
+        "terminate -> warn": 22,
+        "retain -> warn": 9,
+        "warn -> terminate": 1
+      },
+      "groups": {
+        "pro in both": {
+          "players": 1437,
+          "our_actions": {
+            "encourage": 4,
+            "retain": 1433,
+            "warn": 0,
+            "terminate": 0
+          },
+          "win_rate": 0.333333,
+          "repeat_invites_per_encounter": 0.122271,
+          "reports_per_encounter": 0.009146,
+          "practice_share": 0.184361,
+          "commendations_per_encounter": 0.173469
+        },
+        "pro only without practice (ours)": {
+          "players": 309,
+          "our_actions": {
+            "encourage": 4,
+            "retain": 305,
+            "warn": 0,
+            "terminate": 0
+          },
+          "win_rate": 0.263158,
+          "repeat_invites_per_encounter": 0.112903,
+          "reports_per_encounter": 0.008811,
+          "practice_share": 0.074896,
+          "commendations_per_encounter": 0.170213
+        },
+        "pro only with practice": {
+          "players": 101,
+          "our_actions": {
+            "encourage": 25,
+            "retain": 76,
+            "warn": 0,
+            "terminate": 0
+          },
+          "win_rate": 0.26087,
+          "repeat_invites_per_encounter": 0.101266,
+          "reports_per_encounter": 0.009756,
+          "practice_share": 0.185976,
+          "commendations_per_encounter": 0.11828
+        },
+        "griefer in both": {
+          "players": 477,
+          "our_actions": {
+            "encourage": 0,
+            "retain": 0,
+            "warn": 19,
+            "terminate": 458
+          },
+          "win_rate": 0.076923,
+          "repeat_invites_per_encounter": 0.021978,
+          "reports_per_encounter": 0.116667,
+          "practice_share": 0.070394,
+          "commendations_per_encounter": 0.020231
+        },
+        "griefer only without practice (ours)": {
+          "players": 36,
+          "our_actions": {
+            "encourage": 1,
+            "retain": 0,
+            "warn": 34,
+            "terminate": 1
+          },
+          "win_rate": 0.086835,
+          "repeat_invites_per_encounter": 0.045549,
+          "reports_per_encounter": 0.027585,
+          "practice_share": 0.092664,
+          "commendations_per_encounter": 0.050907
+        },
+        "griefer only with practice": {
+          "players": 0,
+          "our_actions": {
+            "encourage": 0,
+            "retain": 0,
+            "warn": 0,
+            "terminate": 0
+          },
+          "win_rate": null,
+          "repeat_invites_per_encounter": null,
+          "reports_per_encounter": null,
+          "practice_share": null,
+          "commendations_per_encounter": null
+        }
+      }
+    },
+    "action_tiers": {
+      "settled": 10848,
+      "leaning": 942,
+      "contested": 210,
+      "unknown": 0
+    },
+    "action_tier_by_action": {
+      "encourage": {
+        "settled": 7870,
+        "leaning": 389,
+        "contested": 125
+      },
+      "retain": {
+        "settled": 1900,
+        "leaning": 391,
+        "contested": 40
+      },
+      "warn": {
+        "settled": 659,
+        "leaning": 122,
+        "contested": 45
+      },
+      "terminate": {
+        "settled": 419,
+        "leaning": 40,
+        "contested": 0
+      }
+    },
+    "action_same_in_every_refit": 9886
+  },
+  "model_alternatives": [
+    {
+      "model": "independent replicate",
+      "refits_kept": 20,
+      "refits_with_pro_forced": [],
+      "label_count_range_over_refits": {
+        "normie": [
+          8742,
+          9590
+        ],
+        "pro": [
+          1188,
+          1948
+        ],
+        "cheater": [
+          679,
+          822
+        ],
+        "griefer": [
+          421,
+          550
+        ]
+      },
+      "label_counts": {
+        "normie": 9050,
+        "pro": 1686,
+        "cheater": 757,
+        "griefer": 507
+      },
+      "label_flips": 90,
+      "action_flips": 101,
+      "label_flip_pairs": {
+        "pro -> normie": 59,
+        "cheater -> normie": 11,
+        "griefer -> normie": 6,
+        "pro -> cheater": 5,
+        "normie -> cheater": 4,
+        "normie -> pro": 2,
+        "griefer -> pro": 1,
+        "cheater -> pro": 1,
+        "normie -> griefer": 1
+      },
+      "action_flip_pairs": {
+        "retain -> encourage": 70,
+        "warn -> encourage": 14,
+        "encourage -> warn": 9,
+        "terminate -> warn": 3,
+        "encourage -> retain": 3,
+        "warn -> terminate": 2
+      },
+      "agreement_macro_f1": 0.988474,
+      "agreement_per_type_f1": {
+        "normie": 0.995397,
+        "pro": 0.980186,
+        "cheater": 0.986157,
+        "griefer": 0.992157
+      },
+      "expected_type_counts": {
+        "normie": 8739.071109,
+        "pro": 1769.339236,
+        "cheater": 926.736292,
+        "griefer": 564.853363
+      }
+    },
+    {
+      "model": "k=8",
+      "refits_kept": 20,
+      "refits_with_pro_forced": [],
+      "label_count_range_over_refits": {
+        "normie": [
+          8876,
+          9603
+        ],
+        "pro": [
+          1175,
+          1899
+        ],
+        "cheater": [
+          680,
+          768
+        ],
+        "griefer": [
+          480,
+          550
+        ]
+      },
+      "label_counts": {
+        "normie": 9308,
+        "pro": 1443,
+        "cheater": 729,
+        "griefer": 520
+      },
+      "label_flips": 346,
+      "action_flips": 551,
+      "label_flip_pairs": {
+        "pro -> normie": 297,
+        "cheater -> normie": 35,
+        "normie -> griefer": 5,
+        "pro -> cheater": 4,
+        "pro -> griefer": 3,
+        "normie -> pro": 1,
+        "griefer -> normie": 1
+      },
+      "action_flip_pairs": {
+        "retain -> encourage": 508,
+        "encourage -> warn": 16,
+        "warn -> encourage": 14,
+        "warn -> terminate": 12,
+        "retain -> warn": 1
+      },
+      "agreement_macro_f1": 0.96273,
+      "agreement_per_type_f1": {
+        "normie": 0.981464,
+        "pro": 0.904359,
+        "cheater": 0.973808,
+        "griefer": 0.991288
+      },
+      "expected_type_counts": {
+        "normie": 9077.886194,
+        "pro": 1454.54667,
+        "cheater": 884.541606,
+        "griefer": 583.02553
+      }
+    },
+    {
+      "model": "practice share as an axis",
+      "refits_kept": 20,
+      "refits_with_pro_forced": [],
+      "label_count_range_over_refits": {
+        "normie": [
+          8694,
+          9702
+        ],
+        "pro": [
+          1095,
+          2050
+        ],
+        "cheater": [
+          719,
+          817
+        ],
+        "griefer": [
+          423,
+          546
+        ]
+      },
+      "label_counts": {
+        "normie": 9241,
+        "pro": 1538,
+        "cheater": 744,
+        "griefer": 477
+      },
+      "label_flips": 483,
+      "action_flips": 662,
+      "label_flip_pairs": {
+        "pro -> normie": 290,
+        "normie -> pro": 85,
+        "griefer -> normie": 36,
+        "cheater -> normie": 28,
+        "pro -> cheater": 19,
+        "cheater -> pro": 16,
+        "normie -> cheater": 9
+      },
+      "action_flip_pairs": {
+        "retain -> encourage": 417,
+        "encourage -> retain": 129,
+        "warn -> encourage": 59,
+        "encourage -> warn": 25,
+        "terminate -> warn": 22,
+        "retain -> warn": 9,
+        "warn -> terminate": 1
+      },
+      "agreement_macro_f1": 0.941583,
+      "agreement_per_type_f1": {
+        "normie": 0.975414,
+        "pro": 0.875152,
+        "cheater": 0.952128,
+        "griefer": 0.963636
+      },
+      "expected_type_counts": {
+        "normie": 8927.174374,
+        "pro": 1633.884218,
+        "cheater": 911.659,
+        "griefer": 527.282408
+      }
+    }
+  ],
+  "sensitivity": [
+    {
+      "scenario": "pro 0.5x as common",
+      "action_flips": 521,
+      "label_flips": 319,
+      "action_flip_pairs": {
+        "retain -> encourage": 484,
+        "encourage -> warn": 32,
+        "warn -> terminate": 3,
+        "retain -> warn": 2
+      },
+      "n_warn_after": 857,
+      "n_terminate_after": 462,
+      "expected_type_counts_after": {
+        "normie": 8965.567759,
+        "pro": 1473.601393,
+        "cheater": 983.659814,
+        "griefer": 577.171034
+      },
+      "label_counts_after": {
+        "normie": 9270,
+        "pro": 1427,
+        "cheater": 786,
+        "griefer": 517
+      },
+      "expected_cost_keep_actions": 0.601728,
+      "regret": 0.015226
+    },
+    {
+      "scenario": "pro 2x as common",
+      "action_flips": 557,
+      "label_flips": 366,
+      "action_flip_pairs": {
+        "encourage -> retain": 518,
+        "warn -> encourage": 37,
+        "terminate -> warn": 2
+      },
+      "n_warn_after": 791,
+      "n_terminate_after": 457,
+      "expected_type_counts_after": {
+        "normie": 8336.554122,
+        "pro": 2217.511259,
+        "cheater": 877.051897,
+        "griefer": 568.882721
+      },
+      "label_counts_after": {
+        "normie": 8640,
+        "pro": 2112,
+        "cheater": 737,
+        "griefer": 511
+      },
+      "expected_cost_keep_actions": 0.587939,
+      "regret": 0.01826
+    },
+    {
+      "scenario": "cheater 0.5x as common",
+      "action_flips": 188,
+      "label_flips": 101,
+      "action_flip_pairs": {
+        "warn -> encourage": 94,
+        "encourage -> retain": 94
+      },
+      "n_warn_after": 732,
+      "n_terminate_after": 459,
+      "expected_type_counts_after": {
+        "normie": 8797.064505,
+        "pro": 1867.746722,
+        "cheater": 760.329354,
+        "griefer": 574.859418
+      },
+      "label_counts_after": {
+        "normie": 9065,
+        "pro": 1763,
+        "cheater": 659,
+        "griefer": 513
+      },
+      "expected_cost_keep_actions": 0.531248,
+      "regret": 0.010132
+    },
+    {
+      "scenario": "cheater 2x as common",
+      "action_flips": 275,
+      "label_flips": 154,
+      "action_flip_pairs": {
+        "retain -> encourage": 147,
+        "encourage -> warn": 128
+      },
+      "n_warn_after": 954,
+      "n_terminate_after": 459,
+      "expected_type_counts_after": {
+        "normie": 8504.00618,
+        "pro": 1758.150946,
+        "cheater": 1166.422294,
+        "griefer": 571.42058
+      },
+      "label_counts_after": {
+        "normie": 8861,
+        "pro": 1713,
+        "cheater": 914,
+        "griefer": 512
+      },
+      "expected_cost_keep_actions": 0.678028,
+      "regret": 0.013183
+    },
+    {
+      "scenario": "griefer 0.5x as common",
+      "action_flips": 79,
+      "label_flips": 37,
+      "action_flip_pairs": {
+        "warn -> encourage": 39,
+        "terminate -> warn": 28,
+        "encourage -> retain": 12
+      },
+      "n_warn_after": 815,
+      "n_terminate_after": 431,
+      "expected_type_counts_after": {
+        "normie": 8726.749619,
+        "pro": 1827.426541,
+        "cheater": 931.43222,
+        "griefer": 514.391619
+      },
+      "label_counts_after": {
+        "normie": 9016,
+        "pro": 1748,
+        "cheater": 760,
+        "griefer": 476
+      },
+      "expected_cost_keep_actions": 0.522255,
+      "regret": 0.009197
+    },
+    {
+      "scenario": "griefer 2x as common",
+      "action_flips": 100,
+      "label_flips": 41,
+      "action_flip_pairs": {
+        "encourage -> warn": 61,
+        "warn -> terminate": 29,
+        "retain -> encourage": 8,
+        "retain -> warn": 2
+      },
+      "n_warn_after": 860,
+      "n_terminate_after": 488,
+      "expected_type_counts_after": {
+        "normie": 8594.53804,
+        "pro": 1818.946022,
+        "cheater": 927.955918,
+        "griefer": 658.56002
+      },
+      "label_counts_after": {
+        "normie": 8944,
+        "pro": 1742,
+        "cheater": 760,
+        "griefer": 554
+      },
+      "expected_cost_keep_actions": 0.700284,
+      "regret": 0.012816
+    },
+    {
+      "scenario": "cheater prior cut 42x (survey: 0.2%)",
+      "action_flips": 566,
+      "label_flips": 393,
+      "action_flip_pairs": {
+        "warn -> encourage": 316,
+        "encourage -> retain": 202,
+        "warn -> retain": 47,
+        "warn -> terminate": 1
+      },
+      "n_warn_after": 462,
+      "n_terminate_after": 460,
+      "expected_type_counts_after": {
+        "normie": 9093.457216,
+        "pro": 1942.705823,
+        "cheater": 385.763537,
+        "griefer": 578.073424
+      },
+      "label_counts_after": {
+        "normie": 9323,
+        "pro": 1796,
+        "cheater": 367,
+        "griefer": 514
+      },
+      "expected_cost_keep_actions": 0.574798,
+      "regret": 0.142094
+    },
+    {
+      "scenario": "model less sure (temperature 1.5)",
+      "action_flips": 263,
+      "label_flips": 0,
+      "action_flip_pairs": {
+        "encourage -> retain": 143,
+        "encourage -> warn": 36,
+        "warn -> encourage": 35,
+        "retain -> encourage": 25,
+        "terminate -> warn": 24
+      },
+      "n_warn_after": 851,
+      "n_terminate_after": 435,
+      "expected_type_counts_after": {
+        "normie": 8254.405762,
+        "pro": 1877.473212,
+        "cheater": 1141.560501,
+        "griefer": 726.560525
+      },
+      "label_counts_after": {
+        "normie": 8981,
+        "pro": 1746,
+        "cheater": 760,
+        "griefer": 513
+      },
+      "expected_cost_keep_actions": 1.177553,
+      "regret": 0.008401
+    },
+    {
+      "scenario": "model less sure (temperature 2)",
+      "action_flips": 438,
+      "label_flips": 0,
+      "action_flip_pairs": {
+        "encourage -> retain": 142,
+        "encourage -> warn": 99,
+        "retain -> encourage": 81,
+        "warn -> encourage": 68,
+        "terminate -> warn": 48
+      },
+      "n_warn_after": 905,
+      "n_terminate_after": 411,
+      "expected_type_counts_after": {
+        "normie": 7752.772045,
+        "pro": 1933.349683,
+        "cheater": 1365.32483,
+        "griefer": 948.553442
+      },
+      "label_counts_after": {
+        "normie": 8981,
+        "pro": 1746,
+        "cheater": 760,
+        "griefer": 513
+      },
+      "expected_cost_keep_actions": 1.914123,
+      "regret": 0.0259
+    },
+    {
+      "scenario": "model less sure (temperature 3)",
+      "action_flips": 913,
+      "label_flips": 0,
+      "action_flip_pairs": {
+        "retain -> encourage": 383,
+        "encourage -> warn": 277,
+        "warn -> encourage": 127,
+        "terminate -> warn": 79,
+        "encourage -> retain": 47
+      },
+      "n_warn_after": 1055,
+      "n_terminate_after": 380,
+      "expected_type_counts_after": {
+        "normie": 6807.305798,
+        "pro": 2042.14736,
+        "cheater": 1739.314791,
+        "griefer": 1411.232051
+      },
+      "label_counts_after": {
+        "normie": 8981,
+        "pro": 1746,
+        "cheater": 760,
+        "griefer": 513
+      },
+      "expected_cost_keep_actions": 3.33891,
+      "regret": 0.076225
+    }
+  ],
+  "cheater_tradeoff": {
+    "rows": [
+      {
+        "policy": "expected-cost rule (ours)",
+        "expected_cheaters_missed": 285.886947,
+        "expected_cheaters_sanctioned": 644.156441,
+        "expected_pros_warned": 11.414002,
+        "expected_pros_terminated": 0.227288,
+        "expected_normies_warned": 118.670811,
+        "expected_normies_terminated": 9.948659,
+        "n_warn": 826,
+        "n_terminate": 459,
+        "expected_mean_cost_spec_table": 0.578679,
+        "expected_mean_cost_zero_tolerance_table": 1.558476
+      },
+      {
+        "policy": "also warn if P(cheater) >= 0.3",
+        "expected_cheaters_missed": 214.577308,
+        "expected_cheaters_sanctioned": 715.46608,
+        "expected_pros_warned": 39.033116,
+        "expected_pros_terminated": 0.227288,
+        "expected_normies_warned": 195.430742,
+        "expected_normies_terminated": 9.948659,
+        "n_warn": 1002,
+        "n_terminate": 459,
+        "expected_mean_cost_spec_table": 0.607542,
+        "expected_mean_cost_zero_tolerance_table": 1.538911
+      },
+      {
+        "policy": "also warn if P(cheater) >= 0.1",
+        "expected_cheaters_missed": 118.4338,
+        "expected_cheaters_sanctioned": 811.609588,
+        "expected_pros_warned": 159.263829,
+        "expected_pros_terminated": 0.227288,
+        "expected_normies_warned": 518.019145,
+        "expected_normies_terminated": 9.948659,
+        "n_warn": 1543,
+        "n_terminate": 459,
+        "expected_mean_cost_spec_table": 0.848223,
+        "expected_mean_cost_zero_tolerance_table": 1.710626
+      },
+      {
+        "policy": "terminate instead of warning (cheating)",
+        "expected_cheaters_missed": 285.886947,
+        "expected_cheaters_sanctioned": 644.156441,
+        "expected_pros_warned": 2.396731,
+        "expected_pros_terminated": 9.244559,
+        "expected_normies_warned": 49.758373,
+        "expected_normies_terminated": 78.861097,
+        "n_warn": 104,
+        "n_terminate": 1181,
+        "expected_mean_cost_spec_table": 1.854424,
+        "expected_mean_cost_zero_tolerance_table": 1.226936
+      },
+      {
+        "policy": "zero-tolerance table (Bayes rule)",
+        "expected_cheaters_missed": 220.405472,
+        "expected_cheaters_sanctioned": 709.637916,
+        "expected_pros_warned": 23.884685,
+        "expected_pros_terminated": 2.776817,
+        "expected_normies_warned": 179.413241,
+        "expected_normies_terminated": 32.9128,
+        "n_warn": 409,
+        "n_terminate": 1041,
+        "expected_mean_cost_spec_table": 1.588053,
+        "expected_mean_cost_zero_tolerance_table": 1.134195
+      }
+    ],
+    "missed_cheaters_by_probability": [
+      {
+        "p_cheater_from": 0.0,
+        "p_cheater_to": 0.1,
+        "players": 9998,
+        "expected_cheaters": 118.4338
+      },
+      {
+        "p_cheater_from": 0.1,
+        "p_cheater_to": 0.3,
+        "players": 541,
+        "expected_cheaters": 96.143508
+      },
+      {
+        "p_cheater_from": 0.3,
+        "p_cheater_to": 1.0,
+        "players": 176,
+        "expected_cheaters": 71.309639
+      }
+    ],
+    "zero_tolerance_cheater_costs": {
+      "encourage": 24.0,
+      "retain": 30.0,
+      "warn": 10.0,
+      "terminate": 0.0
+    },
+    "zero_tolerance_labelled_cheaters_by_action": {
+      "encourage": 4,
+      "retain": 0,
+      "warn": 175,
+      "terminate": 581
+    },
+    "zero_tolerance_switch_points": {
+      "pro vs cheater": [
+        [
+          0.0,
+          0.4,
+          "retain"
+        ],
+        [
+          0.4,
+          0.5,
+          "encourage"
+        ],
+        [
+          0.5,
+          0.891304,
+          "warn"
+        ],
+        [
+          0.891304,
+          1.0,
+          "terminate"
+        ]
+      ],
+      "normie vs cheater": [
+        [
+          0.0,
+          0.263158,
+          "encourage"
+        ],
+        [
+          0.263158,
+          0.714286,
+          "warn"
+        ],
+        [
+          0.714286,
+          1.0,
+          "terminate"
+        ]
+      ]
+    }
+  },
+  "value_of_information": {
+    "total_expected_points": 6944.145517,
+    "top_500": {
+      "share_of_expected_cost": 0.336674,
+      "actions": {
+        "encourage": 242,
+        "retain": 51,
+        "warn": 155,
+        "terminate": 52
+      },
+      "labels": {
+        "normie": 252,
+        "pro": 50,
+        "cheater": 92,
+        "griefer": 106
+      },
+      "expected_cheaters_among_not_sanctioned": 62.5357,
+      "expected_cheaters_not_sanctioned_overall": 285.886947
+    },
+    "top_1000": {
+      "share_of_expected_cost": 0.486223,
+      "actions": {
+        "encourage": 525,
+        "retain": 167,
+        "warn": 242,
+        "terminate": 66
+      },
+      "labels": {
+        "normie": 584,
+        "pro": 120,
+        "cheater": 176,
+        "griefer": 120
+      },
+      "expected_cheaters_among_not_sanctioned": 127.515534,
+      "expected_cheaters_not_sanctioned_overall": 285.886947
+    }
+  },
+  "overlap_and_outliers": {
+    "overlap_players": 777,
+    "overlap_pairs": {
+      "normie / pro": 504,
+      "cheater / normie": 165,
+      "griefer / normie": 52,
+      "cheater / pro": 49,
+      "griefer / pro": 7
+    },
+    "overlap_actions": {
+      "encourage": 165,
+      "retain": 500,
+      "warn": 112,
+      "terminate": 0
+    },
+    "no_majority_type": 229,
+    "outliers": {
+      "players": 120,
+      "labels": {
+        "normie": 47,
+        "pro": 12,
+        "cheater": 18,
+        "griefer": 43
+      },
+      "actions": {
+        "encourage": 43,
+        "retain": 16,
+        "warn": 20,
+        "terminate": 41
+      },
+      "share_terminated": 0.341667,
+      "share_terminated_all_players": 0.03825,
+      "share_top_p_at_least_0.99": 0.55,
+      "share_top_p_at_least_0.99_all_players": 0.384167
+    }
+  },
+  "skilled_players": {
+    "skilled_players": 1200,
+    "skilled_by_label": {
+      "normie": 37,
+      "pro": 1150,
+      "cheater": 3,
+      "griefer": 10
+    },
+    "skilled_by_action": {
+      "encourage": 14,
+      "retain": 1177,
+      "warn": 4,
+      "terminate": 5
+    },
+    "skilled_rough_players": 62,
+    "skilled_rough_by_action": {
+      "encourage": 4,
+      "retain": 50,
+      "warn": 3,
+      "terminate": 5
+    },
+    "skilled_blockers_riders_stay": 36,
+    "skilled_blockers_by_label": {
+      "normie": 2,
+      "pro": 33,
+      "cheater": 1,
+      "griefer": 0
+    },
+    "skilled_blockers_by_action": {
+      "encourage": 2,
+      "retain": 34,
+      "warn": 0,
+      "terminate": 0
+    },
+    "skilled_blockers_median_top_p": 0.893671,
+    "skilled_sanctioned": [
+      {
+        "player_id": "PV713534",
+        "label": "griefer",
+        "action": "terminate",
+        "action_agreement": 1.0,
+        "p_normie": 0.0,
+        "p_pro": 0.0,
+        "p_cheater": 0.0,
+        "p_griefer": 1.0,
+        "contact_per_encounter_x_typical": 0.647059,
+        "blocked_per_lobby_x_typical": 28.141975,
+        "voluntary_exit_per_encounter_x_typical": 7.238095,
+        "reports_per_encounter": 0.260504,
+        "win_rate": 0.666667
+      },
+      {
+        "player_id": "PV192928",
+        "label": "griefer",
+        "action": "terminate",
+        "action_agreement": 1.0,
+        "p_normie": 0.0,
+        "p_pro": 0.0,
+        "p_cheater": 0.0,
+        "p_griefer": 1.0,
+        "contact_per_encounter_x_typical": 10.888889,
+        "blocked_per_lobby_x_typical": 5.222222,
+        "voluntary_exit_per_encounter_x_typical": 6.08642,
+        "reports_per_encounter": 0.222222,
+        "win_rate": 0.230769
+      },
+      {
+        "player_id": "PV858912",
+        "label": "griefer",
+        "action": "terminate",
+        "action_agreement": 1.0,
+        "p_normie": 0.0,
+        "p_pro": 0.0,
+        "p_cheater": 0.0,
+        "p_griefer": 1.0,
+        "contact_per_encounter_x_typical": 9.637681,
+        "blocked_per_lobby_x_typical": 0.401709,
+        "voluntary_exit_per_encounter_x_typical": 6.077295,
+        "reports_per_encounter": 0.115942,
+        "win_rate": 0.518519
+      },
+      {
+        "player_id": "PV591424",
+        "label": "griefer",
+        "action": "terminate",
+        "action_agreement": 1.0,
+        "p_normie": 7e-06,
+        "p_pro": 1e-06,
+        "p_cheater": 0.0,
+        "p_griefer": 0.999991,
+        "contact_per_encounter_x_typical": 2.1875,
+        "blocked_per_lobby_x_typical": 33.74359,
+        "voluntary_exit_per_encounter_x_typical": 6.091667,
+        "reports_per_encounter": 0.2625,
+        "win_rate": 0.214286
+      },
+      {
+        "player_id": "PV591873",
+        "label": "griefer",
+        "action": "terminate",
+        "action_agreement": 1.0,
+        "p_normie": 0.000176,
+        "p_pro": 0.013999,
+        "p_cheater": 0.000133,
+        "p_griefer": 0.985693,
+        "contact_per_encounter_x_typical": 13.461538,
+        "blocked_per_lobby_x_typical": 5.222222,
+        "voluntary_exit_per_encounter_x_typical": 5.230769,
+        "reports_per_encounter": 0.384615,
+        "win_rate": 0.142857
+      },
+      {
+        "player_id": "PV441725",
+        "label": "griefer",
+        "action": "warn",
+        "action_agreement": 0.15,
+        "p_normie": 0.154095,
+        "p_pro": 0.04996,
+        "p_cheater": 0.002503,
+        "p_griefer": 0.793442,
+        "contact_per_encounter_x_typical": 1.484848,
+        "blocked_per_lobby_x_typical": 5.875,
+        "voluntary_exit_per_encounter_x_typical": 2.747475,
+        "reports_per_encounter": 0.030303,
+        "win_rate": 0.111111
+      },
+      {
+        "player_id": "PV624423",
+        "label": "griefer",
+        "action": "warn",
+        "action_agreement": 0.65,
+        "p_normie": 0.250799,
+        "p_pro": 0.133991,
+        "p_cheater": 0.040964,
+        "p_griefer": 0.574246,
+        "contact_per_encounter_x_typical": 1.623188,
+        "blocked_per_lobby_x_typical": 1.923977,
+        "voluntary_exit_per_encounter_x_typical": 3.120773,
+        "reports_per_encounter": 0.043478,
+        "win_rate": 0.132075
+      },
+      {
+        "player_id": "PV253477",
+        "label": "griefer",
+        "action": "warn",
+        "action_agreement": 0.4,
+        "p_normie": 0.378893,
+        "p_pro": 0.06902,
+        "p_cheater": 0.001072,
+        "p_griefer": 0.551015,
+        "contact_per_encounter_x_typical": 1.0,
+        "blocked_per_lobby_x_typical": 8.355556,
+        "voluntary_exit_per_encounter_x_typical": 2.081633,
+        "reports_per_encounter": 0.05102,
+        "win_rate": 0.26087
+      },
+      {
+        "player_id": "PV243117",
+        "label": "griefer",
+        "action": "warn",
+        "action_agreement": 0.8,
+        "p_normie": 0.160454,
+        "p_pro": 0.277961,
+        "p_cheater": 0.010634,
+        "p_griefer": 0.550951,
+        "contact_per_encounter_x_typical": 0.8,
+        "blocked_per_lobby_x_typical": 3.551111,
+        "voluntary_exit_per_encounter_x_typical": 2.943723,
+        "reports_per_encounter": 0.007792,
+        "win_rate": 0.263158
+      }
+    ]
+  },
+  "reconsider": {
+    "cheaters_with_pro_consistency_and_practice": 4,
+    "cheaters_total": 760,
+    "pro_median_sprint_iqr_s": 3.66,
+    "pro_median_practice_share": 0.162507,
+    "griefers_whose_exits_are_mostly_disconnects": 0,
+    "griefers_total": 513
+  },
+  "doubt_pairs": {
+    "normie vs pro (both above 0.2)": 1267,
+    "normie vs cheater (both above 0.2)": 440,
+    "normie vs griefer (both above 0.2)": 141,
+    "pro vs cheater (both above 0.2)": 143,
+    "pro vs griefer (both above 0.2)": 9,
+    "cheater vs griefer (both above 0.2)": 1
+  },
+  "switch_points": {
+    "normie vs pro": [
+      [
+        0.0,
+        0.2,
+        "encourage"
+      ],
+      [
+        0.2,
+        1.0,
+        "retain"
+      ]
+    ],
+    "pro vs cheater": [
+      [
+        0.0,
+        0.5,
+        "retain"
+      ],
+      [
+        0.5,
+        0.7,
+        "encourage"
+      ],
+      [
+        0.7,
+        1.0,
+        "warn"
+      ]
+    ],
+    "normie vs cheater": [
+      [
+        0.0,
+        0.454545,
+        "encourage"
+      ],
+      [
+        0.454545,
+        1.0,
+        "warn"
+      ]
+    ],
+    "normie vs griefer": [
+      [
+        0.0,
+        0.263158,
+        "encourage"
+      ],
+      [
+        0.263158,
+        0.714286,
+        "warn"
+      ],
+      [
+        0.714286,
+        1.0,
+        "terminate"
+      ]
+    ],
+    "pro vs griefer": [
+      [
+        0.0,
+        0.4,
+        "retain"
+      ],
+      [
+        0.4,
+        0.5,
+        "encourage"
+      ],
+      [
+        0.5,
+        0.891304,
+        "warn"
+      ],
+      [
+        0.891304,
+        1.0,
+        "terminate"
+      ]
+    ],
+    "cheater vs griefer": [
+      [
+        0.0,
+        0.666667,
+        "warn"
+      ],
+      [
+        0.666667,
+        1.0,
+        "terminate"
+      ]
+    ]
+  },
+  "examples": [
+    {
+      "n": 1,
+      "case": "clear normie",
+      "player_id": "PV145942",
+      "row": 7977,
+      "label": "normie",
+      "action": "encourage",
+      "action_agreement": 1.0,
+      "label_agreement": 1.0,
+      "cost_gap_to_next_action": 1.004497,
+      "density_percentile": 99.808317,
+      "technique": -0.540655,
+      "speed_residual": -0.125772,
+      "p_normie": 0.998811,
+      "p_pro": 0.000101,
+      "p_cheater": 0.000219,
+      "p_griefer": 0.000869,
+      "slalom_score": 54.5,
+      "navigation_score": 55.1,
+      "clean_laps": 72.0,
+      "braking_error_cm": 53.1,
+      "median_sprint_s": 95.32,
+      "best_sprint_s": 83.49,
+      "sprint_iqr_s": 7.93,
+      "practice_minutes": 50.0,
+      "practice_share": 0.062287,
+      "hours_played": 13.379,
+      "contact_per_encounter": 0.147343,
+      "blocked_per_lobby": 0.209302,
+      "voluntary_exit_per_encounter": 0.077295,
+      "early_exit_per_encounter": 0.089372,
+      "disconnect_share_of_exits": 0.135135,
+      "commendations_per_encounter": 0.111111,
+      "latency_ms": 76.3,
+      "win_rate": 0.157895,
+      "podium_rate": 0.368421,
+      "km_per_moving_hour": 15.063331,
+      "reports_per_encounter": 0.0,
+      "repeat_invites_per_encounter": 0.241546,
+      "bakery_per_hour": 0.0
+    },
+    {
+      "n": 2,
+      "case": "ambiguous normie",
+      "player_id": "PV955921",
+      "row": 8666,
+      "label": "normie",
+      "action": "encourage",
+      "action_agreement": 0.75,
+      "label_agreement": 0.6,
+      "cost_gap_to_next_action": 0.853518,
+      "density_percentile": 8.892408,
+      "technique": 0.639257,
+      "speed_residual": 2.182717,
+      "p_normie": 0.50005,
+      "p_pro": 0.06985,
+      "p_cheater": 0.424596,
+      "p_griefer": 0.005504,
+      "slalom_score": 65.1,
+      "navigation_score": 81.6,
+      "clean_laps": 90.0,
+      "braking_error_cm": 29.4,
+      "median_sprint_s": 73.86,
+      "best_sprint_s": 60.44,
+      "sprint_iqr_s": 9.57,
+      "practice_minutes": 88.0,
+      "practice_share": 0.0621,
+      "hours_played": 23.618,
+      "contact_per_encounter": 0.116732,
+      "blocked_per_lobby": 0.65625,
+      "voluntary_exit_per_encounter": 0.140078,
+      "early_exit_per_encounter": 0.159533,
+      "disconnect_share_of_exits": 0.121951,
+      "commendations_per_encounter": 0.210117,
+      "latency_ms": 52.8,
+      "win_rate": 0.269231,
+      "podium_rate": 0.576923,
+      "km_per_moving_hour": 22.204686,
+      "reports_per_encounter": 0.027237,
+      "repeat_invites_per_encounter": 0.159533,
+      "bakery_per_hour": 0.296384
+    },
+    {
+      "n": 3,
+      "case": "clear pro",
+      "player_id": "PV653141",
+      "row": 4552,
+      "label": "pro",
+      "action": "retain",
+      "action_agreement": 1.0,
+      "label_agreement": 1.0,
+      "cost_gap_to_next_action": 3.817567,
+      "density_percentile": 80.581715,
+      "technique": 1.339988,
+      "speed_residual": -0.285349,
+      "p_normie": 0.026889,
+      "p_pro": 0.967131,
+      "p_cheater": 0.005906,
+      "p_griefer": 7.4e-05,
+      "slalom_score": 91.4,
+      "navigation_score": 93.8,
+      "clean_laps": 80.0,
+      "braking_error_cm": 14.7,
+      "median_sprint_s": 74.84,
+      "best_sprint_s": 71.09,
+      "sprint_iqr_s": 2.63,
+      "practice_minutes": 778.0,
+      "practice_share": 0.183344,
+      "hours_played": 70.723,
+      "contact_per_encounter": 0.088372,
+      "blocked_per_lobby": 0.207547,
+      "voluntary_exit_per_encounter": 0.07907,
+      "early_exit_per_encounter": 0.097674,
+      "disconnect_share_of_exits": 0.190476,
+      "commendations_per_encounter": 0.213953,
+      "latency_ms": 52.1,
+      "win_rate": 0.415094,
+      "podium_rate": 0.660377,
+      "km_per_moving_hour": 18.415475,
+      "reports_per_encounter": 0.004651,
+      "repeat_invites_per_encounter": 0.093023,
+      "bakery_per_hour": 0.240374
+    },
+    {
+      "n": 4,
+      "case": "ambiguous pro",
+      "player_id": "PV703095",
+      "row": 7950,
+      "label": "pro",
+      "action": "retain",
+      "action_agreement": 1.0,
+      "label_agreement": 0.55,
+      "cost_gap_to_next_action": 1.415387,
+      "density_percentile": 11.775981,
+      "technique": 1.635714,
+      "speed_residual": -0.527991,
+      "p_normie": 0.471865,
+      "p_pro": 0.500013,
+      "p_cheater": 0.027966,
+      "p_griefer": 0.000156,
+      "slalom_score": 91.2,
+      "navigation_score": 88.2,
+      "clean_laps": 91.0,
+      "braking_error_cm": 10.1,
+      "median_sprint_s": 73.89,
+      "best_sprint_s": 67.9,
+      "sprint_iqr_s": 6.57,
+      "practice_minutes": 1617.0,
+      "practice_share": 0.241936,
+      "hours_played": 111.393,
+      "contact_per_encounter": 0.109756,
+      "blocked_per_lobby": 0.3125,
+      "voluntary_exit_per_encounter": 0.065041,
+      "early_exit_per_encounter": 0.073171,
+      "disconnect_share_of_exits": 0.111111,
+      "commendations_per_encounter": 0.073171,
+      "latency_ms": 44.0,
+      "win_rate": 0.41844,
+      "podium_rate": 0.666667,
+      "km_per_moving_hour": 21.97284,
+      "reports_per_encounter": 0.028455,
+      "repeat_invites_per_encounter": 0.069106,
+      "bakery_per_hour": 0.619429
+    },
+    {
+      "n": 5,
+      "case": "clear cheater",
+      "player_id": "PV366455",
+      "row": 11545,
+      "label": "cheater",
+      "action": "warn",
+      "action_agreement": 1.0,
+      "label_agreement": 1.0,
+      "cost_gap_to_next_action": 5.99211,
+      "density_percentile": 54.387866,
+      "technique": -0.527883,
+      "speed_residual": 4.695878,
+      "p_normie": 0.000718,
+      "p_pro": 0.0,
+      "p_cheater": 0.999281,
+      "p_griefer": 1e-06,
+      "slalom_score": 49.0,
+      "navigation_score": 58.8,
+      "clean_laps": 66.0,
+      "braking_error_cm": 38.0,
+      "median_sprint_s": 72.25,
+      "best_sprint_s": 54.36,
+      "sprint_iqr_s": 9.78,
+      "practice_minutes": 11.0,
+      "practice_share": 0.025197,
+      "hours_played": 7.276,
+      "contact_per_encounter": 0.137255,
+      "blocked_per_lobby": 0.076923,
+      "voluntary_exit_per_encounter": 0.088235,
+      "early_exit_per_encounter": 0.107843,
+      "disconnect_share_of_exits": 0.181818,
+      "commendations_per_encounter": 0.107843,
+      "latency_ms": 75.9,
+      "win_rate": 0.181818,
+      "podium_rate": 0.727273,
+      "km_per_moving_hour": 23.916375,
+      "reports_per_encounter": 0.0,
+      "repeat_invites_per_encounter": 0.137255,
+      "bakery_per_hour": 0.824629
+    },
+    {
+      "n": 6,
+      "case": "ambiguous cheater",
+      "player_id": "PV792079",
+      "row": 1873,
+      "label": "cheater",
+      "action": "warn",
+      "action_agreement": 0.7,
+      "label_agreement": 0.45,
+      "cost_gap_to_next_action": 0.49888,
+      "density_percentile": 19.501625,
+      "technique": 0.250518,
+      "speed_residual": 2.224184,
+      "p_normie": 0.494808,
+      "p_pro": 0.003348,
+      "p_cheater": 0.500753,
+      "p_griefer": 0.001091,
+      "slalom_score": 66.9,
+      "navigation_score": 83.4,
+      "clean_laps": 75.0,
+      "braking_error_cm": 41.1,
+      "median_sprint_s": 76.73,
+      "best_sprint_s": 64.23,
+      "sprint_iqr_s": 12.34,
+      "practice_minutes": 576.0,
+      "practice_share": 0.099484,
+      "hours_played": 96.498,
+      "contact_per_encounter": 0.156463,
+      "blocked_per_lobby": 0.107692,
+      "voluntary_exit_per_encounter": 0.102041,
+      "early_exit_per_encounter": 0.104308,
+      "disconnect_share_of_exits": 0.021739,
+      "commendations_per_encounter": 0.061224,
+      "latency_ms": 35.5,
+      "win_rate": 0.284211,
+      "podium_rate": 0.589474,
+      "km_per_moving_hour": 20.836175,
+      "reports_per_encounter": 0.002268,
+      "repeat_invites_per_encounter": 0.131519,
+      "bakery_per_hour": 0.186532
+    },
+    {
+      "n": 7,
+      "case": "clear griefer",
+      "player_id": "PV404797",
+      "row": 2837,
+      "label": "griefer",
+      "action": "terminate",
+      "action_agreement": 1.0,
+      "label_agreement": 1.0,
+      "cost_gap_to_next_action": 9.98611,
+      "density_percentile": 20.560047,
+      "technique": -0.368835,
+      "speed_residual": -0.021181,
+      "p_normie": 0.000396,
+      "p_pro": 0.0,
+      "p_cheater": 1e-06,
+      "p_griefer": 0.999603,
+      "slalom_score": 65.3,
+      "navigation_score": 52.8,
+      "clean_laps": 57.0,
+      "braking_error_cm": 25.5,
+      "median_sprint_s": 92.2,
+      "best_sprint_s": 82.91,
+      "sprint_iqr_s": 5.31,
+      "practice_minutes": 63.0,
+      "practice_share": 0.066939,
+      "hours_played": 15.686,
+      "contact_per_encounter": 0.425197,
+      "blocked_per_lobby": 1.9375,
+      "voluntary_exit_per_encounter": 0.354331,
+      "early_exit_per_encounter": 0.370079,
+      "disconnect_share_of_exits": 0.042553,
+      "commendations_per_encounter": 0.023622,
+      "latency_ms": 52.8,
+      "win_rate": 0.130435,
+      "podium_rate": 0.304348,
+      "km_per_moving_hour": 18.336699,
+      "reports_per_encounter": 0.086614,
+      "repeat_invites_per_encounter": 0.031496,
+      "bakery_per_hour": 0.191253
+    },
+    {
+      "n": 8,
+      "case": "ambiguous griefer",
+      "player_id": "PV340571",
+      "row": 5965,
+      "label": "griefer",
+      "action": "warn",
+      "action_agreement": 0.7,
+      "label_agreement": 0.7,
+      "cost_gap_to_next_action": 4.687331,
+      "density_percentile": 18.209851,
+      "technique": -0.675623,
+      "speed_residual": 0.213224,
+      "p_normie": 0.490109,
+      "p_pro": 6e-06,
+      "p_cheater": 5.2e-05,
+      "p_griefer": 0.509832,
+      "slalom_score": 54.1,
+      "navigation_score": 50.5,
+      "clean_laps": 66.0,
+      "braking_error_cm": 46.9,
+      "median_sprint_s": 94.15,
+      "best_sprint_s": 82.78,
+      "sprint_iqr_s": 8.22,
+      "practice_minutes": 117.0,
+      "practice_share": 0.075084,
+      "hours_played": 25.971,
+      "contact_per_encounter": 0.393258,
+      "blocked_per_lobby": 1.0,
+      "voluntary_exit_per_encounter": 0.162921,
+      "early_exit_per_encounter": 0.174157,
+      "disconnect_share_of_exits": 0.064516,
+      "commendations_per_encounter": 0.067416,
+      "latency_ms": 84.5,
+      "win_rate": 0.03125,
+      "podium_rate": 0.28125,
+      "km_per_moving_hour": 16.721011,
+      "reports_per_encounter": 0.011236,
+      "repeat_invites_per_encounter": 0.078652,
+      "bakery_per_hour": 0.192522
+    },
+    {
+      "n": 9,
+      "case": "pro or cheater? (hedge zone)",
+      "player_id": "PV404435",
+      "row": 9837,
+      "label": "cheater",
+      "action": "encourage",
+      "action_agreement": 0.5,
+      "label_agreement": 0.7,
+      "cost_gap_to_next_action": 0.734526,
+      "density_percentile": 10.442537,
+      "technique": 0.999387,
+      "speed_residual": 2.940304,
+      "p_normie": 0.048224,
+      "p_pro": 0.390147,
+      "p_cheater": 0.561445,
+      "p_griefer": 0.000185,
+      "slalom_score": 75.1,
+      "navigation_score": 74.9,
+      "clean_laps": 89.0,
+      "braking_error_cm": 14.2,
+      "median_sprint_s": 64.06,
+      "best_sprint_s": 54.57,
+      "sprint_iqr_s": 5.66,
+      "practice_minutes": 68.0,
+      "practice_share": 0.071753,
+      "hours_played": 15.795,
+      "contact_per_encounter": 0.185185,
+      "blocked_per_lobby": 0.0,
+      "voluntary_exit_per_encounter": 0.074074,
+      "early_exit_per_encounter": 0.074074,
+      "disconnect_share_of_exits": 0.0,
+      "commendations_per_encounter": 0.37037,
+      "latency_ms": 59.6,
+      "win_rate": 0.787879,
+      "podium_rate": 0.939394,
+      "km_per_moving_hour": 21.03811,
+      "reports_per_encounter": 0.0,
+      "repeat_invites_per_encounter": 0.222222,
+      "bakery_per_hour": 0.316556
+    },
+    {
+      "n": 10,
+      "case": "gifted pro with complaints",
+      "player_id": "PV335285",
+      "row": 250,
+      "label": "pro",
+      "action": "retain",
+      "action_agreement": 1.0,
+      "label_agreement": 1.0,
+      "cost_gap_to_next_action": 3.453533,
+      "density_percentile": 48.579048,
+      "technique": 1.635404,
+      "speed_residual": 0.709005,
+      "p_normie": 0.053307,
+      "p_pro": 0.911718,
+      "p_cheater": 0.034912,
+      "p_griefer": 6.4e-05,
+      "slalom_score": 89.5,
+      "navigation_score": 82.3,
+      "clean_laps": 95.0,
+      "braking_error_cm": 9.3,
+      "median_sprint_s": 66.7,
+      "best_sprint_s": 61.63,
+      "sprint_iqr_s": 3.83,
+      "practice_minutes": 359.0,
+      "practice_share": 0.268624,
+      "hours_played": 22.274,
+      "contact_per_encounter": 0.121212,
+      "blocked_per_lobby": 0.0,
+      "voluntary_exit_per_encounter": 0.030303,
+      "early_exit_per_encounter": 0.090909,
+      "disconnect_share_of_exits": 0.666667,
+      "commendations_per_encounter": 0.090909,
+      "latency_ms": 56.3,
+      "win_rate": 0.606061,
+      "podium_rate": 0.939394,
+      "km_per_moving_hour": 26.81414,
+      "reports_per_encounter": 0.090909,
+      "repeat_invites_per_encounter": 0.090909,
+      "bakery_per_hour": 0.359163
+    },
+    {
+      "n": 11,
+      "case": "skilled rider who blocks",
+      "player_id": "PV631735",
+      "row": 9999,
+      "label": "pro",
+      "action": "retain",
+      "action_agreement": 1.0,
+      "label_agreement": 0.85,
+      "cost_gap_to_next_action": 2.587106,
+      "density_percentile": 4.458705,
+      "technique": 1.284916,
+      "speed_residual": 0.112582,
+      "p_normie": 0.273072,
+      "p_pro": 0.721404,
+      "p_cheater": 0.003853,
+      "p_griefer": 0.001671,
+      "slalom_score": 88.4,
+      "navigation_score": 81.6,
+      "clean_laps": 92.0,
+      "braking_error_cm": 16.6,
+      "median_sprint_s": 74.28,
+      "best_sprint_s": 68.66,
+      "sprint_iqr_s": 5.07,
+      "practice_minutes": 174.0,
+      "practice_share": 0.157772,
+      "hours_played": 18.381,
+      "contact_per_encounter": 0.058824,
+      "blocked_per_lobby": 1.733333,
+      "voluntary_exit_per_encounter": 0.098039,
+      "early_exit_per_encounter": 0.137255,
+      "disconnect_share_of_exits": 0.285714,
+      "commendations_per_encounter": 0.088235,
+      "latency_ms": 76.4,
+      "win_rate": 0.333333,
+      "podium_rate": 0.814815,
+      "km_per_moving_hour": 23.221745,
+      "reports_per_encounter": 0.04902,
+      "repeat_invites_per_encounter": 0.137255,
+      "bakery_per_hour": 0.54404
+    },
+    {
+      "n": 12,
+      "case": "laggy normie, many exits",
+      "player_id": "PV359014",
+      "row": 7938,
+      "label": "normie",
+      "action": "encourage",
+      "action_agreement": 1.0,
+      "label_agreement": 1.0,
+      "cost_gap_to_next_action": 1.100834,
+      "density_percentile": 53.462789,
+      "technique": -0.778723,
+      "speed_residual": -1.00486,
+      "p_normie": 0.979814,
+      "p_pro": 5e-06,
+      "p_cheater": 2.3e-05,
+      "p_griefer": 0.020158,
+      "slalom_score": 44.3,
+      "navigation_score": 51.5,
+      "clean_laps": 57.0,
+      "braking_error_cm": 30.3,
+      "median_sprint_s": 99.16,
+      "best_sprint_s": 92.11,
+      "sprint_iqr_s": 5.41,
+      "practice_minutes": 47.0,
+      "practice_share": 0.047951,
+      "hours_played": 16.336,
+      "contact_per_encounter": 0.292308,
+      "blocked_per_lobby": 0.1875,
+      "voluntary_exit_per_encounter": 0.138462,
+      "early_exit_per_encounter": 0.446154,
+      "disconnect_share_of_exits": 0.689655,
+      "commendations_per_encounter": 0.107692,
+      "latency_ms": 220.0,
+      "win_rate": 0.0,
+      "podium_rate": 0.0,
+      "km_per_moving_hour": 16.903274,
+      "reports_per_encounter": 0.015385,
+      "repeat_invites_per_encounter": 0.030769,
+      "bakery_per_hour": 0.795788
+    },
+    {
+      "n": 13,
+      "case": "outlier, yet certain",
+      "player_id": "PV561990",
+      "row": 6229,
+      "label": "cheater",
+      "action": "warn",
+      "action_agreement": 1.0,
+      "label_agreement": 1.0,
+      "cost_gap_to_next_action": 6.0,
+      "density_percentile": 0.950079,
+      "technique": -1.464542,
+      "speed_residual": 9.104569,
+      "p_normie": 0.0,
+      "p_pro": 0.0,
+      "p_cheater": 1.0,
+      "p_griefer": 0.0,
+      "slalom_score": 36.9,
+      "navigation_score": 20.9,
+      "clean_laps": 66.0,
+      "braking_error_cm": 56.1,
+      "median_sprint_s": 57.0,
+      "best_sprint_s": 33.01,
+      "sprint_iqr_s": 16.26,
+      "practice_minutes": 72.0,
+      "practice_share": 0.044678,
+      "hours_played": 26.859,
+      "contact_per_encounter": 0.220126,
+      "blocked_per_lobby": 0.173913,
+      "voluntary_exit_per_encounter": 0.056604,
+      "early_exit_per_encounter": 0.062893,
+      "disconnect_share_of_exits": 0.1,
+      "commendations_per_encounter": 0.044025,
+      "latency_ms": 40.0,
+      "win_rate": 0.527778,
+      "podium_rate": 0.888889,
+      "km_per_moving_hour": 23.525206,
+      "reports_per_encounter": 0.0,
+      "repeat_invites_per_encounter": 0.106918,
+      "bakery_per_hour": 0.223389
+    }
+  ],
+  "checks": {
+    "reports_per_encounter_mean_by_label": {
+      "normie": 0.007854,
+      "pro": 0.012812,
+      "cheater": 0.017401,
+      "griefer": 0.139427
+    },
+    "bakery_per_hour_median_by_label": {
+      "normie": 0.314046,
+      "pro": 0.291536,
+      "cheater": 0.288204,
+      "griefer": 0.285524
+    },
+    "latency_deciles": [
+      {
+        "decile": 1,
+        "median_latency_ms": 23.5,
+        "disconnect_share_of_exits": 0.043609,
+        "early_exit_per_encounter": 0.09375,
+        "reports_per_encounter_mean": 0.013406,
+        "share_labelled_griefer": 0.040936,
+        "mean_p_cheater": 0.075142
+      },
+      {
+        "decile": 2,
+        "median_latency_ms": 30.2,
+        "disconnect_share_of_exits": 0.063081,
+        "early_exit_per_encounter": 0.094444,
+        "reports_per_encounter_mean": 0.014345,
+        "share_labelled_griefer": 0.043515,
+        "mean_p_cheater": 0.081573
+      },
+      {
+        "decile": 3,
+        "median_latency_ms": 35.6,
+        "disconnect_share_of_exits": 0.08278,
+        "early_exit_per_encounter": 0.098214,
+        "reports_per_encounter_mean": 0.015669,
+        "share_labelled_griefer": 0.044204,
+        "mean_p_cheater": 0.084448
+      },
+      {
+        "decile": 4,
+        "median_latency_ms": 40.7,
+        "disconnect_share_of_exits": 0.095972,
+        "early_exit_per_encounter": 0.0975,
+        "reports_per_encounter_mean": 0.0144,
+        "share_labelled_griefer": 0.029777,
+        "mean_p_cheater": 0.076223
+      },
+      {
+        "decile": 5,
+        "median_latency_ms": 45.8,
+        "disconnect_share_of_exits": 0.113301,
+        "early_exit_per_encounter": 0.102041,
+        "reports_per_encounter_mean": 0.015084,
+        "share_labelled_griefer": 0.040833,
+        "mean_p_cheater": 0.074082
+      },
+      {
+        "decile": 6,
+        "median_latency_ms": 51.3,
+        "disconnect_share_of_exits": 0.127338,
+        "early_exit_per_encounter": 0.100775,
+        "reports_per_encounter_mean": 0.013892,
+        "share_labelled_griefer": 0.046531,
+        "mean_p_cheater": 0.074818
+      },
+      {
+        "decile": 7,
+        "median_latency_ms": 58.0,
+        "disconnect_share_of_exits": 0.15299,
+        "early_exit_per_encounter": 0.104564,
+        "reports_per_encounter_mean": 0.015138,
+        "share_labelled_griefer": 0.043729,
+        "mean_p_cheater": 0.073707
+      },
+      {
+        "decile": 8,
+        "median_latency_ms": 66.9,
+        "disconnect_share_of_exits": 0.17159,
+        "early_exit_per_encounter": 0.108911,
+        "reports_per_encounter_mean": 0.014895,
+        "share_labelled_griefer": 0.042535,
+        "mean_p_cheater": 0.072413
+      },
+      {
+        "decile": 9,
+        "median_latency_ms": 80.8,
+        "disconnect_share_of_exits": 0.223209,
+        "early_exit_per_encounter": 0.11389,
+        "reports_per_encounter_mean": 0.013871,
+        "share_labelled_griefer": 0.053897,
+        "mean_p_cheater": 0.078791
+      },
+      {
+        "decile": 10,
+        "median_latency_ms": 121.6,
+        "disconnect_share_of_exits": 0.368732,
+        "early_exit_per_encounter": 0.139785,
+        "reports_per_encounter_mean": 0.017329,
+        "share_labelled_griefer": 0.041632,
+        "mean_p_cheater": 0.083847
+      }
+    ]
+  }
+}

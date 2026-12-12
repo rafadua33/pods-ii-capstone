@@ -1,0 +1,325 @@
+{
+  "method": "Gaussian mixture BIC on the original smoothed-rate scale (own-scale BIC minus 2 x log-Jacobian); lower is better",
+  "variants": [
+    {
+      "variant": "log, all four rates (shared model)",
+      "transforms": {
+        "misconduct rates": "log",
+        "commendation": "log"
+      },
+      "rate_skewness": {
+        "contact": 1.7170358337421032,
+        "blocked": 0.9485178492173988,
+        "voluntary_exit": 0.8603520143586151,
+        "commendation": -0.43576051718578823
+      },
+      "log_jacobian": 127858.15529818294,
+      "bic_by_k": {
+        "1": {
+          "bic_own_scale": 220762.32401857158,
+          "bic_original_scale": -34953.986577794305
+        },
+        "2": {
+          "bic_own_scale": 212826.7284558581,
+          "bic_original_scale": -42889.58214050779
+        },
+        "3": {
+          "bic_own_scale": 211908.85315379588,
+          "bic_original_scale": -43807.45744257001
+        },
+        "4": {
+          "bic_own_scale": 211491.2431436517,
+          "bic_original_scale": -44225.0674527142
+        },
+        "5": {
+          "bic_own_scale": 211614.00969808816,
+          "bic_original_scale": -44102.300898277725
+        },
+        "6": {
+          "bic_own_scale": 211713.6837625483,
+          "bic_original_scale": -44002.6268338176
+        },
+        "7": {
+          "bic_own_scale": 211701.8890397748,
+          "bic_original_scale": -44014.421556591085
+        },
+        "8": {
+          "bic_own_scale": 211840.82770602734,
+          "bic_original_scale": -43875.48289033855
+        },
+        "9": {
+          "bic_own_scale": 212088.69974162476,
+          "bic_original_scale": -43627.61085474113
+        },
+        "10": {
+          "bic_own_scale": 212412.28614078247,
+          "bic_original_scale": -43304.02445558342
+        },
+        "11": {
+          "bic_own_scale": 212652.37205217377,
+          "bic_original_scale": -43063.93854419212
+        }
+      },
+      "best_k": 4,
+      "best_bic_original_scale": -44225.0674527142,
+      "pro_component_at_best_k": "no: k=4: no component matched ['pro'] (most skilled component: 4336 players, technique 0.79 vs cutoff 1.21, win rate 0.21). Inspect the profiles before changing a mapping threshold; a missing type is a finding, not a bug to hide.",
+      "delta_bic_vs_best_variant": 0.0
+    },
+    {
+      "variant": "log on three, commendation untransformed",
+      "transforms": {
+        "misconduct rates": "log",
+        "commendation": "none"
+      },
+      "rate_skewness": {
+        "contact": 1.7170358337421032,
+        "blocked": 0.9485178492173988,
+        "voluntary_exit": 0.8603520143586151,
+        "commendation": 1.1119003059145158
+      },
+      "log_jacobian": 126992.56249926933,
+      "bic_by_k": {
+        "1": {
+          "bic_own_scale": 221956.53668963967,
+          "bic_original_scale": -32028.588308898994
+        },
+        "2": {
+          "bic_own_scale": 213945.40184290512,
+          "bic_original_scale": -40039.72315563355
+        },
+        "3": {
+          "bic_own_scale": 212506.27285871233,
+          "bic_original_scale": -41478.85213982634
+        },
+        "4": {
+          "bic_own_scale": 210710.55959953493,
+          "bic_original_scale": -43274.56539900374
+        },
+        "5": {
+          "bic_own_scale": 210802.79884976603,
+          "bic_original_scale": -43182.32614877264
+        },
+        "6": {
+          "bic_own_scale": 210657.88177389695,
+          "bic_original_scale": -43327.243224641716
+        },
+        "7": {
+          "bic_own_scale": 210809.4674839295,
+          "bic_original_scale": -43175.65751460916
+        },
+        "8": {
+          "bic_own_scale": 210809.24483582008,
+          "bic_original_scale": -43175.88016271859
+        },
+        "9": {
+          "bic_own_scale": 210937.53310015856,
+          "bic_original_scale": -43047.59189838011
+        },
+        "10": {
+          "bic_own_scale": 211084.55857466668,
+          "bic_original_scale": -42900.56642387199
+        },
+        "11": {
+          "bic_own_scale": 211357.3643193388,
+          "bic_original_scale": -42627.760679199855
+        }
+      },
+      "best_k": 6,
+      "best_bic_original_scale": -43327.243224641716,
+      "pro_component_at_best_k": "no: k=6: no component matched ['pro'] (most skilled component: 1385 players, technique 0.86 vs cutoff 1.21, win rate 0.23). Inspect the profiles before changing a mapping threshold; a missing type is a finding, not a bug to hide.",
+      "delta_bic_vs_best_variant": 897.8242280724808
+    },
+    {
+      "variant": "square root, all four rates",
+      "transforms": {
+        "misconduct rates": "sqrt",
+        "commendation": "sqrt"
+      },
+      "rate_skewness": {
+        "contact": 5.3159767944232925,
+        "blocked": 4.6835188345992025,
+        "voluntary_exit": 2.2385934598000508,
+        "commendation": 0.3601782332913721
+      },
+      "log_jacobian": 117647.33501646628,
+      "bic_by_k": {
+        "1": {
+          "bic_own_scale": 218168.66946463136,
+          "bic_original_scale": -17126.000568301213
+        },
+        "2": {
+          "bic_own_scale": 195990.86121732197,
+          "bic_original_scale": -39303.808815610595
+        },
+        "3": {
+          "bic_own_scale": 193472.63561942292,
+          "bic_original_scale": -41822.03441350965
+        },
+        "4": {
+          "bic_own_scale": 193078.11180413605,
+          "bic_original_scale": -42216.55822879652
+        },
+        "5": {
+          "bic_own_scale": 192672.9361666745,
+          "bic_original_scale": -42621.73386625806
+        },
+        "6": {
+          "bic_own_scale": 192370.96019232503,
+          "bic_original_scale": -42923.70984060754
+        },
+        "7": {
+          "bic_own_scale": 192272.0646080188,
+          "bic_original_scale": -43022.60542491378
+        },
+        "8": {
+          "bic_own_scale": 192264.64166729053,
+          "bic_original_scale": -43030.028365642036
+        },
+        "9": {
+          "bic_own_scale": 192455.4901464956,
+          "bic_original_scale": -42839.17988643696
+        },
+        "10": {
+          "bic_own_scale": 192633.07076128045,
+          "bic_original_scale": -42661.599271652114
+        },
+        "11": {
+          "bic_own_scale": 192878.7731685784,
+          "bic_original_scale": -42415.896864354174
+        }
+      },
+      "best_k": 8,
+      "best_bic_original_scale": -43030.028365642036,
+      "pro_component_at_best_k": "yes: 1331 players, technique 1.44, win rate 0.34",
+      "delta_bic_vs_best_variant": 1195.0390870721603
+    },
+    {
+      "variant": "square root on three, commendation untransformed (earlier version)",
+      "transforms": {
+        "misconduct rates": "sqrt",
+        "commendation": "none"
+      },
+      "rate_skewness": {
+        "contact": 5.3159767944232925,
+        "blocked": 4.6835188345992025,
+        "voluntary_exit": 2.2385934598000508,
+        "commendation": 1.1119003059145158
+      },
+      "log_jacobian": 116728.05356567378,
+      "bic_by_k": {
+        "1": {
+          "bic_own_scale": 218876.38805643425,
+          "bic_original_scale": -14579.7190749133
+        },
+        "2": {
+          "bic_own_scale": 196327.09860532876,
+          "bic_original_scale": -37129.00852601879
+        },
+        "3": {
+          "bic_own_scale": 193778.64983571615,
+          "bic_original_scale": -39677.45729563141
+        },
+        "4": {
+          "bic_own_scale": 192226.15643040673,
+          "bic_original_scale": -41229.950700940826
+        },
+        "5": {
+          "bic_own_scale": 191656.61580366004,
+          "bic_original_scale": -41799.491327687516
+        },
+        "6": {
+          "bic_own_scale": 191296.7013703079,
+          "bic_original_scale": -42159.40576103964
+        },
+        "7": {
+          "bic_own_scale": 191202.80946962675,
+          "bic_original_scale": -42253.297661720804
+        },
+        "8": {
+          "bic_own_scale": 191066.4218449232,
+          "bic_original_scale": -42389.685286424356
+        },
+        "9": {
+          "bic_own_scale": 191123.26055006264,
+          "bic_original_scale": -42332.84658128492
+        },
+        "10": {
+          "bic_own_scale": 191376.57703998222,
+          "bic_original_scale": -42079.530091365334
+        },
+        "11": {
+          "bic_own_scale": 191480.08879717073,
+          "bic_original_scale": -41976.01833417683
+        }
+      },
+      "best_k": 8,
+      "best_bic_original_scale": -42389.685286424356,
+      "pro_component_at_best_k": "yes: 1219 players, technique 1.46, win rate 0.35",
+      "delta_bic_vs_best_variant": 1835.3821662898408
+    },
+    {
+      "variant": "no transform",
+      "transforms": {
+        "misconduct rates": "none",
+        "commendation": "none"
+      },
+      "rate_skewness": {
+        "contact": 10.258449540858159,
+        "blocked": 14.46687865551074,
+        "voluntary_exit": 3.8145675380893245,
+        "commendation": 1.1119003059145158
+      },
+      "log_jacobian": 94339.9394619852,
+      "bic_by_k": {
+        "1": {
+          "bic_own_scale": 217437.45692185714,
+          "bic_original_scale": 28757.57799788675
+        },
+        "2": {
+          "bic_own_scale": 158442.95575693654,
+          "bic_original_scale": -30236.92316703385
+        },
+        "3": {
+          "bic_own_scale": 153313.42258394315,
+          "bic_original_scale": -35366.456340027245
+        },
+        "4": {
+          "bic_own_scale": 151922.65252522312,
+          "bic_original_scale": -36757.22639874727
+        },
+        "5": {
+          "bic_own_scale": 150791.74425375994,
+          "bic_original_scale": -37888.13467021045
+        },
+        "6": {
+          "bic_own_scale": 149716.39130157887,
+          "bic_original_scale": -38963.48762239152
+        },
+        "7": {
+          "bic_own_scale": 148883.02468949044,
+          "bic_original_scale": -39796.85423447995
+        },
+        "8": {
+          "bic_own_scale": 148818.91905397625,
+          "bic_original_scale": -39860.95986999414
+        },
+        "9": {
+          "bic_own_scale": 148533.02216637973,
+          "bic_original_scale": -40146.85675759066
+        },
+        "10": {
+          "bic_own_scale": 148679.86757437204,
+          "bic_original_scale": -40000.01134959835
+        },
+        "11": {
+          "bic_own_scale": 148567.7390061679,
+          "bic_original_scale": -40112.1399178025
+        }
+      },
+      "best_k": 9,
+      "best_bic_original_scale": -40146.85675759066,
+      "pro_component_at_best_k": "yes: 822 players, technique 1.49, win rate 0.35",
+      "delta_bic_vs_best_variant": 4078.210695123533
+    }
+  ]
+}
